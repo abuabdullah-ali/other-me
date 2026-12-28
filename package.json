@@ -1,6 +1,6 @@
 {
   "name": "other-me",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Before you believe it, send another you to check.",
   "type": "module",
   "engines": {
@@ -9,6 +9,11 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test"
+  },
+  "homepage": "https://other-me-main-cai42.sprites.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abuabdullah-ali/other-me.git"
   },
   "license": "MIT"
 }
