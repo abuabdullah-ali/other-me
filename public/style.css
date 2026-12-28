@@ -114,7 +114,7 @@ footer{background:var(--ink);color:#fff;font-size:15px}
   .pause{top:calc(min(52svh,440px) - 58px);bottom:auto}
   .brand{position:absolute;top:16px;left:16px}
   .tag,.tag.first{top:52px;font-size:16px}.tag.first{left:16px}.tag{right:16px}
-  .intro{width:auto;padding:8px 16px 32px}.intro>p{font-size:17px}
+  .intro{width:auto;padding:26px 16px 32px}.intro>p{font-size:17px}
   .ticket{padding:18px 22px 22px}
   #visit,.places{grid-template-columns:minmax(0,1fr)}
   .view{min-height:440px}
