@@ -64,3 +64,6 @@ city answers "not enough evidence" and shows the estimate it has.
 
 City data: Nostos (Navoy), nomad-cities-2026, CC BY 4.0. Each figure keeps its own source.
 Exchange rates: exchangerate-api.com. Weather: open-meteo.com.
+
+City photos come from Wikimedia Commons. Run `node scripts/get-photos.mjs` to download any that
+are missing from `public/photos`. Their authors and licenses are in `data/photos.json`.
