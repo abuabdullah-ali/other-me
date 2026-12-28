@@ -7,6 +7,8 @@ import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services 
 // OpenRouter gives 50 free requests a day. A visit uses three, or more when a model is busy.
 const DAILY_VISITS = 10;
 const DAILY_CLAIMS = 15;
+// Each copy writes one postcard. This stops strangers from using up the AI directly.
+const DAILY_POSTCARDS = 3;
 
 const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
 const file = (name) => ({
@@ -57,6 +59,7 @@ function dailyLimit(max, message) {
 export function createApp(deps = services) {
   const countVisit = dailyLimit(DAILY_VISITS, "all of today's free visits are used");
   const countClaim = dailyLimit(DAILY_CLAIMS, "all of today's free claim readings are used");
+  const countPostcard = dailyLimit(DAILY_POSTCARDS, "postcards are only written during a visit");
   let busy = false;
 
   const answers = {
@@ -67,7 +70,10 @@ export function createApp(deps = services) {
       return deps.readClaim(body.text);
     },
     "/api/city": (body) => inspectCity(body, deps),
-    "/api/postcard": (body) => sendPostcard(body, deps),
+    async "/api/postcard"(body) {
+      countPostcard();
+      return sendPostcard(body, deps);
+    },
   };
 
   async function visit(req, res) {

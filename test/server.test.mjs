@@ -85,6 +85,13 @@ test("allows one visit at a time and ten a day", async (t) => {
   assert.equal((await post("/api/visit", request)).status, 429);
 });
 
+test("limits postcards asked for outside a visit", async (t) => {
+  const post = await start(t, fakes().deps);
+  const statuses = [];
+  for (let i = 0; i < 4; i++) statuses.push((await post("/api/postcard", { city: claim.city })).status);
+  assert.deepEqual(statuses, [200, 200, 200, 429]);
+});
+
 test("says when a price source fails", async (t) => {
   const { deps } = fakes({ getRates: async () => { throw new Error("down"); } });
   assert.equal((await (await start(t, deps))("/api/visit", request)).status, 502);
