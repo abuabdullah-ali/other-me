@@ -161,7 +161,7 @@ Built for **Fly.io Hack-mas 2026** by six people. Each person owns one area.
 
 <table>
 <tr>
-<td align="center" width="260"><a href="https://github.com/abuabdullah-ali"><img src="https://github.com/abuabdullah-ali.png?size=200" width="100" alt=""><br><b>Abdullahi Afolabi Aliyu</b></a><br><code>abuabdullah-ali</code><br>Lead · Web Design, Frontend, Fly.io Sprites &amp; Backend</td>
+<td align="center" width="260"><a href="https://github.com/abuabdullah-ali"><img src="https://github.com/abuabdullah-ali.png?size=200" width="100" alt=""><br><b>Abdullahi Afolabi Aliyu</b></a><br><code>abuabdullah-ali</code><br>Project Lead &amp; Lead Designer · Frontend, Fly.io Sprites &amp; Backend</td>
 <td align="center" width="260"><a href="https://github.com/itzsoftwaredevops-sys"><img src="https://github.com/itzsoftwaredevops-sys.png?size=200" width="100" alt=""><br><b>Abdulganiyyu Mustapha</b></a><br><code>itzsoftwaredevops-sys</code><br>Demo Video &amp; Backup Page</td>
 <td align="center" width="260"><a href="https://github.com/Adeyemi7-11"><img src="https://github.com/Adeyemi7-11.png?size=200" width="100" alt=""><br><b>Ajibade Abdulmuqsit Adeyemi</b></a><br><code>Adeyemi7-11</code><br>Frontend · Website &amp; Phone Experience</td>
 </tr>
