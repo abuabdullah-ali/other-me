@@ -6,6 +6,7 @@
 
 **Before you believe it, send another you to check.**
 
+[![Tests](https://github.com/abuabdullah-ali/other-me/actions/workflows/tests.yml/badge.svg)](https://github.com/abuabdullah-ali/other-me/actions/workflows/tests.yml)
 ![Fly.io Hack-mas 2026](https://img.shields.io/badge/Fly.io-Hack--mas_2026-c4301a)
 ![Runs on Sprites](https://img.shields.io/badge/runs_on-Sprites-1c1214)
 ![Node 20 or newer](https://img.shields.io/badge/Node-20+-40616f)
@@ -13,6 +14,8 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-40616f)](LICENSE)
 
 [The problem](#the-problem) · [How it works](#how-it-works) · [Architecture](#architecture) · [Verdicts](#how-the-verdict-is-decided) · [Run it](#run-it) · [Limits](#what-it-cannot-do) · [Team](#team)
+
+**[Try it live](https://other-me-main-cai42.sprites.app)**
 
 <img src="docs/stay.webp" width="800" alt="One room with two windows, Porto on the left and Toronto on the right. Days turn to nights, rain falls on the glass, the savings count down and the furniture disappears.">
 
@@ -158,6 +161,7 @@ public/
 data/             city prices with sources, real claims, photo credits
 scripts/          rebuild the data, the photos and the saved example
 test/             tests that need no network and no Sprite
+.github/          automatic tests and the forms for prices, claims and problems
 docs/             pictures and the API
 ```
 
@@ -168,6 +172,10 @@ docs/             pictures and the API
 - Prices have dates, and some are older than others. Every receipt shows them.
 - The city photos are real, but the room is drawn and the light and weather are effects. The page says so.
 - It is not financial or immigration advice.
+
+## Contributing
+
+You can send a price, a claim or a problem without writing code. [CONTRIBUTING.md](CONTRIBUTING.md) shows how.
 
 ## Team
 
