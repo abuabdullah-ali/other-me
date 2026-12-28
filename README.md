@@ -157,16 +157,20 @@ docs/             pictures and the API
 
 ## Team
 
-Built for Fly.io Hack-mas 2026. These are the areas each of us looks after.
+Built for **Fly.io Hack-mas 2026** by six people.
 
-| | Looks after |
-| --- | --- |
-| **Abdullahi** | Lead, accounts and Sprites |
-| **Abdulmuqsit** | The page |
-| **Abu Julaybeeb** | City prices |
-| **Bamietech** | Reading claims, verdicts and savings |
-| **Adam** | Real claims, testing and the submission |
-| **Abdulganiyyu** | Video and backup page |
+<table>
+<tr>
+<td align="center" width="260"><a href="https://github.com/abuabdullah-ali"><img src="https://github.com/abuabdullah-ali.png?size=200" width="100" alt=""><br><b>abuabdullah-ali</b></a></td>
+<td align="center" width="260"><a href="https://github.com/itzsoftwaredevops-sys"><img src="https://github.com/itzsoftwaredevops-sys.png?size=200" width="100" alt=""><br><b>itzsoftwaredevops-sys</b></a></td>
+<td align="center" width="260"><a href="https://github.com/Adeyemi7-11"><img src="https://github.com/Adeyemi7-11.png?size=200" width="100" alt=""><br><b>Adeyemi7-11</b></a></td>
+</tr>
+<tr>
+<td align="center" width="260"><a href="https://github.com/ajulaybeeb"><img src="https://github.com/ajulaybeeb.png?size=200" width="100" alt=""><br><b>ajulaybeeb</b></a></td>
+<td align="center" width="260"><a href="https://github.com/Labits-go"><img src="https://github.com/Labits-go.png?size=200" width="100" alt=""><br><b>Labits-go</b></a></td>
+<td align="center" width="260"><a href="https://github.com/El-Khaleefa01"><img src="https://github.com/El-Khaleefa01.png?size=200" width="100" alt=""><br><b>El-Khaleefa01</b></a></td>
+</tr>
+</table>
 
 ## Credits and license
 
