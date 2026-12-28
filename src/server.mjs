@@ -3,6 +3,7 @@ import { pathToFileURL } from "node:url";
 import { findCity } from "./cities.mjs";
 import { checkClaim, grade, monthlyCost, proofCards, savingsMonths } from "./verdict.mjs";
 import * as live from "./live.mjs";
+import * as ai from "./ai.mjs";
 
 class InputError extends Error {}
 
@@ -44,10 +45,26 @@ export async function runCheck(body, { getRates, getPastWeek } = live) {
     // A missing forecast should not stop the price check.
     weather: await getPastWeek(city).catch(() => null),
   });
-  const { verdict, reason } = checkClaim(claimCity, claimUsd);
+  const { verdict, reason } = body.claim.people > 1
+    ? { verdict: "not enough evidence", reason: "our prices are for one person, and this claim is about more" }
+    : checkClaim(claimCity, claimUsd);
   const places = await Promise.all([claimCity, otherCity].map(describe));
   return { verdict, reason, claimUsd, places, rates: { asOf: rates.asOf, credit: rates.credit } };
 }
+
+async function readClaim(body, { readClaim }) {
+  if (typeof body?.text !== "string" || !body.text.trim()) throw new InputError("paste a claim first");
+  if (body.text.length > 500) throw new InputError("keep the claim under 500 characters");
+  return readClaim(body.text);
+}
+
+async function writePostcard(body, { getPastWeek, writePostcard }) {
+  const city = cityFrom(body?.city, "city");
+  const week = await getPastWeek(city);
+  return writePostcard(city, week[Math.floor(Math.random() * week.length)]);
+}
+
+const ROUTES = { "/api/read-claim": readClaim, "/api/check": runCheck, "/api/postcard": writePostcard };
 
 async function readJson(req) {
   let text = "";
@@ -63,7 +80,7 @@ async function readJson(req) {
   }
 }
 
-export function createApp(sourcesOfLiveFacts = live) {
+export function createApp(services = { ...live, ...ai }) {
   return createServer(async (req, res) => {
     const send = (status, body) => {
       res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
@@ -71,13 +88,13 @@ export function createApp(sourcesOfLiveFacts = live) {
     };
     try {
       if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
-      if (req.method === "POST" && req.url === "/api/check")
-        return send(200, await runCheck(await readJson(req), sourcesOfLiveFacts));
+      if (req.method === "POST" && Object.hasOwn(ROUTES, req.url))
+        return send(200, await ROUTES[req.url](await readJson(req), services));
       send(404, { error: "not found" });
     } catch (error) {
       if (error instanceof InputError) return send(400, { error: error.message });
       console.error(error);
-      send(502, { error: "a price or exchange rate source did not answer, please try again" });
+      send(502, { error: "one of our sources did not answer, please try again" });
     }
   });
 }

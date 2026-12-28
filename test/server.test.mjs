@@ -17,6 +17,11 @@ test("checks a claim in two cities, even without weather", async () => {
   assert.equal(r.places[0].weather, null);
 });
 
+test("does not judge a claim about several people with one-person prices", async () => {
+  const r = await runCheck({ ...request, claim: { ...claim, people: 2 } }, facts);
+  assert.equal(r.verdict, "not enough evidence");
+});
+
 test("web server answers good, bad and failing requests", async (t) => {
   t.mock.method(console, "error", () => {});
   let source = facts;
