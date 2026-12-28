@@ -108,7 +108,7 @@ dialog>.facts{margin:0 auto;padding:0 16px 22px;text-align:center;max-width:80ch
 @media(max-width:480px){.back{padding:16px;gap:14px}.back p{font-size:21px}.side{padding-left:12px}.stamp{width:64px}.mark-ring{width:70px;height:70px;left:-40px;font-size:10px}}
 
 @media(max-aspect-ratio:9/10){
-  h1{white-space:normal;font-size:min(21vw,17svh);inset:64px 0 auto}
+  h1{white-space:normal;font-size:min(14vw,17svh);inset:64px 0 auto}
   .half{padding-top:16px}
   .half+.half{border-left:0;border-top:4px solid var(--cream)}
   .half .cash{font-size:clamp(40px,13vw,84px)}
