@@ -4,70 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <title>Other Me</title>
-<meta name="description" content="Someone says life there is cheap. Send another you to live it first, day by day, with real prices and real weather.">
+<meta name="description" content="Paste a claim about living costs. Two copies of an agent check it in two cities and send you a postcard from each.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23134b78'/%3E%3Cpath d='M4 32a12 12 0 0 1 24 0z' fill='%2384a855'/%3E%3Cpath d='M12 20l1-9h6l1 9z' fill='%23d3122e'/%3E%3Ccircle cx='16' cy='8' r='3' fill='%238a5637'/%3E%3Cpath d='M11 6h10v1H11zM13 3h6v3h-6z' fill='%2333262c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d3122e'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23fff'/%3E%3Cpath d='M5 26q0-10 6-10t6 10z' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='22' cy='10' r='3.4'/%3E%3Cpath d='M19 26h7.500q0-9-5-9'/%3E%3C/g%3E%3C/svg%3E">
 </head>
-<body data-step="open">
-<h1>Send another&nbsp;you.</h1>
-<canvas id="world" aria-hidden="true"></canvas>
-
-<header>
-  <a class="brand" href="/">Other Me</a>
-  <button type="button" id="skip">Skip to the answer</button>
+<body>
+<header class="hero">
+  <div class="stage" id="stage" role="img" aria-label="One traveller becomes two, each in a different city. Each is cut out of the other's city."></div>
+  <p class="brand">Other Me</p>
+  <div class="intro">
+    <h1>Before you believe it, send another you to check.</h1>
+    <p>Someone says you can live well there on very little. Our agent copies itself, sends one of you to that city and one to another, and tells you if it's true.</p>
+    <form id="read" class="ticket">
+      <label for="claim">What did they tell you?</label>
+      <textarea id="claim" rows="2" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
+      <div class="chips" id="chips"><span>Try:</span></div>
+      <div class="row">
+        <button id="read-button">Read this claim</button>
+        <button type="button" class="quiet" id="example">See a saved example</button>
+      </div>
+      <p id="read-note" role="status"></p>
+    </form>
+  </div>
+  <button type="button" class="pause" id="pause">Pause</button>
 </header>
 
-<form id="read">
-  <p>Someone told you life there is cheap? Send another you to live it first.</p>
-  <label for="claim" class="hide">What did they tell you?</label>
-  <div class="bar">
-    <input id="claim" maxlength="500" autocomplete="off" required placeholder="“You can live well in Porto on $900 a month”">
-    <button id="read-button">Check it</button>
+<main>
+<section class="band" id="confirm" hidden>
+  <h2 tabindex="-1">Did we understand it?</h2>
+  <p id="understood"></p>
+  <form id="visit">
+    <fieldset class="ticket">
+      <legend>The claim</legend>
+      <label for="city">City</label>
+      <input id="city" list="cities" autocomplete="off" required>
+      <label for="amount">Amount each month</label>
+      <div class="money"><input id="amount" type="number" min="1" step="any" inputmode="decimal" required><select id="currency" aria-label="Currency of the claim"></select></div>
+      <label for="people">How many people is it for?</label>
+      <input id="people" type="number" min="1" max="20" value="1" required>
+    </fieldset>
+    <fieldset class="ticket">
+      <legend>You</legend>
+      <label for="other">A second city to compare</label>
+      <input id="other" list="cities" autocomplete="off" required>
+      <label for="savings">Your savings</label>
+      <div class="money"><input id="savings" type="number" min="0" step="any" inputmode="decimal" required><select id="savings-currency" aria-label="Currency of your savings"></select></div>
+      <p class="small">Your savings are used only to work out the months. We don't store them, and the AI and the copies never see them.</p>
+    </fieldset>
+    <div><button id="visit-button">Send the other me</button><p id="visit-note" role="status"></p></div>
+  </form>
+  <datalist id="cities"></datalist>
+</section>
+
+<section id="results" hidden>
+  <div class="band answer">
+    <p id="saved" hidden></p>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="reason" role="status"></p>
+    <div id="scale" hidden></div>
   </div>
-  <div class="row"><button type="button" id="example">Watch an example</button><span id="read-note" role="status"></span></div>
-</form>
-
-<form id="visit" hidden>
-  <p class="note" id="understood"></p>
-  <p class="story">
-    They said <input id="people" type="number" min="1" max="20" value="1" required aria-label="How many people the claim is for"> <span id="heads">person</span>
-    can live in <input id="city" list="cities" autocomplete="off" required aria-label="City in the claim" placeholder="Porto, Portugal">
-    on <input id="amount" type="number" min="1" step="any" inputmode="decimal" required aria-label="Amount each month" placeholder="900"><select id="currency" aria-label="Currency of the claim"></select> a month.
-  </p>
-  <p class="story">
-    Send one of me there and one to <input id="other" list="cities" autocomplete="off" required aria-label="A second city to compare" placeholder="Toronto, Canada">,
-    with my savings of <input id="savings" type="number" min="0" step="any" inputmode="decimal" required aria-label="Your savings" placeholder="5000"><select id="savings-currency" aria-label="Currency of your savings"></select>.
-  </p>
-  <div class="row"><button id="visit-button">Send us both</button><span class="note">Your savings stay on our main computer. The AI and the copies never see them.</span></div>
-  <p id="visit-note" role="status"></p>
-</form>
-<datalist id="cities"></datalist>
-
-<div id="labels" aria-hidden="true"></div>
-<section id="stay" aria-label="Your stay in both cities" hidden>
-  <div class="half"></div>
-  <div class="half"></div>
-  <div id="days"><b></b><span></span></div>
+  <div class="places" id="places"></div>
+  <p class="band small" id="credits"></p>
 </section>
-<div id="caption" role="status"></div>
-<div id="flash" aria-hidden="true"></div>
+</main>
 
-<section id="answer" hidden>
-  <p id="asked"></p>
-  <h2 id="verdict" tabindex="-1"></h2>
-  <p id="reason"></p>
-  <div id="lengths"></div>
-  <div class="row"><button type="button" id="proof">See every price and both postcards</button><button type="button" class="quiet" id="again">Check another claim</button></div>
-</section>
-
-<dialog id="desk" aria-label="Prices and postcards">
-  <form method="dialog"><button>Close</button></form>
-  <div class="places"></div>
-  <p class="facts" id="credits"></p>
-  <p class="facts">City prices: <a href="https://nostos.navoy.io">Nostos</a>, CC BY 4.0. Weather: <a href="https://open-meteo.com">Open-Meteo</a>. Exchange rates: <a href="https://www.exchangerate-api.com">Exchange Rate API</a>. The planets are miniatures, not maps: each is painted in colours from the city's photo and grows with its population.</p>
-</dialog>
-<footer>Made for Fly.io Hack-mas. The agent runs on a Fly.io Sprite and copies itself for every visit.</footer>
+<footer class="band">
+  <p>Made for Fly.io Hack-mas. The agent runs on a Fly.io Sprite and copies itself for every visit.</p>
+  <p>City prices: <a href="https://nostos.navoy.io">Nostos</a>, CC BY 4.0. Weather: <a href="https://open-meteo.com">Open-Meteo</a>. Exchange rates: <a href="https://www.exchangerate-api.com">Exchange Rate API</a>.</p>
+  <p id="hero-credit"></p>
+</footer>
 <script type="module" src="/app.js"></script>
 </body>
 </html>

@@ -123,7 +123,7 @@ test("serves the page and the list of cities", async (t) => {
   await new Promise((done) => app.listen(0, "127.0.0.1", done));
   t.after(() => app.close());
   const get = (path) => fetch(`http://127.0.0.1:${app.address().port}${path}`);
-  for (const path of ["/", "/?ref=x", "/style.css", "/app.js", "/next", "/world.js", "/journey.json"]) assert.equal((await get(path)).status, 200, path);
+  for (const path of ["/", "/?ref=x", "/style.css", "/app.js", "/scene.js", "/example.json"]) assert.equal((await get(path)).status, 200, path);
   assert.ok((await (await get("/api/cities")).json()).some(([name]) => name === "Porto"));
   assert.equal((await get("/../package.json")).status, 404);
 });

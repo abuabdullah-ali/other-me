@@ -70,8 +70,8 @@ are missing from `public/photos`. Their authors and licenses are in `data/photos
 
 ## The 3D journey
 
-The page is a miniature Earth, two of you, and a stay in both cities day by day.
-`public/world.js` draws it, `public/miniature.js` holds the models and `public/app.js` tells the story.
+`/next` is the new page: a miniature Earth, two of you, and a stay in both cities day by day.
+`public/world.js` draws it, `public/miniature.js` holds the models and `public/next.js` tells the story.
 Run `npm ci` first, because the page uses three.js and the world-atlas coastlines from npm.
 Add `?lite=1` for the lighter version.
 
