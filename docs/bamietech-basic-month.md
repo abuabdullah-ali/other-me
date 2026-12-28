@@ -39,6 +39,10 @@ Do **not** include these in the basic monthly total:
 
 ## How This Maps to `Other Me` Verdicts
 
+**For prices our team collects by hand, such as Lagos:**
+
 - **Low end (`cost.low`):** 1-bedroom outside the centre + home-cooked groceries + public transit + basic utilities/power + reliable internet + essentials. Used to show the *longest* a user's savings could last.
 - **High end (`cost.high`):** 1-bedroom in the centre + mixed groceries/basic meals + transit with occasional ride-hailing + full seasonal utilities/backup power + fibre internet + basic health buffer.
 - **Data collection rule (for city contributors):** Every price collected for these categories must include a **public link** anyone can open, the **date checked (`YYYY-MM-DD`)**, and the **local currency figure** alongside its USD equivalent.
+
+**For the cities already in Other Me:** the monthly total comes from an outside source, and our data does not say exactly what it includes. The high end is that total. The low end is the same total minus what you save by renting outside the centre. The rules are in [`src/verdict.mjs`](../src/verdict.mjs).
