@@ -11,7 +11,7 @@ You can help without writing code, and without installing anything. All you need
 | Report a problem | [Fill in the problem form](https://github.com/abuabdullah-ali/other-me/issues/new?template=bug.yml) |
 
 A price needs a link that anyone can open, and a date. We can't use a price without them.
-[What a basic month includes](docs/bamietech-basic-month.md) lists the prices we need and what to leave out.
+[What a basic month includes](docs/labits-basic-month.md) lists the prices we need and what to leave out.
 
 ### Sending a file in your browser
 
