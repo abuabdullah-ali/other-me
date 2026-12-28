@@ -1,70 +1,10 @@
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
-import { findCity } from "./cities.mjs";
-import { checkClaim, grade, monthlyCost, proofCards, savingsMonths } from "./verdict.mjs";
-import * as live from "./live.mjs";
-import * as ai from "./ai.mjs";
+import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
-class InputError extends Error {}
-
-function cityFrom(input, field) {
-  if (typeof input?.name !== "string" || !input.name.trim()) throw new InputError(`${field}: enter a city`);
-  if (input.country != null && typeof input.country !== "string") throw new InputError(`${field}: country must be text`);
-  const { city } = findCity(input.name, input.country);
-  if (!city) throw new InputError(`${field}: we have no prices for ${input.name}`);
-  return city;
-}
-
-function amountFrom(value, field, { allowZero = false } = {}) {
-  if (typeof value !== "number" || !Number.isFinite(value) || value < 0 || (value === 0 && !allowZero))
-    throw new InputError(`${field}: enter an amount`);
-  return value;
-}
-
-/** Runs one check. Savings stay in this process and are never sent to another service. */
-export async function runCheck(body, { getRates, getPastWeek } = live) {
-  const claimCity = cityFrom(body?.claim?.city, "claim city");
-  const otherCity = cityFrom(body?.otherCity, "second city");
-  const amount = amountFrom(body.claim.amount, "claimed amount");
-  const savings = amountFrom(body.savings?.amount, "savings", { allowZero: true });
-
-  const rates = await getRates();
-  const usd = (value, currency) => {
-    try {
-      return live.toUsd(value, currency ?? "USD", rates);
-    } catch {
-      throw new InputError(`we cannot convert ${currency}`);
-    }
-  };
-  const claimUsd = usd(amount, body.claim.currency);
-  const savingsUsd = usd(savings, body.savings.currency);
-
-  const describe = async (city) => ({
-    name: city.name, country: city.country, quality: grade(city), cost: monthlyCost(city),
-    months: savingsMonths(city, savingsUsd), proof: proofCards(city),
-    // A missing forecast should not stop the price check.
-    weather: await getPastWeek(city).catch(() => null),
-  });
-  const { verdict, reason } = body.claim.people > 1
-    ? { verdict: "not enough evidence", reason: "our prices are for one person, and this claim is about more" }
-    : checkClaim(claimCity, claimUsd);
-  const places = await Promise.all([claimCity, otherCity].map(describe));
-  return { verdict, reason, claimUsd, places, rates: { asOf: rates.asOf, credit: rates.credit } };
-}
-
-async function readClaim(body, { readClaim }) {
-  if (typeof body?.text !== "string" || !body.text.trim()) throw new InputError("paste a claim first");
-  if (body.text.length > 500) throw new InputError("keep the claim under 500 characters");
-  return readClaim(body.text);
-}
-
-async function writePostcard(body, { getPastWeek, writePostcard }) {
-  const city = cityFrom(body?.city, "city");
-  const week = await getPastWeek(city);
-  return writePostcard(city, week[Math.floor(Math.random() * week.length)]);
-}
-
-const ROUTES = { "/api/read-claim": readClaim, "/api/check": runCheck, "/api/postcard": writePostcard };
+// OpenRouter gives 50 free requests a day. A visit uses three, or six if the first model is busy.
+const DAILY_VISITS = 10;
+const DAILY_CLAIMS = 15;
 
 async function readJson(req) {
   let text = "";
@@ -80,7 +20,48 @@ async function readJson(req) {
   }
 }
 
-export function createApp(services = { ...live, ...ai }) {
+class LimitError extends Error {}
+
+function dailyLimit(max, message) {
+  let day, used;
+  return () => {
+    const today = new Date().toISOString().slice(0, 10);
+    if (day !== today) [day, used] = [today, 0];
+    if (used >= max) throw new LimitError(message);
+    used++;
+  };
+}
+
+export function createApp(deps = services) {
+  const countVisit = dailyLimit(DAILY_VISITS, "all of today's free visits are used");
+  const countClaim = dailyLimit(DAILY_CLAIMS, "all of today's free claim readings are used");
+  let busy = false;
+
+  const answers = {
+    async "/api/read-claim"(body) {
+      if (typeof body?.text !== "string" || !body.text.trim()) throw new InputError("paste a claim first");
+      if (body.text.length > 500) throw new InputError("keep the claim under 500 characters");
+      countClaim();
+      return deps.readClaim(body.text);
+    },
+    "/api/city": (body) => inspectCity(body, deps),
+    "/api/postcard": (body) => sendPostcard(body, deps),
+  };
+
+  async function visit(req, res) {
+    const request = await readRequest(await readJson(req), deps);
+    if (busy) throw new LimitError("another visit is running, please try again in a minute");
+    countVisit();
+    busy = true;
+    try {
+      res.writeHead(200, { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" });
+      await runVisit(request, (event) => res.write(`${JSON.stringify(event)}\n`), deps);
+    } finally {
+      busy = false;
+    }
+    res.end();
+  }
+
   return createServer(async (req, res) => {
     const send = (status, body) => {
       res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
@@ -88,16 +69,22 @@ export function createApp(services = { ...live, ...ai }) {
     };
     try {
       if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
-      if (req.method === "POST" && Object.hasOwn(ROUTES, req.url))
-        return send(200, await ROUTES[req.url](await readJson(req), services));
+      if (req.method === "POST" && req.url === "/api/visit") return await visit(req, res);
+      if (req.method === "POST" && Object.hasOwn(answers, req.url))
+        return send(200, await answers[req.url](await readJson(req)));
       send(404, { error: "not found" });
     } catch (error) {
-      if (error instanceof InputError) return send(400, { error: error.message });
-      console.error(error);
-      send(502, { error: "one of our sources did not answer, please try again" });
+      const status = error instanceof InputError ? 400 : error instanceof LimitError ? 429 : 502;
+      const message = status === 502 ? "one of our sources did not answer, please try again" : error.message;
+      if (status === 502) console.error(error);
+      if (!res.headersSent) return send(status, { error: message });
+      res.end(`${JSON.stringify({ type: "error", error: message })}\n`);
     }
   });
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href)
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   createApp().listen(process.env.PORT ?? 8080, () => console.log("Other Me is running"));
+  // Copies need a saved state to start from. Copies themselves skip this.
+  services.prepare().catch((error) => console.error(error.message));
+}

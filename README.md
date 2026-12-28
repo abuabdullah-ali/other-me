@@ -5,24 +5,54 @@ Before you believe it, send another you to check.
 Paste a claim such as "You can live well in Porto on $900 a month". Other Me checks it
 against real prices and shows how long your own savings would last.
 
-**Status:** the checks and the AI steps work on a Fly.io Sprite. The page and the copies
-the agent makes of itself are not built yet.
+**Status:** the agent works on a Fly.io Sprite: it copies itself, checks both cities and
+writes the postcards. The page is not built yet.
 
 - `npm test` runs the tests.
 - `node scripts/check-claims.mjs` checks the real claims in `data/claims.json`.
 
+## How a visit works
+
+1. The visitor pastes a claim. A free AI model turns it into a city, an amount and a period,
+   and the visitor corrects anything it got wrong.
+2. The main Sprite makes two copies of itself, one for each city.
+3. Each copy collects its city's prices and the past week's weather, and writes a postcard.
+4. The main Sprite gives the verdict with ordinary code, not AI, and deletes the copies.
+
+The visitor's savings stay in the main Sprite. The AI and the copies never see them.
+
 ## For the page
 
 Start with `npm start`, then POST JSON to port 8080. Errors come back as `{ "error": "..." }`.
+Status 400 means the visitor should fix something, and 429 means a limit was reached.
 
-| Address | Send | Get |
-| --- | --- | --- |
-| `/api/read-claim` | `{ text }` | what the agent understood, for the visitor to correct |
-| `/api/check` | `{ claim: { city: { name, country }, amount, currency, people }, otherCity: { name, country }, savings: { amount, currency } }` | verdict, months, proof cards and weather. `amount` is per month |
-| `/api/postcard` | `{ city: { name, country } }` | a postcard about a real day last week |
+`/api/read-claim` takes `{ text }` and returns what the agent understood.
 
-The AI steps only work on a Sprite, through its OpenRouter connector. The key is never in
-this code. The AI does not decide the verdict and is never sent the visitor's savings.
+`/api/visit` takes this, where the claimed amount is per month:
+
+```json
+{
+  "claim": { "city": { "name": "Porto", "country": "Portugal" }, "amount": 900, "currency": "USD", "people": 1 },
+  "otherCity": { "name": "Lagos", "country": "Nigeria" },
+  "savings": { "amount": 5000, "currency": "USD" }
+}
+```
+
+It answers with one JSON object per line, as each part arrives. `city` is 0 for the claimed
+city and 1 for the second one.
+
+| `type` | What it holds |
+| --- | --- |
+| `start` | city names, the claim in US dollars, and the exchange rate credit, which must be shown |
+| `arrived` | a copy is ready. `by` is `main` if copying failed and the main Sprite did the work |
+| `city` | `quality`, `cost`, `months`, `proof` cards and `weather` |
+| `verdict` | `verdict` and `reason` |
+| `postcard` | `postcard.text`, or `postcard: null` if it could not be written |
+| `error` | something failed after the visit started |
+| `end` | nothing more is coming |
+
+The AI steps and copies only work on a Sprite. The OpenRouter key stays in Fly.io's
+connector and is never in this code.
 
 ## Prices
 
