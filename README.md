@@ -6,7 +6,7 @@
 
 **Before you believe it, send another you to check.**
 
-![Fly.io Hack-mas 2026](https://img.shields.io/badge/Fly.io-Hack--mas_2026-d3122e)
+![Fly.io Hack-mas 2026](https://img.shields.io/badge/Fly.io-Hack--mas_2026-c4301a)
 ![Runs on Sprites](https://img.shields.io/badge/runs_on-Sprites-1c1214)
 ![Node 20 or newer](https://img.shields.io/badge/Node-20+-40616f)
 ![No npm dependencies](https://img.shields.io/badge/npm_dependencies-0-40616f)
@@ -14,7 +14,7 @@
 
 [The problem](#the-problem) · [How it works](#how-it-works) · [Architecture](#architecture) · [Verdicts](#how-the-verdict-is-decided) · [Run it](#run-it) · [Limits](#what-it-cannot-do) · [Team](#team)
 
-<img src="docs/stay.webp" width="800" alt="The same traveller in Porto and Toronto. Days turn to nights, rain falls, and the savings on both sides count down.">
+<img src="docs/stay.webp" width="800" alt="One room with two windows, Porto on the left and Toronto on the right. Days turn to nights, rain falls on the glass, the savings count down and the furniture disappears.">
 
 </div>
 
@@ -30,9 +30,12 @@ Other Me does that check. It is an agent that lives on a Fly.io Sprite. Give it 
 savings and a second city to compare. It copies itself, sends one of you to each city, and comes
 back with a verdict, the price behind every number, and two postcards.
 
-In our saved example, the $900 promised for a month in Porto is gone on day 17.
+You watch the answer happen. Your room gets two windows, one for each city. Sun, rain and night
+move across it as they were recorded there, and your things disappear as the money runs out, until
+only the suitcase is left. In our saved example, the $900 promised for a month in Porto is gone on
+day 17.
 
-<img src="docs/home.jpg" alt="The homepage: the headline, a box to paste a claim into, and two cut-out travellers standing in photos of Porto and Toronto">
+<img src="docs/home.jpg" alt="The homepage: the headline, a box to paste a claim into, and a furnished room whose window looks out on Toronto">
 
 ## How it works
 
@@ -42,7 +45,7 @@ In our saved example, the $900 promised for a month in Porto is gone on day 17.
 | 2. Split | The Sprite saves itself as it is now and makes two copies, one for each city. | The main Sprite |
 | 3. Check | Each copy collects its city's prices and the past year of recorded weather. | The copies |
 | 4. Decide | The claim is compared with real prices, and your savings are counted down. | Ordinary code, not AI |
-| 5. Live it | You watch the stay day by day, in real photos under the weather recorded there. | Your browser |
+| 5. Live it | The room splits in two, and you watch the stay day by day in the weather recorded there. | Your browser |
 | 6. Prove it | A receipt for each city, where every price names its source and date. | Ordinary code |
 | 7. Write home | Each copy sends a postcard about one real day last week, then is deleted. | The copies, with a free AI model |
 
@@ -113,9 +116,18 @@ To stay inside free plans, the server runs one visit at a time and at most ten a
 </details>
 
 <details>
-<summary><b>Making the city photos again</b></summary>
+<summary><b>Making the pictures again</b></summary>
 
-The page relights each photo in a shader: day, night, rain, snow, fog and depth. For that it needs a
+**The room** is modelled in Blender. Each light is drawn on its own, in plain white: the sky from each
+window, four positions of the sun, and the lamp, for six stages of an emptying room. The page adds
+them together in the colours of the moment, so one set of drawings gives every hour and weather.
+
+```sh
+pip install bpy OpenEXR numpy pillow
+sh scripts/room/make-room.sh       # about an hour, writes public/room
+```
+
+**The cities** are real photos. The page relights each photo in a shader: day, night, rain, snow, fog and depth. For that it needs a
 map of the sky, the windows and the distance in each photo.
 
 ```sh
@@ -139,8 +151,10 @@ src/
   cities.mjs      finds a city by name
 public/
   app.js          the page: the claim, the visit and the answer
+  home.js         the room on the homepage
   month.js        the stay, day by day
-  living.js       the shader that relights the photos
+  room.js         the shader that lights the room
+  living.js       the shader that relights the city photos
 data/             city prices with sources, real claims, photo credits
 scripts/          rebuild the data, the photos and the saved example
 test/             tests that need no network and no Sprite
@@ -152,7 +166,7 @@ docs/             pictures and the API
 - Prices are for **one person** and a basic month. Your life may cost more or less.
 - No African city has locally collected prices in our source yet, so none can get a clear yes or no.
 - Prices have dates, and some are older than others. Every receipt shows them.
-- The photos are real, but the light and weather on them are effects. The page says so.
+- The city photos are real, but the room is drawn and the light and weather are effects. The page says so.
 - It is not financial or immigration advice.
 
 ## Team
@@ -179,4 +193,5 @@ The code is under the [MIT license](LICENSE). The data and photos keep their own
 - **City prices:** Nostos (Navoy), nomad-cities-2026, CC BY 4.0. Each figure keeps its own source.
 - **Exchange rates:** [ExchangeRate-API](https://www.exchangerate-api.com). **Weather:** [Open-Meteo](https://open-meteo.com).
 - **Photos:** Wikimedia Commons. Authors and licenses are in [`data/photos.json`](data/photos.json) and shown on the page.
+- **Furniture:** the chair, the plant and the flowers are from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), CC BY 4.0 and CC0.
 - **Depth maps:** made with [MiDaS](https://github.com/isl-org/MiDaS) v2.1, MIT license.

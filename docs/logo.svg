@@ -7,10 +7,10 @@
     </g>
   </defs>
   <g clip-path="url(#card)">
-    <rect width="240" height="240" fill="#d3122e"/>
-    <path d="M136 0h104v240H88z" fill="#8f0a1e"/>
+    <rect width="240" height="240" fill="#c4301a"/>
+    <path d="M136 0h104v240H88z" fill="#7c1b0d"/>
     <g stroke="#fff" stroke-width="7" stroke-linejoin="round">
-      <use href="#you" x="0" y="0" transform="translate(66 38) scale(1.02)" fill="#8f0a1e"/>
+      <use href="#you" x="0" y="0" transform="translate(66 38) scale(1.02)" fill="#7c1b0d"/>
       <use href="#you" x="0" y="0" transform="translate(-10 38) scale(1.02)" fill="#fff"/>
     </g>
   </g>

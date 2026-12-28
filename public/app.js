@@ -1,7 +1,6 @@
-import { createLiving } from "/living.js";
+import { createHome } from "/home.js";
 import { createMonth } from "/month.js";
 import { scene } from "/scene.js";
-import { traveller } from "/traveller.js";
 import { weatherOn } from "/weather.js";
 
 const $ = (id) => document.getElementById(id);
@@ -26,82 +25,32 @@ function setPhoto(node, id) {
   node.style.backgroundImage = `url("${photo(id)}")`;
 }
 
-// The opening picture: one of you becomes two, in a new pair of cities each time.
-const PAIRS = [["porto", "Porto", "toronto", "Toronto"], ["bangkok", "Bangkok", "vancouver", "Vancouver"], ["istanbul", "Istanbul", "tokyo", "Tokyo"], ["lagos", "Lagos", "cape-town", "Cape Town"]];
+// The opening screen: one room, whose window looks out on another city in turn.
+const VIEWS = [["toronto", "Toronto"], ["bangkok", "Bangkok"], ["istanbul", "Istanbul"], ["porto", "Porto"], ["tokyo", "Tokyo"]];
+let home = null;
 
-function drawPair([id, name, otherId, otherName]) {
-  const one = el("div", "city one"), two = el("div", "city two");
-  setPhoto(one, id);
-  setPhoto(two, otherId);
-  const stage = $("stage"), [here, there] = [cityNamed(name), cityNamed(otherName)];
-  stage.replaceChildren(one, two, ...(opening ? [opening.canvas] : []), el("div", "shade"));
-  stage.insertAdjacentHTML("beforeend", traveller(photo(otherId), there.credit) + traveller(photo(id), here.credit));
-  opening?.show([here, there]);
-  stage.append(el("span", "tag first", `You, in ${name}`), el("span", "tag", `You, in ${otherName}`));
+/** The room as a plain picture, for browsers that cannot draw it and people who want less motion. */
+function plainRoom() {
+  home = null;
+  $("stage").replaceChildren();
+  $("stage").classList.add("plain");
+  $("pause").hidden = true;
 }
 
-/** Brings the opening photos to life: the light turns from day to night. Wide screens only. */
-function createOpening() {
-  if (still.matches || innerWidth < 900 || innerWidth < innerHeight) return null;
-  const canvas = el("canvas"), living = createLiving(canvas);
-  if (!living) return null;
-  canvas.hidden = true;
-  let pair = null, asked = 0, playing = true, time = 0, last = 0, lean = 0, leanTo = 0;
-  const air = { cloud: 0.35, rain: 0, snow: 0, fog: 0 };
-  document.querySelector(".hero").addEventListener("pointermove", (e) => { leanTo = (e.clientX / innerWidth - 0.5) * 1.6; });
-  requestAnimationFrame(function draw(now) {
-    requestAnimationFrame(draw);
-    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
-    last = now;
-    if (!pair || !playing || month || scrollY > innerHeight || document.hidden) return;
-    time += dt;
-    lean += (leanTo - lean) * Math.min(1, dt * 3);
-    const w = canvas.clientWidth / canvas.clientHeight, up = Math.sin((0.1 + time / 26) * Math.PI * 2);
-    const ease = (n) => Math.min(1, Math.max(0, n)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, n)));
-    const view = { air, night: 1 - ease((up + 0.5) / 0.6), dusk: ease(1 - Math.abs(up + 0.1) / 0.4), life: 1 };
-    canvas.hidden = !living.draw([{ ...view, city: pair[0], box: [0, 0, w * 0.74, 1] }, { ...view, city: pair[1], box: [w * 0.645, 0, w * 0.355, 1] }], { x: w * 0.695, y: 0.5, slope: w * 0.09 }, time, lean);
+function openRoom() {
+  home = still.matches ? null : createHome($("stage"));
+  if (!home) return plainRoom();
+  home.lost = plainRoom;
+  let turn = 0;
+  const show = ([, name]) => home?.show(cityNamed(name)).catch(() => {});
+  show(VIEWS[0]);
+  $("pause").addEventListener("click", () => {
+    home.playing = !home.playing;
+    $("pause").textContent = home.playing ? "Pause" : "Play";
   });
-  return {
-    canvas,
-    play(on) { playing = on; },
-    async show(cities) {
-      const mine = ++asked, loaded = await Promise.all(cities.filter((c) => c.credit).map((c) => living.city(c))).catch(() => []);
-      if (mine !== asked) return;
-      pair = loaded.length === 2 ? loaded : null;
-      canvas.hidden = !pair;
-    },
-  };
-}
-
-const load = (id) => new Promise((done, failed) => {
-  const image = new Image();
-  image.onload = done;
-  image.onerror = failed;
-  image.src = photo(id);
-});
-{
-  let turn = 0, playing = !still.matches;
-  const button = $("pause");
-  button.hidden = still.matches;
-  button.addEventListener("click", () => {
-    playing = !playing;
-    button.textContent = playing ? "Pause" : "Play";
-    opening?.play(playing);
-  });
-  setInterval(async () => {
-    if (month || !playing || document.hidden || scrollY > innerHeight / 2) return;
-    const pair = PAIRS[++turn % PAIRS.length];
-    // Wait for both photos, so the picture never blinks.
-    if (await Promise.all([load(pair[0]), load(pair[2])]).catch(() => null)) drawPair(pair);
-  }, 7000);
-}
-
-// The cities and the two of you move by different amounts, which gives depth.
-if (!still.matches && matchMedia("(hover: hover)").matches) {
-  document.querySelector(".hero").addEventListener("pointermove", (e) => {
-    const x = e.clientX / innerWidth - 0.5;
-    [...$("stage").querySelectorAll("svg")].forEach((node, i) => { node.style.translate = `${(x * (i ? -30 : 30)).toFixed(1)}px 0`; });
-  });
+  setInterval(() => {
+    if (home && !month && home.playing && !document.hidden && scrollY < innerHeight / 2) show(VIEWS[++turn % VIEWS.length]);
+  }, 8000);
 }
 
 for (const [label, claim] of [["Bangkok on $800", "You can live well in Bangkok on $800 a month"], ["Dubai on $2,000", "$2,000 a month is enough in Dubai"], ["Lisbon on €700", "You only need 700 euros a month in Lisbon"]]) {
@@ -119,15 +68,12 @@ function setCurrency(select, code) {
   select.value = code;
 }
 
-const opening = createOpening();
-drawPair(PAIRS[0]);
-
 const citiesReady = fetch("/api/cities").then((r) => r.json()).then((list) => {
   for (const [name, country, id, credit] of list) cities.set(`${name}, ${country}`, { name, country, id, credit });
   $("cities").append(...[...cities.keys()].map((label) => new Option(label)));
-  $("hero-credit").append("Opening photos, cropped: ", ...PAIRS.flatMap((p) => [creditFor(cityNamed(p[1])), ", ", creditFor(cityNamed(p[3])), ", "]).slice(0, -1), ".");
-  drawPair(PAIRS[0]);
+  $("hero-credit").append("Opening photos, cropped: ", ...VIEWS.flatMap(([, name]) => [creditFor(cityNamed(name)), ", "]).slice(0, -1), ".");
 }).catch(() => {}); // The form still works without suggestions.
+citiesReady.then(openRoom);
 
 /** The largest city with this name, or the one in the given country. */
 function cityNamed(name, country) {
@@ -162,15 +108,15 @@ function openMonth(found) {
   month?.end();
   trip = { places: [] };
   const root = $("month"), before = document.activeElement;
-  month = still.matches ? null : createMonth(root, found);
-  if (!month) return;
-  const mine = month;
+  if (!home) return;
   root.classList.remove("leaving");
   root.hidden = false;
+  month = createMonth(root, found, home);
+  const mine = month;
   document.body.style.overflow = "hidden";
   document.querySelector("main").inert = true;
   document.querySelector(".hero").inert = true;
-  month.say("The agent is copying itself. One of you is going to each city.");
+  month.say("The agent is copying itself. One of you is moving to each city.");
   mine.over.then(async () => {
     if (month !== mine) return;
     month = null;
@@ -183,7 +129,10 @@ function openMonth(found) {
     verdict.focus({ preventScroll: true });
     root.classList.add("leaving");
     await new Promise((done) => setTimeout(done, 700));
-    if (!month) { root.hidden = true; root.replaceChildren(); }
+    if (month) return;
+    home?.takeBack();
+    root.hidden = true;
+    root.replaceChildren();
   });
 }
 
@@ -228,12 +177,9 @@ function drawPlaces(names, countries = []) {
   $("scale").hidden = true;
   $("credits").textContent = "";
   const found = names.map((name, i) => cityNamed(name, countries[i]));
-  places = found.map((city, i) => {
+  places = found.map((city) => {
     const card = el("article", "place"), view = el("div", "view checking"), desk = el("div", "desk");
     if (city.credit) setPhoto(view, city.id);
-    // Each of you is cut out of the other's city.
-    const other = found[1 - i];
-    view.insertAdjacentHTML("beforeend", traveller(other.credit && photo(other.id), other.credit));
     const status = el("p", "status", "On the way…");
     view.append(el("h3", "", city.name), status);
     card.append(view, desk);

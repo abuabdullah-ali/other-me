@@ -6,15 +6,12 @@
 const SHADER = `#version 300 es
 precision highp float;
 out vec4 result;
-uniform vec2 uSize;        // the canvas, in units where its height is 1
-uniform float uPixel, uTime, uFine;
-uniform vec3 uEdge;        // the line between the cities: point x, y and slope
-uniform float uTurned;     // 1 when the cities are one above the other
-uniform sampler2D uPhotoA, uSceneA, uPhotoB, uSceneB;
-uniform vec4 uBoxA, uBoxB; // where each photo lies: x, y, width, height
-uniform vec4 uAirA, uAirB; // cloud, rain, snow, fog
-uniform vec4 uLifeA, uLifeB; // night, dusk, colour left, evening photo
-uniform float uFlashA, uFlashB, uLean;
+uniform vec2 uSize;        // the picture, in units where its height is 1
+uniform float uPixel, uTime, uFine, uFlash, uLean, uSide;
+uniform sampler2D uPhoto, uScene;
+uniform vec4 uBox;         // where the photo lies: x, y, width, height
+uniform vec4 uAir;         // cloud, rain, snow, fog
+uniform vec4 uLife;        // night, dusk, colour left, evening photo
 
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -133,21 +130,17 @@ vec3 city(sampler2D photo, sampler2D scene, vec4 box, vec2 at, vec4 air, vec4 li
 }
 
 void main() {
-  vec2 at = vec2(gl_FragCoord.x, uSize.y / uPixel - gl_FragCoord.y) * uPixel;
-  float d = uTurned > 0.5 ? (at.y - uEdge.y) + (at.x - uEdge.x) * uEdge.z : (at.x - uEdge.x) + (at.y - uEdge.y) * uEdge.z;
-  bool second = d > 0.0;
-  vec3 c = second ? city(uPhotoB, uSceneB, uBoxB, at, uAirB, uLifeB, uFlashB, 1.0) : city(uPhotoA, uSceneA, uBoxA, at, uAirA, uLifeA, uFlashA, 0.0);
-  float night = second ? uLifeB.x : uLifeA.x;
+  vec2 at = gl_FragCoord.xy * uPixel;
+  vec3 c = city(uPhoto, uScene, uBox, at, uAir, uLife, uFlash, uSide);
   vec3 film = c * 1.12;
   film = clamp(film * (2.51 * film + 0.03) / (film * (2.43 * film + 0.59) + 0.14), 0.0, 1.0);
-  c = pow(mix(min(c, 1.0), film, night), vec3(1.0 / 2.2));
-  c = mix(c, vec3(1.0), smoothstep(uPixel * 1.2 + 0.0022, 0.0022, abs(d)));
+  c = pow(mix(min(c, 1.0), film, uLife.x), vec3(1.0 / 2.2));
   result = vec4(c + (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) * 0.016, 1.0);
 }`;
 
-const NAMES = ["uSize", "uPixel", "uTime", "uFine", "uEdge", "uTurned", "uBoxA", "uBoxB", "uAirA", "uAirB", "uLifeA", "uLifeB", "uFlashA", "uFlashB", "uLean", "uPhotoA", "uSceneA", "uPhotoB", "uSceneB"];
+const NAMES = ["uSize", "uPixel", "uTime", "uFine", "uFlash", "uLean", "uSide", "uPhoto", "uScene", "uBox", "uAir", "uLife"];
 
-const image = (url) => new Promise((done, failed) => {
+export const image = (url) => new Promise((done, failed) => {
   const node = new Image();
   node.onload = () => done(node);
   node.onerror = failed;
@@ -173,17 +166,12 @@ function horizon() {
   return [photo, scene];
 }
 
-/**
- * Starts drawing on a canvas. Returns null where the browser cannot do it, and
- * the page then keeps its plain photos.
- */
-export function createLiving(canvas) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
-  if (!gl) return null;
+/** Builds a program that covers the whole picture. Returns null if this device cannot run it. */
+export function createProgram(gl, source, names) {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main() { gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0); }"], [gl.FRAGMENT_SHADER, SHADER]]) {
+  for (const [type, code] of [[gl.VERTEX_SHADER, "#version 300 es\nvoid main() { gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0); }"], [gl.FRAGMENT_SHADER, source]]) {
     const shader = gl.createShader(type);
-    gl.shaderSource(shader, source);
+    gl.shaderSource(shader, code);
     gl.compileShader(shader);
     gl.attachShader(program, shader);
   }
@@ -192,11 +180,14 @@ export function createLiving(canvas) {
     console.error(gl.getProgramInfoLog(program), ...gl.getAttachedShaders(program).map((s) => gl.getShaderInfoLog(s)));
     return null;
   }
-  gl.useProgram(program);
-  const at = Object.fromEntries(NAMES.map((name) => [name, gl.getUniformLocation(program, name)]));
-  ["uPhotoA", "uSceneA", "uPhotoB", "uSceneB"].forEach((name, i) => gl.uniform1i(at[name], i));
+  return { program, at: Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) };
+}
 
-  const known = new Map();
+/** Paints living cities with an existing WebGL2 context. Returns null if it cannot. */
+export function createLiving(gl) {
+  const made = createProgram(gl, SHADER, NAMES);
+  if (!made) return null;
+  const { program, at } = made, known = new Map();
   function texture(source) {
     const t = gl.createTexture();
     gl.activeTexture(gl.TEXTURE0);
@@ -207,13 +198,6 @@ export function createLiving(canvas) {
     for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, way, gl.MIRRORED_REPEAT);
     return t;
   }
-
-  // Start sharp, and draw fewer points if this device cannot keep up.
-  let sharp = Math.min(devicePixelRatio || 1, 1.5), slow = 0, last = 0, lost = false;
-  const phone = matchMedia("(pointer: coarse)").matches;
-  if (phone) sharp = Math.min(sharp, 1.25);
-  canvas.addEventListener("webglcontextlost", () => { lost = true; });
-
   return {
     /** Loads a city's photo and scene. Cities without a photo get an empty horizon. */
     async city({ id, credit }) {
@@ -227,43 +211,27 @@ export function createLiving(canvas) {
       }
       return known.get(key);
     },
-    /**
-     * Draws one picture. `edge` is { x, y, slope, turned } and each side is
-     * { city, box: [x, y, width, height], air, night, dusk, life, flash }, all
-     * measured in heights of the canvas. The photo covers its box.
-     */
-    draw(sides, edge, time, lean = 0, zoom = 1) {
-      if (lost) return false;
-      const wide = canvas.clientWidth, high = canvas.clientHeight;
-      if (!wide || !high) return true;
-      // Measure real time between pictures, leaving out pauses.
-      const now = performance.now(), took = now - last;
-      last = now;
-      if (took < 400) slow = slow * 0.95 + (took > 27 ? 1 : 0) * 0.05;
-      if (slow > 0.6 && sharp > 0.5) { sharp = Math.max(0.5, sharp * 0.8); slow = 0.2; }
-      const w = Math.round(wide * sharp), h = Math.round(high * sharp);
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-      gl.viewport(0, 0, w, h);
-      gl.uniform2f(at.uSize, w / h, 1);
+    /** Paints one city over the current picture, which is `w` by `h` points. Its first row is the top. */
+    paint({ city, air, night, dusk, life, flash = 0 }, w, h, { time, lean = 0, side = 0, fine = true }) {
+      const wide = w / h;
+      gl.useProgram(program);
+      [city.photo, city.scene].forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
+      gl.uniform1i(at.uPhoto, 0);
+      gl.uniform1i(at.uScene, 1);
+      gl.uniform2f(at.uSize, wide, 1);
       gl.uniform1f(at.uPixel, 1 / h);
       gl.uniform1f(at.uTime, time);
-      gl.uniform1f(at.uFine, phone || sharp < 0.8 ? 0 : 1);
+      gl.uniform1f(at.uFine, fine ? 1 : 0);
       gl.uniform1f(at.uLean, lean);
-      gl.uniform3f(at.uEdge, edge.x, edge.y, edge.slope);
-      gl.uniform1f(at.uTurned, edge.turned ? 1 : 0);
-      sides.forEach(({ city, box: [x, y, bw, bh], air, night, dusk, life, flash = 0 }, i) => {
-        const letter = "AB"[i];
-        [city.photo, city.scene].forEach((t, k) => { gl.activeTexture(gl.TEXTURE0 + i * 2 + k); gl.bindTexture(gl.TEXTURE_2D, t); });
-        // Cover the box, keep the landmark in it, and leave a margin for the movement.
-        const height = Math.max(bh, (bw * 1.05) / city.shape) * zoom, width = height * city.shape;
-        const left = Math.min(x - 0.012, Math.max(x + bw - width + 0.012, x + bw * 0.6 - width * city.focus));
-        gl.uniform4f(at[`uBox${letter}`], left, y + (bh - height) * 0.45, width, height);
-        gl.uniform4f(at[`uAir${letter}`], air.cloud, air.rain, air.snow, air.fog);
-        gl.uniform4f(at[`uLife${letter}`], night, dusk, life, city.evening);
-        gl.uniform1f(at[`uFlash${letter}`], flash);
-      });
+      gl.uniform1f(at.uSide, side);
+      gl.uniform1f(at.uFlash, flash);
+      // Cover the picture, keep the landmark in it, and leave a margin for the movement.
+      const height = Math.max(1.03, (wide * 1.05) / city.shape), width = height * city.shape;
+      const left = Math.min(-0.012, Math.max(wide - width + 0.012, wide * 0.5 - width * city.focus));
+      gl.uniform4f(at.uBox, left, (1 - height) * 0.6, width, height);
+      gl.uniform4f(at.uAir, air.cloud, air.rain, air.snow, air.fog);
+      gl.uniform4f(at.uLife, night, dusk, life, city.evening);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return true;
     },
   };
 }

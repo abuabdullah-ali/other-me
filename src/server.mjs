@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
@@ -20,6 +20,8 @@ const file = (name) => ({
 const photos = JSON.parse(readFileSync(new URL("../data/photos.json", import.meta.url), "utf8"));
 const has = (folder, id) => existsSync(new URL(`../public/${folder}/${id}.jpg`, import.meta.url));
 for (const id of Object.keys(photos)) if (!has("photos", id) || !has("scenes", id)) delete photos[id];
+// The drawings of the room: one for each light and each stage of the emptying room.
+const ROOM = new Set(existsSync(new URL("../public/room", import.meta.url)) ? readdirSync(new URL("../public/room", import.meta.url)) : []);
 const PAGES = {
   "/": file("index.html"),
   "/api/cities": {
@@ -30,7 +32,7 @@ const PAGES = {
     })),
   },
 };
-for (const name of ["style.css", "app.js", "month.js", "living.js", "scene.js", "traveller.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
+for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "home.js", "scene.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
 const SAFETY = {
@@ -119,6 +121,12 @@ export function createApp(deps = services) {
       if (photo && Object.hasOwn(photos, photo)) {
         const body = await readFile(new URL(`../public/${folder}/${photo}.jpg`, import.meta.url));
         res.writeHead(200, { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", ...SAFETY });
+        return res.end(body);
+      }
+      const [, drawing] = (req.method === "GET" && path.match(/^\/room\/([a-z0-9-]+)\.webp$/)) || [];
+      if (drawing && ROOM.has(`${drawing}.webp`)) {
+        const body = await readFile(new URL(`../public/room/${drawing}.webp`, import.meta.url));
+        res.writeHead(200, { "content-type": "image/webp", "cache-control": "public, max-age=86400", ...SAFETY });
         return res.end(body);
       }
       if (req.method === "POST" && req.url === "/api/visit") return await visit(req, res);
