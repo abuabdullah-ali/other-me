@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
-// OpenRouter gives 50 free requests a day. A visit uses three, or six if the first model is busy.
+// OpenRouter gives 50 free requests a day. A visit uses three, or more when a model is busy.
 const DAILY_VISITS = 10;
 const DAILY_CLAIMS = 15;
 

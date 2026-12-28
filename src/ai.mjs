@@ -4,7 +4,12 @@ import { findCity } from "./cities.mjs";
 import { grade, monthlyCost } from "./verdict.mjs";
 
 // Free models are often busy, so each request moves down this list until one answers.
-const MODELS = ["particle-ai/particle-1:free", "nvidia/nemotron-3.5-super-vl:free"];
+// The first writes best. The others answer in about 2 seconds with reasoning off.
+const MODELS = [
+  { model: "particle-ai/particle-1:free" },
+  { model: "nvidia/nemotron-3.5-super-vl:free", reasoning: { enabled: false } },
+  { model: "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free", reasoning: { enabled: false } },
+];
 const GATEWAY = "http://sprite.internal/v1/gateway/list";
 
 let baseUrl;
@@ -21,14 +26,14 @@ async function openRouterUrl() {
 export async function ask(system, user, accept) {
   const url = `${await openRouterUrl()}/chat/completions`;
   const problems = [];
-  for (const model of MODELS) {
+  for (const choice of MODELS) {
     try {
       const res = await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json" },
         signal: AbortSignal.timeout(25_000),
         body: JSON.stringify({
-          model, max_tokens: 2_000,
+          ...choice, max_tokens: 2_000,
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
         }),
       });
@@ -37,7 +42,7 @@ export async function ask(system, user, accept) {
       if (!text) throw new Error("empty reply");
       return accept(text);
     } catch (error) {
-      problems.push(`${model}: ${error.message}`);
+      problems.push(`${choice.model}: ${error.message}`);
     }
   }
   throw new Error(`no model gave a usable answer (${problems.join("; ")})`);
