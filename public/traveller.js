@@ -15,13 +15,20 @@ const LINES = "M77 42q23 9 46 0M84 90q16 13 32 0M100 104v178M62 214h22M116 214h2
 
 let count = 0;
 
-export function traveller(photo) {
+/** `about` says where the landmark is in the photo. With `drains`, the filling can sink: move the .level parts to lower it. */
+export function traveller(photo, about, drains) {
+  // Slide the photo until its landmark is inside the coat.
+  const { focus = 0.5, shape: wide = 1.5 } = about ?? {}, width = Math.max(240, 480 * wide), x = Math.min(0, Math.max(240 - width, 100 - width * focus));
   const id = `cut${count++}`;
   const shape = PARTS.map((d) => `<path d="${d}"/>`).join("");
-  const inside = photo
-    ? `<g clip-path="url(#${id})"><image href="${photo}" x="-220" y="0" width="660" height="480" preserveAspectRatio="xMidYMid slice"/></g>`
-    : `<g fill="#d3122e">${shape}</g>`;
+  const picture = photo
+    ? `<image href="${photo}" x="${x}" y="0" width="${width}" height="480" preserveAspectRatio="xMidYMid slice"/>`
+    : `<rect width="240" height="480" fill="#d3122e"/>`;
+  const inside = drains
+    ? `<clipPath id="${id}l"><rect class="level" width="240" height="480"/></clipPath><rect width="240" height="480" fill="#0d1420" opacity=".55"/><g clip-path="url(#${id}l)">${picture}</g><path class="level" stroke="#fff" stroke-width="3"/>`
+    : picture;
+  const paper = drains ? 'fill="none"' : 'fill="#fff"';
   return `<svg class="traveller" viewBox="20 -4 188 480" aria-hidden="true"><defs><clipPath id="${id}">${shape}</clipPath></defs>
-<g fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round">${shape}</g>${inside}
+<g ${paper} stroke="#fff" stroke-width="9" stroke-linejoin="round">${shape}</g><g clip-path="url(#${id})">${inside}</g>
 <path d="${LINES}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".75"/></svg>`;
 }

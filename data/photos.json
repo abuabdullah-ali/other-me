@@ -3,14 +3,19 @@
   "file": "Århus city trafikhavn.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:%C3%85rhus_city_trafikhavn.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/%C3%85rhus_city_trafikhavn.jpg",
+  "width": 597,
   "by": "trøjborg 1",
   "license": "Copyrighted free use",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.415,
+  "focus": 0.37,
+  "evening": false
  },
  "abu-dhabi": {
   "file": "Абу-Даби (Abu Dhabi) - panoramio (1).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B1%D1%83-%D0%94%D0%B0%D0%B1%D0%B8_(Abu_Dhabi)_-_panoramio_(1).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/%D0%90%D0%B1%D1%83-%D0%94%D0%B0%D0%B1%D0%B8_%28Abu_Dhabi%29_-_panoramio_%281%29.jpg/960px-%D0%90%D0%B1%D1%83-%D0%94%D0%B0%D0%B1%D0%B8_%28Abu_Dhabi%29_-_panoramio_%281%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/%D0%90%D0%B1%D1%83-%D0%94%D0%B0%D0%B1%D0%B8_%28Abu_Dhabi%29_-_panoramio_%281%29.jpg",
+  "width": 1280,
   "by": "Валерий Дед",
   "license": "CC BY 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
@@ -18,71 +23,104 @@
  "amsterdam": {
   "file": "Prinsengracht.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Prinsengracht.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Prinsengracht.jpg/960px-Prinsengracht.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Prinsengracht.jpg/1920px-Prinsengracht.jpg",
+  "width": 1920,
   "by": "Kaz Alting",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.5,
+  "focus": 0.64,
+  "evening": false
  },
  "auckland": {
   "file": "Auckland CBD.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Auckland_CBD.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Auckland_CBD.jpg/960px-Auckland_CBD.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/Auckland_CBD.jpg",
+  "width": 1227,
   "by": "ChewyPineapple",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.595,
+  "focus": 0.3,
+  "evening": false
  },
  "bangkok": {
   "file": "Temple of the Emerald of buddha or Wat Phra Kaew (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg/960px-Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Temple_of_the_Emerald_of_buddha_or_Wat_Phra_Kaew_%28cropped%29.jpg",
+  "width": 1800,
   "by": "Preecha.MJ",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.5,
+  "focus": 0.3,
+  "evening": false
  },
  "barcelona": {
   "file": "Aerial view of La Sagrada Familia, Barcelona, Spain (51227006134).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_La_Sagrada_Familia,_Barcelona,_Spain_(51227006134).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg/960px-Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg/1920px-Aerial_view_of_La_Sagrada_Familia%2C_Barcelona%2C_Spain_%2851227006134%29.jpg",
+  "width": 1920,
   "by": "dronepicr",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.5,
+  "focus": 0.3,
+  "evening": false
  },
  "basel": {
   "file": "Rhine Rhein Basel 2006 871.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Rhine_Rhein_Basel_2006_871.JPG",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rhine_Rhein_Basel_2006_871.JPG/960px-Rhine_Rhein_Basel_2006_871.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Rhine_Rhein_Basel_2006_871.JPG/1920px-Rhine_Rhein_Basel_2006_871.JPG",
+  "width": 1920,
   "by": "Norbert Aepli, Switzerland (User:Noebu)",
   "license": "CC BY 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "shape": 1.505,
+  "focus": 0.3,
+  "evening": false
  },
  "berlin": {
   "file": "Cityscape Berlin.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cityscape_Berlin.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Cityscape_Berlin.jpg/960px-Cityscape_Berlin.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Cityscape_Berlin.jpg/1920px-Cityscape_Berlin.jpg",
+  "width": 1920,
   "by": "Thomas Wolf, www.foto-tw.de",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.955,
+  "focus": 0.46,
+  "evening": false
  },
  "boquete": {
   "file": "Aerial view of Boquete, Panama.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Boquete,_Panama.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Aerial_view_of_Boquete%2C_Panama.jpg/960px-Aerial_view_of_Boquete%2C_Panama.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Aerial_view_of_Boquete%2C_Panama.jpg/1920px-Aerial_view_of_Boquete%2C_Panama.jpg",
+  "width": 1920,
   "by": "FranHogan",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.521,
+  "focus": 0.3,
+  "evening": false
  },
  "brisbane": {
   "file": "Skyline of Brisbane from Kangaroo Point Cliffs Park, Nov 2020, 05.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park,_Nov_2020,_05.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park%2C_Nov_2020%2C_05.jpg/960px-Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park%2C_Nov_2020%2C_05.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park%2C_Nov_2020%2C_05.jpg/1920px-Skyline_of_Brisbane_from_Kangaroo_Point_Cliffs_Park%2C_Nov_2020%2C_05.jpg",
+  "width": 1920,
   "by": "Chris Olszewski",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.333,
+  "focus": 0.49,
+  "evening": false
  },
  "brno": {
   "file": "Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Brno,_%C5%A0t%C3%BD%C5%99ice,_Pra%C5%BE%C3%A1kova,_v%C3%BDhled_z_AZ_Toweru_(2013-05-22;_28).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Brno%2C_%C5%A0t%C3%BD%C5%99ice%2C_Pra%C5%BE%C3%A1kova%2C_v%C3%BDhled_z_AZ_Toweru_%282013-05-22%3B_28%29.jpg/960px-Brno%2C_%C5%A0t%C3%BD%C5%99ice%2C_Pra%C5%BE%C3%A1kova%2C_v%C3%BDhled_z_AZ_Toweru_%282013-05-22%3B_28%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Brno%2C_%C5%A0t%C3%BD%C5%99ice%2C_Pra%C5%BE%C3%A1kova%2C_v%C3%BDhled_z_AZ_Toweru_%282013-05-22%3B_28%29.jpg/1920px-Brno%2C_%C5%A0t%C3%BD%C5%99ice%2C_Pra%C5%BE%C3%A1kova%2C_v%C3%BDhled_z_AZ_Toweru_%282013-05-22%3B_28%29.jpg",
+  "width": 1920,
   "by": "Harold",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -90,71 +128,104 @@
  "busan": {
   "file": "Korea-Busan-Busan Tower-01.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Korea-Busan-Busan_Tower-01.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Korea-Busan-Busan_Tower-01.jpg/960px-Korea-Busan-Busan_Tower-01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Korea-Busan-Busan_Tower-01.jpg/1920px-Korea-Busan-Busan_Tower-01.jpg",
+  "width": 1920,
   "by": "by lwy",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.507,
+  "focus": 0.61,
+  "evening": false
  },
  "chiang-mai": {
   "file": "Panoramic view of Chiang Mai City.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Chiang_Mai_City.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Panoramic_view_of_Chiang_Mai_City.jpg/1920px-Panoramic_view_of_Chiang_Mai_City.jpg",
+  "width": 1920,
   "by": "Supanut Arunoprayote",
   "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "shape": 2.98,
+  "focus": 0.4,
+  "evening": false
  },
  "christchurch": {
   "file": "Christchurch City.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Christchurch_City.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Christchurch_City.jpg/960px-Christchurch_City.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Christchurch_City.jpg/1920px-Christchurch_City.jpg",
+  "width": 1920,
   "by": "Photographer: P. Stalder (English user page) / P. Stalder (d",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "shape": 1.505,
+  "focus": 0.3,
+  "evening": false
  },
  "colonia-del-sacramento": {
   "file": "Basilica del Sanctísimo Sacramento.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Basilica_del_Sanct%C3%ADsimo_Sacramento.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Basilica_del_Sanct%C3%ADsimo_Sacramento.jpg/960px-Basilica_del_Sanct%C3%ADsimo_Sacramento.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Basilica_del_Sanct%C3%ADsimo_Sacramento.jpg",
+  "width": 1500,
   "by": "JGHowes, photographer (Canon AE-1 camera).",
   "license": "Attribution",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.5,
+  "focus": 0.3,
+  "evening": false
  },
  "concepcion": {
   "file": "Concepcion-Chile(001).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Concepcion-Chile(001).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Concepcion-Chile%28001%29.jpg/960px-Concepcion-Chile%28001%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Concepcion-Chile%28001%29.jpg",
+  "width": 1623,
   "by": "Unknown",
   "license": "Attribution",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.481,
+  "focus": 0.3,
+  "evening": false
  },
  "copenhagen": {
   "file": "Copenhagen - view from Christiansborg castle.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Copenhagen_-_view_from_Christiansborg_castle.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Copenhagen_-_view_from_Christiansborg_castle.jpg/960px-Copenhagen_-_view_from_Christiansborg_castle.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Copenhagen_-_view_from_Christiansborg_castle.jpg/1920px-Copenhagen_-_view_from_Christiansborg_castle.jpg",
+  "width": 1920,
   "by": "Pudelek",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.647,
+  "focus": 0.3,
+  "evening": false
  },
  "cork": {
   "file": "Centre, Cork, Ireland - panoramio (5).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Centre,_Cork,_Ireland_-_panoramio_(5).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Centre%2C_Cork%2C_Ireland_-_panoramio_%285%29.jpg/960px-Centre%2C_Cork%2C_Ireland_-_panoramio_%285%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Centre%2C_Cork%2C_Ireland_-_panoramio_%285%29.jpg/1920px-Centre%2C_Cork%2C_Ireland_-_panoramio_%285%29.jpg",
+  "width": 1920,
   "by": "K.ristof",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.333,
+  "focus": 0.3,
+  "evening": false
  },
  "david-panama": {
   "file": "David-Panama.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:David-Panama.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/David-Panama.jpg/960px-David-Panama.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/David-Panama.jpg/1920px-David-Panama.jpg",
+  "width": 1920,
   "by": "The original uploader was Moto-gundy at German Wikipedia.",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.333,
+  "focus": 0.3,
+  "evening": false
  },
  "dubai": {
   "file": "Dubai Skyline mit Burj Khalifa (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Dubai_Skyline_mit_Burj_Khalifa_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg/960px-Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg/1920px-Dubai_Skyline_mit_Burj_Khalifa_%28cropped%29.jpg",
+  "width": 1920,
   "by": "Tim Reckmann from Hamm, Deutschland",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -162,87 +233,128 @@
  "dublin": {
   "file": "Dublin - aerial - 2025-07-07 01.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Dublin_-_aerial_-_2025-07-07_01.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Dublin_-_aerial_-_2025-07-07_01.jpg/960px-Dublin_-_aerial_-_2025-07-07_01.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Dublin_-_aerial_-_2025-07-07_01.jpg/1920px-Dublin_-_aerial_-_2025-07-07_01.jpg",
+  "width": 1920,
   "by": "瑞丽江的河水",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.778,
+  "focus": 0.3,
+  "evening": false
  },
  "edinburgh": {
   "file": "Edinburgh cityscapes - aerial - 2025-04-19 20.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg/960px-Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg/1920px-Edinburgh_cityscapes_-_aerial_-_2025-04-19_20.jpg",
+  "width": 1920,
   "by": "瑞丽江的河水",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.778,
+  "focus": 0.6,
+  "evening": false
  },
  "faro": {
   "file": "Vista aerea de Faro, Portugal - 12.04.2023.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Vista_aerea_de_Faro,_Portugal_-_12.04.2023.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Vista_aerea_de_Faro%2C_Portugal_-_12.04.2023.jpg/960px-Vista_aerea_de_Faro%2C_Portugal_-_12.04.2023.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Vista_aerea_de_Faro%2C_Portugal_-_12.04.2023.jpg/1920px-Vista_aerea_de_Faro%2C_Portugal_-_12.04.2023.jpg",
+  "width": 1920,
   "by": "Bextrel",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.778,
+  "focus": 0.3,
+  "evening": false
  },
  "fukuoka": {
   "file": "Hakata Port from Fukuoka Tower.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Hakata_Port_from_Fukuoka_Tower.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Hakata_Port_from_Fukuoka_Tower.jpg/960px-Hakata_Port_from_Fukuoka_Tower.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Hakata_Port_from_Fukuoka_Tower.jpg/1920px-Hakata_Port_from_Fukuoka_Tower.jpg",
+  "width": 1920,
   "by": "そらみみ",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.333,
+  "focus": 0.7,
+  "evening": false
  },
  "galway": {
   "file": "SpanishArchGw.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:SpanishArchGw.JPG",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/SpanishArchGw.JPG/960px-SpanishArchGw.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/SpanishArchGw.JPG/1920px-SpanishArchGw.JPG",
+  "width": 1920,
   "by": "Sarah777",
   "license": "Public domain",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.455,
+  "focus": 0.3,
+  "evening": false
  },
  "geneva": {
   "file": "Geneva from Mount Salève.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Geneva_from_Mount_Sal%C3%A8ve.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Geneva_from_Mount_Sal%C3%A8ve.jpg/1920px-Geneva_from_Mount_Sal%C3%A8ve.jpg",
+  "width": 1920,
   "by": "Yann (talk)",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 3.653,
+  "focus": 0.62,
+  "evening": false
  },
  "gothenburg": {
   "file": "Göteborg 2503 stitch (28573994096).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:G%C3%B6teborg_2503_stitch_(28573994096).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/960px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg/1920px-G%C3%B6teborg_2503_stitch_%2828573994096%29.jpg",
+  "width": 1920,
   "by": "Bengt Nyman from Vaxholm, Sweden",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 2.038,
+  "focus": 0.3,
+  "evening": false
  },
  "graz": {
   "file": "16-07-06-Rathaus Graz Turmblick-RR2 0275.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg/960px-16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg/1920px-16-07-06-Rathaus_Graz_Turmblick-RR2_0275.jpg",
+  "width": 1920,
   "by": "Ralf Roletschek",
   "license": "CC BY-SA 3.0 at",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/at/deed.en",
+  "shape": 1.505,
+  "focus": 0.47,
+  "evening": false
  },
  "guadalajara": {
   "file": "Panorámica Guadalajara desde edificio Bansi hacia norte (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg/960px-Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg/1920px-Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg",
+  "width": 1920,
   "by": "Isacdaavid",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.92,
+  "focus": 0.4,
+  "evening": false
  },
  "hamburg": {
   "file": "Hamburg view St. Nikolai.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Hamburg_view_St._Nikolai.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Hamburg_view_St._Nikolai.jpg/960px-Hamburg_view_St._Nikolai.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Hamburg_view_St._Nikolai.jpg/1920px-Hamburg_view_St._Nikolai.jpg",
+  "width": 1920,
   "by": "kallerna",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.512,
+  "focus": 0.66,
+  "evening": false
  },
  "incheon": {
   "file": "Incheon Cityscape.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Incheon_Cityscape.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Incheon_Cityscape.jpg/960px-Incheon_Cityscape.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Incheon_Cityscape.jpg/1920px-Incheon_Cityscape.jpg",
+  "width": 1920,
   "by": "JNicol",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -250,175 +362,260 @@
  "johor-bahru": {
   "file": "Johor Bahru city in 2015.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Johor_Bahru_city_in_2015.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Johor_Bahru_city_in_2015.jpg/960px-Johor_Bahru_city_in_2015.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Johor_Bahru_city_in_2015.jpg",
+  "width": 1024,
   "by": "Azharsofii",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.975,
+  "focus": 0.3,
+  "evening": false
  },
  "kuala-lumpur": {
   "file": "Kuala Lumpur with Petronas Towers.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Kuala_Lumpur_with_Petronas_Towers.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Kuala_Lumpur_with_Petronas_Towers.jpg",
+  "width": 564,
   "by": "thomasgl",
   "license": "Public domain",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.562,
+  "focus": 0.46,
+  "evening": false
  },
  "lisbon": {
   "file": "Lisboa837.png",
   "page": "https://commons.wikimedia.org/wiki/File:Lisboa837.png",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Lisboa837.png/960px-Lisboa837.png",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Lisboa837.png",
+  "width": 1021,
   "by": "Lacobrigo",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.627,
+  "focus": 0.3,
+  "evening": false
  },
  "london": {
   "file": "London Skyline (125508655).jpeg",
   "page": "https://commons.wikimedia.org/wiki/File:London_Skyline_(125508655).jpeg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/960px-London_Skyline_%28125508655%29.jpeg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/1920px-London_Skyline_%28125508655%29.jpeg",
+  "width": 1920,
   "by": "Ilya Grigorik",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.778,
+  "focus": 0.3,
+  "evening": false
  },
  "madrid": {
   "file": "Madrid (38624991251).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Madrid_(38624991251).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Madrid_%2838624991251%29.jpg/960px-Madrid_%2838624991251%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Madrid_%2838624991251%29.jpg/1920px-Madrid_%2838624991251%29.jpg",
+  "width": 1920,
   "by": "Dmitry Dzhus from London",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.333,
+  "focus": 0.7,
+  "evening": false
  },
  "malmo": {
   "file": "Centrala Malmö.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Centrala_Malm%C3%B6.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Centrala_Malm%C3%B6.jpg/960px-Centrala_Malm%C3%B6.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Centrala_Malm%C3%B6.jpg/1920px-Centrala_Malm%C3%B6.jpg",
+  "width": 1920,
   "by": "Johan Jönsson (Julle)",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.0,
+  "focus": 0.3,
+  "evening": false
  },
  "manchester": {
   "file": "Manchester from the Sky, 2008.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Manchester_from_the_Sky,_2008.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Manchester_from_the_Sky%2C_2008.jpg/960px-Manchester_from_the_Sky%2C_2008.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Manchester_from_the_Sky%2C_2008.jpg/1920px-Manchester_from_the_Sky%2C_2008.jpg",
+  "width": 1920,
   "by": "Daniel Nisbet from Manchester, United Kingdom",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.5,
+  "focus": 0.38,
+  "evening": false
  },
  "melbourne": {
   "file": "Melbourne CBD and Ceremonial Avenue (in 2024) as seen from the rooftop of Shrine of Remembrance.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Melbourne_CBD_and_Ceremonial_Avenue_(in_2024)_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Melbourne_CBD_and_Ceremonial_Avenue_%28in_2024%29_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg/960px-Melbourne_CBD_and_Ceremonial_Avenue_%28in_2024%29_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Melbourne_CBD_and_Ceremonial_Avenue_%28in_2024%29_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg/1920px-Melbourne_CBD_and_Ceremonial_Avenue_%28in_2024%29_as_seen_from_the_rooftop_of_Shrine_of_Remembrance.jpg",
+  "width": 1920,
   "by": "Shkuru Afshar",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.778,
+  "focus": 0.3,
+  "evening": false
  },
  "mexico-city": {
   "file": "Sobrevuelos CDMX HJ2A5091 (40386338731).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sobrevuelos_CDMX_HJ2A5091_(40386338731).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Sobrevuelos_CDMX_HJ2A5091_%2840386338731%29.jpg/960px-Sobrevuelos_CDMX_HJ2A5091_%2840386338731%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Sobrevuelos_CDMX_HJ2A5091_%2840386338731%29.jpg/1920px-Sobrevuelos_CDMX_HJ2A5091_%2840386338731%29.jpg",
+  "width": 1920,
   "by": "Gobierno CDMX",
   "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "shape": 1.5,
+  "focus": 0.42,
+  "evening": false
  },
  "montevideo": {
   "file": "The City (198895997).jpeg",
   "page": "https://commons.wikimedia.org/wiki/File:The_City_(198895997).jpeg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/The_City_%28198895997%29.jpeg/960px-The_City_%28198895997%29.jpeg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/The_City_%28198895997%29.jpeg/1920px-The_City_%28198895997%29.jpeg",
+  "width": 1920,
   "by": "Marcelo Campi",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.781,
+  "focus": 0.47,
+  "evening": false
  },
  "montreal": {
   "file": "Montreal-canada-parc-urban.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Montreal-canada-parc-urban.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Montreal-canada-parc-urban.jpg",
+  "width": 874,
   "by": "https://www.pxfuel.com/",
   "license": "CC0",
-  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "shape": 1.896,
+  "focus": 0.62,
+  "evening": false
  },
  "munich": {
   "file": "Stadtbild München.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Stadtbild_M%C3%BCnchen.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Stadtbild_M%C3%BCnchen.jpg/960px-Stadtbild_M%C3%BCnchen.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Stadtbild_M%C3%BCnchen.jpg/1920px-Stadtbild_M%C3%BCnchen.jpg",
+  "width": 1920,
   "by": "Thomas Wolf, www.foto-tw.de",
   "license": "CC BY-SA 3.0 de",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "shape": 1.479,
+  "focus": 0.64,
+  "evening": false
  },
  "odense": {
   "file": "Odense rådhus.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Odense_r%C3%A5dhus.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Odense_r%C3%A5dhus.jpg/960px-Odense_r%C3%A5dhus.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Odense_r%C3%A5dhus.jpg/1920px-Odense_r%C3%A5dhus.jpg",
+  "width": 1920,
   "by": "Emelie Graven",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.431,
+  "focus": 0.51,
+  "evening": false
  },
  "osaka": {
   "file": "Osaka Castle 02bs3200.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_02bs3200.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/960px-Osaka_Castle_02bs3200.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/1920px-Osaka_Castle_02bs3200.jpg",
+  "width": 1920,
   "by": "663highland",
   "license": "CC BY 2.5",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.5"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+  "shape": 1.529,
+  "focus": 0.3,
+  "evening": false
  },
  "ostrava": {
   "file": "Katedrála Božského Spasitele, Nová Karolina a Dolní oblast Vítkovic, pohled z Nové radnice, srpen 2011.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Katedr%C3%A1la_Bo%C5%BEsk%C3%A9ho_Spasitele,_Nov%C3%A1_Karolina_a_Doln%C3%AD_oblast_V%C3%ADtkovic,_pohled_z_Nov%C3%A9_radnice,_srpen_2011.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Katedr%C3%A1la_Bo%C5%BEsk%C3%A9ho_Spasitele%2C_Nov%C3%A1_Karolina_a_Doln%C3%AD_oblast_V%C3%ADtkovic%2C_pohled_z_Nov%C3%A9_radnice%2C_srpen_2011.jpg/960px-Katedr%C3%A1la_Bo%C5%BEsk%C3%A9ho_Spasitele%2C_Nov%C3%A1_Karolina_a_Doln%C3%AD_oblast_V%C3%ADtkovic%2C_pohled_z_Nov%C3%A9_radnice%2C_srpen_2011.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/8/87/Katedr%C3%A1la_Bo%C5%BEsk%C3%A9ho_Spasitele%2C_Nov%C3%A1_Karolina_a_Doln%C3%AD_oblast_V%C3%ADtkovic%2C_pohled_z_Nov%C3%A9_radnice%2C_srpen_2011.jpg",
+  "width": 1632,
   "by": "Lukáš Mižoch",
   "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "shape": 1.333,
+  "focus": 0.7,
+  "evening": false
  },
  "panama-city": {
   "file": "Panorámica nocturna de la ciudad de Panamá.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_nocturna_de_la_ciudad_de_Panam%C3%A1.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Panor%C3%A1mica_nocturna_de_la_ciudad_de_Panam%C3%A1.jpg/960px-Panor%C3%A1mica_nocturna_de_la_ciudad_de_Panam%C3%A1.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Panor%C3%A1mica_nocturna_de_la_ciudad_de_Panam%C3%A1.jpg/1920px-Panor%C3%A1mica_nocturna_de_la_ciudad_de_Panam%C3%A1.jpg",
+  "width": 1920,
   "by": "JAVR2020",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.452,
+  "focus": 0.3,
+  "evening": true
  },
  "parnu": {
   "file": "Pärnu kesklinn - Aerial photo of Pärnu in Estonia (2).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:P%C3%A4rnu_kesklinn_-_Aerial_photo_of_P%C3%A4rnu_in_Estonia_(2).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/P%C3%A4rnu_kesklinn_-_Aerial_photo_of_P%C3%A4rnu_in_Estonia_%282%29.jpg/960px-P%C3%A4rnu_kesklinn_-_Aerial_photo_of_P%C3%A4rnu_in_Estonia_%282%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/P%C3%A4rnu_kesklinn_-_Aerial_photo_of_P%C3%A4rnu_in_Estonia_%282%29.jpg/1920px-P%C3%A4rnu_kesklinn_-_Aerial_photo_of_P%C3%A4rnu_in_Estonia_%282%29.jpg",
+  "width": 1920,
   "by": "Kristian Pikner",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.868,
+  "focus": 0.3,
+  "evening": false
  },
  "penang": {
   "file": "Skyline of George Town, Penang at night November 2024 23-9.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_George_Town,_Penang_at_night_November_2024_23-9.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Skyline_of_George_Town%2C_Penang_at_night_November_2024_23-9.jpg/960px-Skyline_of_George_Town%2C_Penang_at_night_November_2024_23-9.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Skyline_of_George_Town%2C_Penang_at_night_November_2024_23-9.jpg/1920px-Skyline_of_George_Town%2C_Penang_at_night_November_2024_23-9.jpg",
+  "width": 1920,
   "by": "HundenvonPenang",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.333,
+  "focus": 0.36,
+  "evening": false
  },
  "playa-del-carmen": {
   "file": "Aerial of Playa del Carmen, Mexico (28708057347).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Aerial_of_Playa_del_Carmen,_Mexico_(28708057347).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Aerial_of_Playa_del_Carmen%2C_Mexico_%2828708057347%29.jpg/960px-Aerial_of_Playa_del_Carmen%2C_Mexico_%2828708057347%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Aerial_of_Playa_del_Carmen%2C_Mexico_%2828708057347%29.jpg/1920px-Aerial_of_Playa_del_Carmen%2C_Mexico_%2828708057347%29.jpg",
+  "width": 1920,
   "by": "dronepicr",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.781,
+  "focus": 0.49,
+  "evening": false
  },
  "porto": {
   "file": "O Porto (visto da Ponte Dom Luis I).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:O_Porto_(visto_da_Ponte_Dom_Luis_I).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/O_Porto_%28visto_da_Ponte_Dom_Luis_I%29.jpg/960px-O_Porto_%28visto_da_Ponte_Dom_Luis_I%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/O_Porto_%28visto_da_Ponte_Dom_Luis_I%29.jpg/1920px-O_Porto_%28visto_da_Ponte_Dom_Luis_I%29.jpg",
+  "width": 1920,
   "by": "Rititaneves",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.494,
+  "focus": 0.74,
+  "evening": false
  },
  "prague": {
   "file": "Petřín Tower View IMG 3020.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG/960px-Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG/1920px-Pet%C5%99%C3%ADn_Tower_View_IMG_3020.JPG",
+  "width": 1920,
   "by": "Deror_avi",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.5,
+  "focus": 0.7,
+  "evening": false
  },
  "puerto-viejo-de-talamanca": {
   "file": "Puerto Viejo de Talamanca.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Puerto_Viejo_de_Talamanca.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Puerto_Viejo_de_Talamanca.jpg/960px-Puerto_Viejo_de_Talamanca.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Puerto_Viejo_de_Talamanca.jpg",
+  "width": 1408,
   "by": "Jsfouche",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -427,14 +624,19 @@
   "file": "Panorama Punta Drone - 200510-0899-jikatu-Pano.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Panorama_Punta_Drone_-_200510-0899-jikatu-Pano.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Panorama_Punta_Drone_-_200510-0899-jikatu-Pano.jpg/1920px-Panorama_Punta_Drone_-_200510-0899-jikatu-Pano.jpg",
+  "width": 1920,
   "by": "Jimmy Baikovicius",
   "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "shape": 2.619,
+  "focus": 0.7,
+  "evening": false
  },
  "rotterdam": {
   "file": "Rotterdam1.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Rotterdam1.JPG",
   "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/Rotterdam1.JPG",
+  "width": 800,
   "by": "Unknown",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -442,15 +644,20 @@
  "salzburg": {
   "file": "Salzburg Altstadt vom Mönchsberg.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Salzburg_Altstadt_vom_M%C3%B6nchsberg.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Salzburg_Altstadt_vom_M%C3%B6nchsberg.jpg/960px-Salzburg_Altstadt_vom_M%C3%B6nchsberg.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Salzburg_Altstadt_vom_M%C3%B6nchsberg.jpg/1920px-Salzburg_Altstadt_vom_M%C3%B6nchsberg.jpg",
+  "width": 1920,
   "by": "Photo: Andreas Praefcke",
   "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "shape": 1.333,
+  "focus": 0.7,
+  "evening": false
  },
  "san-jose": {
   "file": "Metropolitan Cathedral in San Jose, Costa Rica.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Metropolitan_Cathedral_in_San_Jose,_Costa_Rica.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Metropolitan_Cathedral_in_San_Jose%2C_Costa_Rica.jpg/960px-Metropolitan_Cathedral_in_San_Jose%2C_Costa_Rica.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Metropolitan_Cathedral_in_San_Jose%2C_Costa_Rica.jpg/1920px-Metropolitan_Cathedral_in_San_Jose%2C_Costa_Rica.jpg",
+  "width": 1920,
   "by": "Andy Rusch",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
@@ -458,7 +665,8 @@
  "santiago": {
   "file": "Santiago de Chile, Desde Cerro San Cristóbal (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Santiago_de_Chile,_Desde_Cerro_San_Crist%C3%B3bal_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Santiago_de_Chile%2C_Desde_Cerro_San_Crist%C3%B3bal_%28cropped%29.jpg/960px-Santiago_de_Chile%2C_Desde_Cerro_San_Crist%C3%B3bal_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Santiago_de_Chile%2C_Desde_Cerro_San_Crist%C3%B3bal_%28cropped%29.jpg/1920px-Santiago_de_Chile%2C_Desde_Cerro_San_Crist%C3%B3bal_%28cropped%29.jpg",
+  "width": 1920,
   "by": "Omnespsx (D•ES)",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -466,7 +674,8 @@
  "seoul": {
   "file": "덕수궁의 가을.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg/960px-%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg/1920px-%EB%8D%95%EC%88%98%EA%B6%81%EC%9D%98_%EA%B0%80%EC%9D%84.jpg",
+  "width": 1920,
   "by": "라성민",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -474,15 +683,20 @@
  "sharjah": {
   "file": "Sharjah city skyline in 2015.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Sharjah_city_skyline_in_2015.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sharjah_city_skyline_in_2015.jpg/960px-Sharjah_city_skyline_in_2015.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sharjah_city_skyline_in_2015.jpg/1920px-Sharjah_city_skyline_in_2015.jpg",
+  "width": 1920,
   "by": "Mueed Ahmed",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.569,
+  "focus": 0.7,
+  "evening": false
  },
  "singapore": {
   "file": "Raffles Place.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Raffles_Place.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Raffles_Place.jpg/960px-Raffles_Place.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Raffles_Place.jpg",
+  "width": 1600,
   "by": "Ramir Borja.",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -491,6 +705,7 @@
   "file": "Stockholm gamlastan etc.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Stockholm_gamlastan_etc.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Stockholm_gamlastan_etc.jpg",
+  "width": 700,
   "by": "JZ",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
@@ -498,7 +713,8 @@
  "sydney": {
   "file": "00 3178 Sydney, Australia.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:00_3178_Sydney,_Australia.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/00_3178_Sydney%2C_Australia.jpg/960px-00_3178_Sydney%2C_Australia.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/00_3178_Sydney%2C_Australia.jpg/1920px-00_3178_Sydney%2C_Australia.jpg",
+  "width": 1920,
   "by": "W. Bulach",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -506,7 +722,8 @@
  "tallinn": {
   "file": "Tallinna vanalinn 2015.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Tallinna_vanalinn_2015.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Tallinna_vanalinn_2015.jpg/960px-Tallinna_vanalinn_2015.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Tallinna_vanalinn_2015.jpg/1920px-Tallinna_vanalinn_2015.jpg",
+  "width": 1920,
   "by": "Hiiumaamudeliklubi",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -514,7 +731,8 @@
  "tamarindo": {
   "file": "Costa Rica Playa Tamarindo and Rivermouth 2007 Aerial Photograph Tamarindowiki 01.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Costa_Rica_Playa_Tamarindo_and_Rivermouth_2007_Aerial_Photograph_Tamarindowiki_01.JPG",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Costa_Rica_Playa_Tamarindo_and_Rivermouth_2007_Aerial_Photograph_Tamarindowiki_01.JPG/960px-Costa_Rica_Playa_Tamarindo_and_Rivermouth_2007_Aerial_Photograph_Tamarindowiki_01.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Costa_Rica_Playa_Tamarindo_and_Rivermouth_2007_Aerial_Photograph_Tamarindowiki_01.JPG/1920px-Costa_Rica_Playa_Tamarindo_and_Rivermouth_2007_Aerial_Photograph_Tamarindowiki_01.JPG",
+  "width": 1920,
   "by": "Tamarindowiki",
   "license": "CC BY-SA 3.0",
   "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
@@ -522,7 +740,8 @@
  "tartu": {
   "file": "Tartu asv2022-04 img31 View from Emajõe Tower.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg/960px-Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg/1920px-Tartu_asv2022-04_img31_View_from_Emaj%C3%B5e_Tower.jpg",
+  "width": 1920,
   "by": "A.Savin",
   "license": "FAL",
   "licenseUrl": "http://artlibre.org/licence/lal/en"
@@ -530,7 +749,8 @@
  "the-hague": {
   "file": "Den Haag - Lange Vijverberg - View on Hofvijver & Binnenhof 2.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Den_Haag_-_Lange_Vijverberg_-_View_on_Hofvijver_%26_Binnenhof_2.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Den_Haag_-_Lange_Vijverberg_-_View_on_Hofvijver_%26_Binnenhof_2.jpg/960px-Den_Haag_-_Lange_Vijverberg_-_View_on_Hofvijver_%26_Binnenhof_2.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Den_Haag_-_Lange_Vijverberg_-_View_on_Hofvijver_%26_Binnenhof_2.jpg/1920px-Den_Haag_-_Lange_Vijverberg_-_View_on_Hofvijver_%26_Binnenhof_2.jpg",
+  "width": 1920,
   "by": "Txllxt TxllxT",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -538,31 +758,44 @@
  "tokyo": {
   "file": "Skyscrapers of Shinjuku 2009 January (revised).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January_(revised).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Skyscrapers_of_Shinjuku_2009_January_%28revised%29.jpg/960px-Skyscrapers_of_Shinjuku_2009_January_%28revised%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Skyscrapers_of_Shinjuku_2009_January_%28revised%29.jpg/1920px-Skyscrapers_of_Shinjuku_2009_January_%28revised%29.jpg",
+  "width": 1920,
   "by": "Morio",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.829,
+  "focus": 0.57,
+  "evening": false
  },
  "toronto": {
-  "file": "Sunset Toronto Skyline Panorama Crop from Snake Island.jpg",
-  "page": "https://commons.wikimedia.org/wiki/File:Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg/1920px-Sunset_Toronto_Skyline_Panorama_Crop_from_Snake_Island.jpg",
-  "by": "Jchmrt",
+  "file": "Toronto skyline as viewed from Ireland Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Toronto_skyline_as_viewed_from_Ireland_Park.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Toronto_skyline_as_viewed_from_Ireland_Park.jpg/1920px-Toronto_skyline_as_viewed_from_Ireland_Park.jpg",
+  "width": 1920,
+  "by": "Maksim Sokolov (maxergon.com)",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.5,
+  "focus": 0.62,
+  "evening": false
  },
  "valencia": {
   "file": "Vue sur la ville depuis la Tour du Miguelete (8277318710).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_(8277318710).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_%288277318710%29.jpg/960px-Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_%288277318710%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_%288277318710%29.jpg/1920px-Vue_sur_la_ville_depuis_la_Tour_du_Miguelete_%288277318710%29.jpg",
+  "width": 1920,
   "by": "Nicolas Vollmer from Munich [Allemagne]",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.5,
+  "focus": 0.3,
+  "evening": false
  },
  "valparaiso": {
   "file": "Valparaíso 9451.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Valpara%C3%ADso_9451.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Valpara%C3%ADso_9451.jpg/960px-Valpara%C3%ADso_9451.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Valpara%C3%ADso_9451.jpg/1920px-Valpara%C3%ADso_9451.jpg",
+  "width": 1920,
   "by": "Draceane",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -570,39 +803,56 @@
  "vancouver": {
   "file": "Skyline of Vancouver, Canada.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Skyline_of_Vancouver%2C_Canada.jpg/960px-Skyline_of_Vancouver%2C_Canada.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Skyline_of_Vancouver%2C_Canada.jpg/1920px-Skyline_of_Vancouver%2C_Canada.jpg",
+  "width": 1920,
   "by": "Quintin Soloviev",
   "license": "CC BY 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "shape": 1.667,
+  "focus": 0.7,
+  "evening": false
  },
  "vienna": {
   "file": "Wien katedra sw Szczepana widok z wiezy 6.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg/960px-Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg/1920px-Wien_katedra_sw_Szczepana_widok_z_wiezy_6.jpg",
+  "width": 1920,
   "by": "Andrzej Otrębski",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.5,
+  "focus": 0.46,
+  "evening": false
  },
  "wellington": {
   "file": "WellingtonPanorama.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:WellingtonPanorama.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/5/5d/WellingtonPanorama.jpg",
+  "width": 339,
   "by": "en:User:Dhum Dhum",
   "license": "Copyrighted free use",
-  "licenseUrl": ""
+  "licenseUrl": "",
+  "shape": 1.507,
+  "focus": 0.3,
+  "evening": false
  },
  "zurich": {
   "file": "Zuerich Fraumuenster St Peter.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Zuerich_Fraumuenster_St_Peter.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Zuerich_Fraumuenster_St_Peter.jpg/960px-Zuerich_Fraumuenster_St_Peter.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Zuerich_Fraumuenster_St_Peter.jpg/1920px-Zuerich_Fraumuenster_St_Peter.jpg",
+  "width": 1920,
   "by": "Ikiwaner",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/"
+  "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "shape": 1.5,
+  "focus": 0.3,
+  "evening": false
  },
  "lagos": {
   "file": "2014 Victoria Island Lagos Nigeria 15006436297.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:2014_Victoria_Island_Lagos_Nigeria_15006436297.jpg",
   "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/2014_Victoria_Island_Lagos_Nigeria_15006436297.jpg",
+  "width": 800,
   "by": "OpenUpEd",
   "license": "CC BY 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
@@ -610,7 +860,8 @@
  "abuja": {
   "file": "AbujaNationalMosque.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:AbujaNationalMosque.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/AbujaNationalMosque.jpg/960px-AbujaNationalMosque.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/AbujaNationalMosque.jpg/1920px-AbujaNationalMosque.jpg",
+  "width": 1920,
   "by": "Shiraz Chakera",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -618,23 +869,32 @@
  "accra": {
   "file": "Accra town.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Accra_town.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Accra_town.jpg/960px-Accra_town.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Accra_town.jpg/1920px-Accra_town.jpg",
+  "width": 1920,
   "by": "Goldenwabbit",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.781,
+  "focus": 0.38,
+  "evening": false
  },
  "nairobi": {
   "file": "Nairobi, view from KICC.JPG",
   "page": "https://commons.wikimedia.org/wiki/File:Nairobi,_view_from_KICC.JPG",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Nairobi%2C_view_from_KICC.JPG/960px-Nairobi%2C_view_from_KICC.JPG",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Nairobi%2C_view_from_KICC.JPG/1920px-Nairobi%2C_view_from_KICC.JPG",
+  "width": 1920,
   "by": "Daryona",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.333,
+  "focus": 0.3,
+  "evening": false
  },
  "cairo": {
   "file": "Cairo Skyline (2020).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Cairo_Skyline_(2020).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Cairo_Skyline_%282020%29.jpg/960px-Cairo_Skyline_%282020%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Cairo_Skyline_%282020%29.jpg",
+  "width": 1150,
   "by": "Faris El-Gwely",
   "license": "CC BY 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
@@ -642,7 +902,8 @@
  "new-york": {
   "file": "NYC Downtown Manhattan Skyline seen from Paulus Hook 2019-12-20 IMG 7347 FRD (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/960px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg/1920px-NYC_Downtown_Manhattan_Skyline_seen_from_Paulus_Hook_2019-12-20_IMG_7347_FRD_%28cropped%29.jpg",
+  "width": 1920,
   "by": "Fred Hsu on en.wikipedia",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -650,39 +911,56 @@
  "istanbul": {
   "file": "Istanbul asv2020-02 img48 Galata Tower.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Istanbul_asv2020-02_img48_Galata_Tower.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Istanbul_asv2020-02_img48_Galata_Tower.jpg/960px-Istanbul_asv2020-02_img48_Galata_Tower.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Istanbul_asv2020-02_img48_Galata_Tower.jpg/1920px-Istanbul_asv2020-02_img48_Galata_Tower.jpg",
+  "width": 1920,
   "by": "A.Savin",
   "license": "FAL",
-  "licenseUrl": "http://artlibre.org/licence/lal/en"
+  "licenseUrl": "http://artlibre.org/licence/lal/en",
+  "shape": 0.667,
+  "focus": 0.49,
+  "evening": false
  },
  "johannesburg": {
   "file": "Johannesburg CBD.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Johannesburg_CBD.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Johannesburg_CBD.jpg/960px-Johannesburg_CBD.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Johannesburg_CBD.jpg/1920px-Johannesburg_CBD.jpg",
+  "width": 1920,
   "by": "Evan Bench",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.333,
+  "focus": 0.51,
+  "evening": false
  },
  "cape-town": {
   "file": "Ciudad del Cabo desde Cabeza de León, Sudáfrica, 2018-07-22, DD 34.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n,_Sud%C3%A1frica,_2018-07-22,_DD_34.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n%2C_Sud%C3%A1frica%2C_2018-07-22%2C_DD_34.jpg/960px-Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n%2C_Sud%C3%A1frica%2C_2018-07-22%2C_DD_34.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n%2C_Sud%C3%A1frica%2C_2018-07-22%2C_DD_34.jpg/1920px-Ciudad_del_Cabo_desde_Cabeza_de_Le%C3%B3n%2C_Sud%C3%A1frica%2C_2018-07-22%2C_DD_34.jpg",
+  "width": 1920,
   "by": "Diego Delso",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.5,
+  "focus": 0.7,
+  "evening": false
  },
  "karachi": {
   "file": "Karachi from above.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Karachi_from_above.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Karachi_from_above.jpg/960px-Karachi_from_above.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Karachi_from_above.jpg/1920px-Karachi_from_above.jpg",
+  "width": 1920,
   "by": "Bilalhassan88",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 1.86,
+  "focus": 0.3,
+  "evening": false
  },
  "mumbai": {
   "file": "Panoramic view of Taj Palace Hotel and Taj Tower with the iconic Gateway of India in the background (cropped).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_(cropped).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg/960px-Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg/1920px-Panoramic_view_of_Taj_Palace_Hotel_and_Taj_Tower_with_the_iconic_Gateway_of_India_in_the_background_%28cropped%29.jpg",
+  "width": 1920,
   "by": "iMahesh",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -690,7 +968,8 @@
  "jakarta": {
   "file": "Jakarta.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Jakarta.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Jakarta.jpg/960px-Jakarta.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Jakarta.jpg",
+  "width": 1000,
   "by": "Unknown",
   "license": "Copyrighted free use",
   "licenseUrl": ""
@@ -698,23 +977,32 @@
  "paris": {
   "file": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/1920px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
+  "width": 1920,
   "by": "Yann Caradec from Paris, France",
   "license": "CC BY-SA 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "shape": 1.6,
+  "focus": 0.3,
+  "evening": false
  },
  "kigali": {
   "file": "Kigali2018Cropped.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Kigali2018Cropped.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kigali2018Cropped.jpg/960px-Kigali2018Cropped.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Kigali2018Cropped.jpg/1920px-Kigali2018Cropped.jpg",
+  "width": 1920,
   "by": "Adrien K",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.5,
+  "focus": 0.7,
+  "evening": false
  },
  "casablanca": {
   "file": "Au centre de Casablanca (8177200639).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Au_centre_de_Casablanca_(8177200639).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Au_centre_de_Casablanca_%288177200639%29.jpg/960px-Au_centre_de_Casablanca_%288177200639%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Au_centre_de_Casablanca_%288177200639%29.jpg/1920px-Au_centre_de_Casablanca_%288177200639%29.jpg",
+  "width": 1920,
   "by": "Иерей Максим Массалитин from Rabat, Maroc",
   "license": "CC BY-SA 2.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0"
@@ -722,7 +1010,8 @@
  "los-angeles": {
   "file": "Los Angeles with Mount Baldy.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Los_Angeles_with_Mount_Baldy.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Los_Angeles_with_Mount_Baldy.jpg/960px-Los_Angeles_with_Mount_Baldy.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Los_Angeles_with_Mount_Baldy.jpg/1920px-Los_Angeles_with_Mount_Baldy.jpg",
+  "width": 1920,
   "by": "Alek Leckszas",
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
@@ -730,25 +1019,37 @@
  "manila": {
   "file": "Big Manila.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Big_Manila.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Big_Manila.jpg/960px-Big_Manila.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Big_Manila.jpg/1920px-Big_Manila.jpg",
+  "width": 1920,
   "by": "Mike Gonzalez (TheCoffee)",
   "license": "CC BY-SA 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "shape": 3.721,
+  "focus": 0.7,
+  "evening": false
  },
  "riyadh": {
   "file": "Riyadh Skyline.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Riyadh_Skyline.jpg/960px-Riyadh_Skyline.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Riyadh_Skyline.jpg/1920px-Riyadh_Skyline.jpg",
+  "width": 1920,
   "by": "B.alotaby",
   "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "shape": 1.778,
+  "focus": 0.7,
+  "evening": false
  },
  "doha": {
   "file": "Doha skyline in the morning (12544910974).jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Doha_skyline_in_the_morning_(12544910974).jpg",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Doha_skyline_in_the_morning_%2812544910974%29.jpg/960px-Doha_skyline_in_the_morning_%2812544910974%29.jpg",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Doha_skyline_in_the_morning_%2812544910974%29.jpg/1920px-Doha_skyline_in_the_morning_%2812544910974%29.jpg",
+  "width": 1920,
   "by": "Francisco Anzola",
   "license": "CC BY 2.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "shape": 1.24,
+  "focus": 0.31,
+  "evening": false
  }
 }

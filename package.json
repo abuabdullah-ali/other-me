@@ -10,9 +10,5 @@
     "start": "node src/server.mjs",
     "test": "node --test"
   },
-  "license": "MIT",
-  "dependencies": {
-    "three": "0.188.0",
-    "world-atlas": "2.0.2"
-  }
+  "license": "MIT"
 }

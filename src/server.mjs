@@ -12,33 +12,25 @@ const DAILY_CLAIMS = 15;
 // Each copy writes one postcard. This stops strangers from using up the AI directly.
 const DAILY_POSTCARDS = 3;
 
-// Libraries the page needs, straight from npm.
-const VENDOR = {
-  "/vendor/three.module.js": "three/build/three.module.js",
-  "/vendor/three.core.js": "three/build/three.core.js",
-  "/vendor/land.json": "world-atlas/land-110m.json",
-};
-
 const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
 const file = (name) => ({
   type: `${TYPES[name.split(".").pop()]}; charset=utf-8`,
   body: readFileSync(new URL(`../public/${name}`, import.meta.url)),
 });
 const photos = JSON.parse(readFileSync(new URL("../data/photos.json", import.meta.url), "utf8"));
-for (const id of Object.keys(photos)) if (!existsSync(new URL(`../public/photos/${id}.jpg`, import.meta.url))) delete photos[id];
+const has = (folder, id) => existsSync(new URL(`../public/${folder}/${id}.jpg`, import.meta.url));
+for (const id of Object.keys(photos)) if (!has("photos", id) || !has("scenes", id)) delete photos[id];
 const PAGES = {
   "/": file("index.html"),
   "/api/cities": {
     type: "application/json; charset=utf-8",
     body: JSON.stringify([...cities].sort((a, b) => b.population - a.population).map((c) => {
       const p = photos[c.id];
-      return p ? [c.name, c.country, c.id, { by: p.by, license: p.license, page: p.page }] : [c.name, c.country];
+      return p ? [c.name, c.country, c.id, { by: p.by, license: p.license, page: p.page, focus: p.focus, shape: p.shape, evening: p.evening }] : [c.name, c.country];
     })),
   },
 };
-for (const name of ["style.css", "app.js", "scene.js", "traveller.js", "weather.js", "example.json", "next.css", "next.js", "world.js", "miniature.js", "cards.js", "journey.json"]) PAGES[`/${name}`] = file(name);
-PAGES["/next"] = file("next.html");
-for (const [path, name] of Object.entries(VENDOR)) PAGES[path] = file(`../node_modules/${name}`);
+for (const name of ["style.css", "app.js", "month.js", "living.js", "scene.js", "traveller.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
 const SAFETY = {
@@ -118,14 +110,14 @@ export function createApp(deps = services) {
       if (req.method === "GET" && Object.hasOwn(PAGES, path)) {
         const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
         res.writeHead(200, {
-          "content-type": PAGES[path].type, "cache-control": path.startsWith("/vendor/") ? "public, max-age=86400" : "no-cache",
+          "content-type": PAGES[path].type, "cache-control": "no-cache",
           vary: "accept-encoding", ...(zip && { "content-encoding": "gzip" }), ...SAFETY,
         });
         return res.end(zip ? PAGES[path].small : PAGES[path].body);
       }
-      const photo = req.method === "GET" && path.match(/^\/photos\/([a-z-]+)\.jpg$/)?.[1];
+      const [, folder, photo] = (req.method === "GET" && path.match(/^\/(photos|scenes)\/([a-z-]+)\.jpg$/)) || [];
       if (photo && Object.hasOwn(photos, photo)) {
-        const body = await readFile(new URL(`../public/photos/${photo}.jpg`, import.meta.url));
+        const body = await readFile(new URL(`../public/${folder}/${photo}.jpg`, import.meta.url));
         res.writeHead(200, { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", ...SAFETY });
         return res.end(body);
       }

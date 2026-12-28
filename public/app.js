@@ -1,3 +1,5 @@
+import { createLiving } from "/living.js";
+import { createMonth } from "/month.js";
 import { scene } from "/scene.js";
 import { traveller } from "/traveller.js";
 import { weatherOn } from "/weather.js";
@@ -14,6 +16,8 @@ function el(tag, className, text) {
   return node;
 }
 
+const cities = new Map();
+let month = null, trip = null;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const photo = (id) => `/photos/${id}.jpg`;
 
@@ -29,12 +33,45 @@ function drawPair([id, name, otherId, otherName]) {
   const one = el("div", "city one"), two = el("div", "city two");
   setPhoto(one, id);
   setPhoto(two, otherId);
-  const stage = $("stage");
-  stage.replaceChildren(one, two, el("div", "shade"));
-  stage.insertAdjacentHTML("beforeend", traveller(photo(otherId)) + traveller(photo(id)));
+  const stage = $("stage"), [here, there] = [cityNamed(name), cityNamed(otherName)];
+  stage.replaceChildren(one, two, ...(opening ? [opening.canvas] : []), el("div", "shade"));
+  stage.insertAdjacentHTML("beforeend", traveller(photo(otherId), there.credit) + traveller(photo(id), here.credit));
+  opening?.show([here, there]);
   stage.append(el("span", "tag first", `You, in ${name}`), el("span", "tag", `You, in ${otherName}`));
 }
-drawPair(PAIRS[0]);
+
+/** Brings the opening photos to life: the light turns from day to night. Wide screens only. */
+function createOpening() {
+  if (still.matches || innerWidth < 900 || innerWidth < innerHeight) return null;
+  const canvas = el("canvas"), living = createLiving(canvas);
+  if (!living) return null;
+  canvas.hidden = true;
+  let pair = null, asked = 0, playing = true, time = 0, last = 0, lean = 0, leanTo = 0;
+  const air = { cloud: 0.35, rain: 0, snow: 0, fog: 0 };
+  document.querySelector(".hero").addEventListener("pointermove", (e) => { leanTo = (e.clientX / innerWidth - 0.5) * 1.6; });
+  requestAnimationFrame(function draw(now) {
+    requestAnimationFrame(draw);
+    const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
+    last = now;
+    if (!pair || !playing || month || scrollY > innerHeight || document.hidden) return;
+    time += dt;
+    lean += (leanTo - lean) * Math.min(1, dt * 3);
+    const w = canvas.clientWidth / canvas.clientHeight, up = Math.sin((0.1 + time / 26) * Math.PI * 2);
+    const ease = (n) => Math.min(1, Math.max(0, n)) ** 2 * (3 - 2 * Math.min(1, Math.max(0, n)));
+    const view = { air, night: 1 - ease((up + 0.5) / 0.6), dusk: ease(1 - Math.abs(up + 0.1) / 0.4), life: 1 };
+    canvas.hidden = !living.draw([{ ...view, city: pair[0], box: [0, 0, w * 0.74, 1] }, { ...view, city: pair[1], box: [w * 0.645, 0, w * 0.355, 1] }], { x: w * 0.695, y: 0.5, slope: w * 0.09 }, time, lean);
+  });
+  return {
+    canvas,
+    play(on) { playing = on; },
+    async show(cities) {
+      const mine = ++asked, loaded = await Promise.all(cities.filter((c) => c.credit).map((c) => living.city(c))).catch(() => []);
+      if (mine !== asked) return;
+      pair = loaded.length === 2 ? loaded : null;
+      canvas.hidden = !pair;
+    },
+  };
+}
 
 const load = (id) => new Promise((done, failed) => {
   const image = new Image();
@@ -49,9 +86,10 @@ const load = (id) => new Promise((done, failed) => {
   button.addEventListener("click", () => {
     playing = !playing;
     button.textContent = playing ? "Pause" : "Play";
+    opening?.play(playing);
   });
   setInterval(async () => {
-    if (!playing || document.hidden || scrollY > innerHeight / 2) return;
+    if (month || !playing || document.hidden || scrollY > innerHeight / 2) return;
     const pair = PAIRS[++turn % PAIRS.length];
     // Wait for both photos, so the picture never blinks.
     if (await Promise.all([load(pair[0]), load(pair[2])]).catch(() => null)) drawPair(pair);
@@ -81,11 +119,14 @@ function setCurrency(select, code) {
   select.value = code;
 }
 
-const cities = new Map();
+const opening = createOpening();
+drawPair(PAIRS[0]);
+
 const citiesReady = fetch("/api/cities").then((r) => r.json()).then((list) => {
   for (const [name, country, id, credit] of list) cities.set(`${name}, ${country}`, { name, country, id, credit });
   $("cities").append(...[...cities.keys()].map((label) => new Option(label)));
   $("hero-credit").append("Opening photos, cropped: ", ...PAIRS.flatMap((p) => [creditFor(cityNamed(p[1])), ", ", creditFor(cityNamed(p[3])), ", "]).slice(0, -1), ".");
+  drawPair(PAIRS[0]);
 }).catch(() => {}); // The form still works without suggestions.
 
 /** The largest city with this name, or the one in the given country. */
@@ -115,6 +156,36 @@ async function post(path, body) {
   throw Object.assign(new Error(error ?? "something went wrong, please try again"), { status: res.status });
 }
 const sentence = (s) => `${s[0].toUpperCase()}${s.slice(1)}.`;
+
+// The stay plays over the page while the visit is written underneath it.
+function openMonth(found) {
+  month?.end();
+  trip = { places: [] };
+  const root = $("month"), before = document.activeElement;
+  month = still.matches ? null : createMonth(root, found);
+  if (!month) return;
+  const mine = month;
+  root.classList.remove("leaving");
+  root.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.querySelector("main").inert = true;
+  document.querySelector(".hero").inert = true;
+  month.say("The agent is copying itself. One of you is going to each city.");
+  mine.over.then(async () => {
+    if (month !== mine) return;
+    month = null;
+    document.body.style.overflow = "";
+    document.querySelector("main").inert = document.querySelector(".hero").inert = false;
+    $("results").scrollIntoView({ behavior: "instant" });
+    // Let the verdict land as the stay fades away.
+    const verdict = $("verdict");
+    if (verdict.classList.contains("landed")) { verdict.classList.remove("landed"); void verdict.offsetWidth; verdict.classList.add("landed"); }
+    verdict.focus({ preventScroll: true });
+    root.classList.add("leaving");
+    await new Promise((done) => setTimeout(done, 700));
+    if (!month) { root.hidden = true; root.replaceChildren(); }
+  });
+}
 
 function show(section, heading) {
   section.hidden = false;
@@ -162,14 +233,16 @@ function drawPlaces(names, countries = []) {
     if (city.credit) setPhoto(view, city.id);
     // Each of you is cut out of the other's city.
     const other = found[1 - i];
-    view.insertAdjacentHTML("beforeend", traveller(other.credit && photo(other.id)));
+    view.insertAdjacentHTML("beforeend", traveller(other.credit && photo(other.id), other.credit));
     const status = el("p", "status", "On the way…");
     view.append(el("h3", "", city.name), status);
     card.append(view, desk);
     return { city, name: city.name, card, view, desk, status };
   });
   $("places").replaceChildren(...places.map((p) => p.card));
-  show($("results"), $("verdict"));
+  $("results").hidden = false;
+  openMonth(found);
+  if (!month) show($("results"), $("verdict"));
 }
 
 function drawMonths({ atLeast, atMost, estimate }) {
@@ -233,12 +306,14 @@ function drawScale(claimUsd, { low, high }) {
 
 let claimUsd, firstCost, countries;
 const draw = {
-  start(e) { claimUsd = e.claimUsd; drawPlaces(e.cities, countries); $("credits").textContent = `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`; },
+  start(e) { claimUsd = e.claimUsd; drawPlaces(e.cities, countries); trip.claimUsd = claimUsd; $("credits").textContent = `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`; },
   arrived(e) {
+    if (!trip.stay) month?.say(e.by === "copy" ? `One of you has reached ${places[e.city].name}.` : "Copying did not work, so the main agent is checking both cities.");
     places[e.city].status.textContent = e.by === "copy" ? "A copy of the agent has arrived and is checking prices." : "Copying did not work, so the main agent is checking this city.";
   },
   city(e) {
     const { view, desk, status, name } = places[e.city];
+    trip.places[e.city] = e;
     if (e.city === 0) firstCost = e.cost;
     view.classList.remove("checking");
     status.textContent = `${e.country}. ${weekText(e.weather)}`;
@@ -252,6 +327,12 @@ const draw = {
     paper.append(receipt);
     places[e.city].waiting = el("p", "waiting", "Writing you a postcard…");
     desk.append(paper, places[e.city].waiting);
+  },
+  stay(e) {
+    trip.stay = e;
+    // With no savings there is nothing to live on, and so no stay to show.
+    if (e.savingsUsd > 0) month?.play(trip);
+    else month?.end();
   },
   verdict(e) {
     $("verdict").textContent = sentence(e.verdict).slice(0, -1);
@@ -321,6 +402,7 @@ $("visit").addEventListener("submit", async (event) => {
     }
     if (last?.type !== "end") throw new Error("the visit stopped early, please try again");
   } catch (error) {
+    if (!trip?.stay) month?.end();
     const note = last ? $("reason") : $("visit-note");
     if (last && $("verdict").textContent.startsWith("You are")) $("verdict").textContent = "The visit stopped";
     note.textContent = `${sentence(error.message)}${error.status === 429 ? " You can see a saved example at the top of the page." : ""}`;
@@ -336,14 +418,16 @@ $("example").addEventListener("click", async () => {
     countries = [];
     // Played at about the speed of a real visit's last steps.
     for (const event of events) {
-      if (!still.matches) await new Promise((done) => setTimeout(done, { city: 700, verdict: 600, postcard: 400 }[event.type] ?? 0));
+      if (!still.matches) await new Promise((done) => setTimeout(done, { arrived: 500, city: 600 }[event.type] ?? 0));
       draw[event.type](event);
       if (event.type === "start") {
         $("saved").textContent = `Saved example from ${savedOn}, not a live visit. The claim was "${claim}", with ${savings} in savings.`;
         $("saved").hidden = false;
       }
     }
-  } catch {
+  } catch (error) {
+    console.error(error);
+    month?.end();
     $("read-note").textContent = "The saved example did not load. Please try again.";
   }
 });

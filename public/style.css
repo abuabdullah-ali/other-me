@@ -52,6 +52,47 @@ button:disabled{opacity:.6;cursor:wait}
 legend{font-size:26px;font-weight:850;font-stretch:118%;float:left;width:100%}legend+*{clear:both}
 .money{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px}
 
+/* The stay in both cities */
+#month{position:fixed;inset:0;z-index:5;background:#1c1214;color:#fff;overflow:hidden;--share:.5;animation:arrive .6s both}
+#month.leaving{opacity:0;transition:opacity .7s}
+@keyframes arrive{from{opacity:0}}
+#month canvas,.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#month:after{content:"";position:absolute;inset:0;background:linear-gradient(#0b0f1a73,#0000 42%)}#month>:not(canvas){z-index:1}
+#month .you{position:absolute;bottom:-4%;height:min(62%,700px);transform-origin:50% 100%;filter:drop-shadow(0 16px 26px #0007)}
+#month .you svg{height:100%;display:block}
+#month .you.first{left:calc(var(--share)*40%)}#month .you.second{left:calc(var(--share)*100% + (1 - var(--share))*20%)}
+.hud{position:absolute;top:clamp(18px,5svh,52px);text-shadow:0 2px 26px #0009,0 0 3px #0006;transition:opacity .6s}
+.hud.first{left:max(4vw,16px)}.hud.second{right:max(4vw,16px);text-align:right}
+.hud h2{font-size:clamp(20px,2.1vw,40px)}
+.hud b{display:block;font-weight:850;font-stretch:112%;font-size:clamp(44px,min(7vw,13svh),132px);line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px}
+.hud p{font-weight:600;font-size:clamp(15px,1.35vw,24px);margin-top:6px}
+.hud .promise{width:min(280px,34vw);transition:opacity .6s}.promise.done{opacity:0}
+.promise i{display:block;height:7px;margin-top:8px;background:#0006;overflow:hidden}
+.promise i:after{content:"";display:block;height:100%;background:#fff;transform:scaleX(var(--left,1));transform-origin:0}
+.day{position:absolute;left:50%;bottom:0;translate:-50% 0;background:#fff;color:var(--ink);padding:16px 30px 18px;text-align:center;min-width:9.2em;transition:opacity .5s}
+.day b{display:block;font-weight:850;font-stretch:112%;font-size:clamp(28px,3.3vw,60px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.day span{font-weight:600}
+.say{position:absolute;left:50%;bottom:0;translate:-50% 0;margin:0;width:max-content;max-width:min(16.5em,100% - 32px);padding:.62em .95em .7em;background:#fff;color:var(--ink);text-align:center;font-weight:850;font-stretch:112%;font-size:clamp(23px,2.7vw,50px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;opacity:0;transform:translateY(40%);transition:opacity .3s,transform .5s cubic-bezier(.2,1,.3,1)}
+.say.on{opacity:1;transform:none}.told .day{opacity:0}
+.say small{display:block;margin-top:.6em;font-size:clamp(15px,1.15vw,21px);font-weight:600;font-stretch:100%;letter-spacing:0;line-height:1.35;color:var(--soft)}
+#month .credit{position:absolute;left:max(4vw,16px);bottom:14px;margin:0;font-size:13px;text-shadow:0 1px 8px #000;width:11em}
+.skip{position:absolute;right:max(4vw,16px);bottom:14px;background:#140b0dcc}
+#month[data-step=wait] :is(.day,.hud b,.sky){opacity:0}
+@media(max-aspect-ratio:9/10){
+  #month .you{height:34%;bottom:auto}
+  #month .you.first,#month .you.second{left:auto;right:9vw}
+  #month .you.first{top:calc(var(--share)*100% - 36%)}#month .you.second{top:67%}
+  .hud.second{right:auto;left:max(4vw,16px);text-align:left;top:calc(var(--share)*100% + 34px)}
+  .say{left:16px;right:16px;translate:none;width:auto;max-width:none}
+  .skip{bottom:auto;top:18px}
+  .day{left:0;translate:0 0;padding:12px 20px 14px}
+  #month .credit{bottom:auto;top:4px;font-size:12px;width:auto}
+  .hud.first{top:44px}
+}
+@media(max-height:520px) and (min-aspect-ratio:9/10){
+  .skip{left:50%;right:auto;translate:-50% 0;bottom:auto;top:12px}
+  #month .credit{width:8em;font-size:11px}
+}
+
 /* The answer */
 .answer{background:var(--red);color:#fff;padding-bottom:clamp(40px,5vw,72px)}
 #verdict{font-size:clamp(46px,10.5vw,168px);line-height:.88;letter-spacing:-.04em}

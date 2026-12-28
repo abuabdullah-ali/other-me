@@ -10,7 +10,7 @@ boquete|Aerial view of Boquete, Panama.jpg
 brisbane|Skyline of Brisbane from Kangaroo Point Cliffs Park, Nov 2020, 05.jpg
 brno|Brno, Štýřice, Pražákova, výhled z AZ Toweru (2013-05-22; 28).jpg
 busan|Korea-Busan-Busan Tower-01.jpg
-chiang-mai|Panoramic view of Chiang Mai City.jpg|1920
+chiang-mai|Panoramic view of Chiang Mai City.jpg
 christchurch|Christchurch City.jpg
 colonia-del-sacramento|Basilica del Sanctísimo Sacramento.jpg
 concepcion|Concepcion-Chile(001).jpg
@@ -23,7 +23,7 @@ edinburgh|Edinburgh cityscapes - aerial - 2025-04-19 20.jpg
 faro|Vista aerea de Faro, Portugal - 12.04.2023.jpg
 fukuoka|Hakata Port from Fukuoka Tower.jpg
 galway|SpanishArchGw.JPG
-geneva|Geneva from Mount Salève.jpg|1920
+geneva|Geneva from Mount Salève.jpg
 gothenburg|Göteborg 2503 stitch (28573994096).jpg
 graz|16-07-06-Rathaus Graz Turmblick-RR2 0275.jpg
 guadalajara|Panorámica Guadalajara desde edificio Bansi hacia norte (cropped).jpg
@@ -51,7 +51,7 @@ playa-del-carmen|Aerial of Playa del Carmen, Mexico (28708057347).jpg
 porto|O Porto (visto da Ponte Dom Luis I).jpg
 prague|Petřín Tower View IMG 3020.JPG
 puerto-viejo-de-talamanca|Puerto Viejo de Talamanca.jpg
-punta-del-este|Panorama Punta Drone - 200510-0899-jikatu-Pano.jpg|1920
+punta-del-este|Panorama Punta Drone - 200510-0899-jikatu-Pano.jpg
 rotterdam|Rotterdam1.JPG
 salzburg|Salzburg Altstadt vom Mönchsberg.jpg
 san-jose|Metropolitan Cathedral in San Jose, Costa Rica.jpg
@@ -66,12 +66,12 @@ tamarindo|Costa Rica Playa Tamarindo and Rivermouth 2007 Aerial Photograph Tamar
 tartu|Tartu asv2022-04 img31 View from Emajõe Tower.jpg
 the-hague|Den Haag - Lange Vijverberg - View on Hofvijver & Binnenhof 2.jpg
 tokyo|Skyscrapers of Shinjuku 2009 January (revised).jpg
-toronto|Sunset Toronto Skyline Panorama Crop from Snake Island.jpg|1920
+toronto|Toronto skyline as viewed from Ireland Park.jpg
 valencia|Vue sur la ville depuis la Tour du Miguelete (8277318710).jpg
 valparaiso|Valparaíso 9451.jpg
 vancouver|Skyline of Vancouver, Canada.jpg
 vienna|Wien katedra sw Szczepana widok z wiezy 6.jpg
-wellington|WellingtonPanorama.jpg|1920
+wellington|WellingtonPanorama.jpg
 zurich|Zuerich Fraumuenster St Peter.jpg
 lagos|2014 Victoria Island Lagos Nigeria 15006436297.jpg
 abuja|AbujaNationalMosque.jpg
