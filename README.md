@@ -67,3 +67,13 @@ Exchange rates: exchangerate-api.com. Weather: open-meteo.com.
 
 City photos come from Wikimedia Commons. Run `node scripts/get-photos.mjs` to download any that
 are missing from `public/photos`. Their authors and licenses are in `data/photos.json`.
+
+## The 3D journey
+
+`/next` is the new page: a miniature Earth, two of you, and a stay in both cities day by day.
+`public/world.js` draws it, `public/miniature.js` holds the models and `public/next.js` tells the story.
+Run `npm ci` first, because the page uses three.js and the world-atlas coastlines from npm.
+Add `?lite=1` for the lighter version.
+
+The money falls at the low end of our price range, so each stay is the longest it could last. The
+weather is Open-Meteo's record for those dates.

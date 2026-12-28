@@ -35,6 +35,28 @@ const WEATHER = [
 ];
 export const describeWeather = (code) => WEATHER.find(([max]) => code <= max)?.[1] ?? "unknown";
 
+const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+/** The recorded weather of the past year, oldest day first. Each day is [code, high in °C, rain in mm]. */
+export async function getPastYear(city) {
+  const daily = "weather_code,temperature_2m_max,precipitation_sum";
+  const place = { latitude: city.lat, longitude: city.lng, timezone: "auto", daily };
+  const today = Date.now();
+  const read = (d) => ({
+    from: d.daily.time[0],
+    days: d.daily.time.map((_, i) => [d.daily.weather_code[i], d.daily.temperature_2m_max[i], d.daily.precipitation_sum[i]]),
+  });
+  const year = new URLSearchParams({ ...place, start_date: isoDay(today - 365 * 24 * HOUR), end_date: isoDay(today - 24 * HOUR) });
+  try {
+    return read(await getJson(`https://archive-api.open-meteo.com/v1/archive?${year}`, 6 * HOUR));
+  } catch {
+    // The forecast service also keeps the last three months. Its final day is today, so leave that out.
+    const months = new URLSearchParams({ ...place, past_days: 92, forecast_days: 1 });
+    const recent = read(await getJson(`https://api.open-meteo.com/v1/forecast?${months}`, 6 * HOUR));
+    return { from: recent.from, days: recent.days.slice(0, -1) };
+  }
+}
+
 export async function getPastWeek(city) {
   const q = new URLSearchParams({
     latitude: city.lat, longitude: city.lng, timezone: "auto", past_days: 7, forecast_days: 1,

@@ -1,10 +1,12 @@
 // One visit, from a confirmed claim to a verdict and two postcards.
 import { findCity } from "./cities.mjs";
-import { checkClaim, grade, monthlyCost, proofCards, savingsMonths } from "./verdict.mjs";
+import { checkClaim, grade, monthlyCost, planStay, proofCards, savingsMonths } from "./verdict.mjs";
 import { toUsd } from "./live.mjs";
 import * as live from "./live.mjs";
 import * as ai from "./ai.mjs";
 import * as copies from "./copies.mjs";
+
+const DAY = 86_400_000;
 
 export class InputError extends Error {}
 export const services = { ...live, ...ai, ...copies };
@@ -44,14 +46,11 @@ export async function readRequest(body, { getRates }) {
 }
 
 /** The part done by a copy: the prices and past week of one city. */
-export async function inspectCity(body, { getPastWeek }) {
+export async function inspectCity(body, { getPastWeek, getPastYear }) {
   const city = cityFrom(body?.city, "city");
-  return {
-    name: city.name, country: city.country, quality: grade(city),
-    cost: monthlyCost(city), proof: proofCards(city),
-    // Missing weather should not stop the price check.
-    weather: await getPastWeek(city).catch(() => null),
-  };
+  // Missing weather should not stop the price check.
+  const [weather, year] = await Promise.all([getPastWeek(city).catch(() => null), getPastYear(city).catch(() => null)]);
+  return { name: city.name, country: city.country, quality: grade(city), cost: monthlyCost(city), proof: proofCards(city), weather, year };
 }
 
 /** The other part done by a copy: a postcard about one real day last week. */
@@ -59,6 +58,24 @@ export async function sendPostcard(body, { getPastWeek, writePostcard }) {
   const city = cityFrom(body?.city, "city");
   const week = await getPastWeek(city);
   return writePostcard(city, week[Math.floor(Math.random() * week.length)]);
+}
+
+/** The stay to replay: how long the money lasts, and the weather recorded on those days. */
+function stay(cities, years, savingsUsd, claimUsd) {
+  const plan = planStay(cities.map((city) => ({ cost: monthlyCost(city), savingsUsd })), claimUsd);
+  // Both of you start on the same date. The last day is the last one both cities have.
+  const known = years.filter(Boolean);
+  const end = Math.min(...known.map((y) => Date.parse(y.from) + (y.days.length - 1) * DAY));
+  const last = known.length ? end : Date.now() - DAY;
+  const start = last - (plan.days - 1) * DAY;
+  return {
+    from: new Date(start).toISOString().slice(0, 10), days: plan.days, savingsUsd,
+    places: plan.places.map((place, i) => {
+      const skip = years[i] && Math.round((start - Date.parse(years[i].from)) / DAY);
+      const weather = years[i] && Array.from({ length: plan.days }, (_, day) => years[i].days[day + skip] ?? null);
+      return { ...place, lat: cities[i].lat, lng: cities[i].lng, population: cities[i].population, weather };
+    }),
+  };
 }
 
 /**
@@ -71,17 +88,22 @@ export async function runVisit({ cities, people, claimUsd, savingsUsd, rates }, 
     ? { verdict: "not enough evidence", reason: "our prices are for one person, and this claim is about more" }
     : checkClaim(cities[0], claimUsd);
 
+  const years = [];
   let arrived = 0;
   const visited = new Set();
   const visitCity = async (send, index, by) => {
     const target = { city: { name: cities[index].name, country: cities[index].country } };
     if (!visited.has(index)) {
       report({ type: "arrived", city: index, by });
-      const place = await send("/api/city", target);
+      const { year, ...place } = await send("/api/city", target);
+      years[index] = year;
       report({ type: "city", city: index, ...place, months: savingsMonths(cities[index], savingsUsd) });
       visited.add(index);
       // The verdict waits for both cities, but not for the postcards.
-      if (++arrived === cities.length) report({ type: "verdict", verdict, reason });
+      if (++arrived === cities.length) {
+        report({ type: "stay", ...stay(cities, years, savingsUsd, people > 1 ? null : claimUsd) });
+        report({ type: "verdict", verdict, reason });
+      }
     }
     const postcard = await send("/api/postcard", target).catch(() => null);
     report({ type: "postcard", city: index, postcard });

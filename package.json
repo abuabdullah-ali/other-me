@@ -3,8 +3,16 @@
   "version": "0.1.0",
   "description": "Before you believe it, send another you to check.",
   "type": "module",
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node src/server.mjs",
-    "test": "node --test" },
-  "license": "MIT"
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "0.188.0",
+    "world-atlas": "2.0.2"
+  }
 }

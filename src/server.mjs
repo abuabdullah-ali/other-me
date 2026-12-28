@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
+import { gzipSync } from "node:zlib";
 import { cities } from "./cities.mjs";
 import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
@@ -10,6 +11,13 @@ const DAILY_VISITS = 10;
 const DAILY_CLAIMS = 15;
 // Each copy writes one postcard. This stops strangers from using up the AI directly.
 const DAILY_POSTCARDS = 3;
+
+// Libraries the page needs, straight from npm.
+const VENDOR = {
+  "/vendor/three.module.js": "three/build/three.module.js",
+  "/vendor/three.core.js": "three/build/three.core.js",
+  "/vendor/land.json": "world-atlas/land-110m.json",
+};
 
 const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
 const file = (name) => ({
@@ -28,7 +36,10 @@ const PAGES = {
     })),
   },
 };
-for (const name of ["style.css", "app.js", "scene.js", "traveller.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
+for (const name of ["style.css", "app.js", "scene.js", "traveller.js", "weather.js", "example.json", "next.css", "next.js", "world.js", "miniature.js", "cards.js", "journey.json"]) PAGES[`/${name}`] = file(name);
+PAGES["/next"] = file("next.html");
+for (const [path, name] of Object.entries(VENDOR)) PAGES[path] = file(`../node_modules/${name}`);
+for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
 const SAFETY = {
   "content-security-policy": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
@@ -105,8 +116,12 @@ export function createApp(deps = services) {
       if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
       const path = req.url.split("?")[0];
       if (req.method === "GET" && Object.hasOwn(PAGES, path)) {
-        res.writeHead(200, { "content-type": PAGES[path].type, "cache-control": "no-cache", ...SAFETY });
-        return res.end(PAGES[path].body);
+        const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
+        res.writeHead(200, {
+          "content-type": PAGES[path].type, "cache-control": path.startsWith("/vendor/") ? "public, max-age=86400" : "no-cache",
+          vary: "accept-encoding", ...(zip && { "content-encoding": "gzip" }), ...SAFETY,
+        });
+        return res.end(zip ? PAGES[path].small : PAGES[path].body);
       }
       const photo = req.method === "GET" && path.match(/^\/photos\/([a-z-]+)\.jpg$/)?.[1];
       if (photo && Object.hasOwn(photos, photo)) {

@@ -51,6 +51,23 @@ export function savingsMonths(city, savingsUsd, incomeUsd = 0) {
   return { atLeast: months(high), atMost: months(low), estimate: grade(city) !== "city" };
 }
 
+const DAYS_A_YEAR = 365;
+
+/**
+ * How a stay plays out, day by day, if you had moved just long enough ago for the
+ * money to run out by now. Uses the low end of our price range, so every length
+ * here is the longest the money could last. A stay is at least a month, for the
+ * claim, and at most a year.
+ */
+export function planStay(stays, claimUsd) {
+  const places = stays.map(({ cost, savingsUsd }) => {
+    const perDay = (cost.low * 12) / DAYS_A_YEAR;
+    return { perDay, savingsDays: savingsUsd / perDay, claimDays: claimUsd == null ? null : claimUsd / perDay };
+  });
+  const longest = Math.ceil(Math.max(31, ...places.map((p) => p.savingsDays)));
+  return { days: Math.min(DAYS_A_YEAR, longest), places };
+}
+
 export function proofCards(city) {
   return [
     ["Monthly cost for one person", city.total],

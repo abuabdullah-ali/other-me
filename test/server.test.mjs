@@ -13,6 +13,7 @@ function fakes(changes = {}) {
   const deps = {
     getRates: async () => ({ perUsd: { USD: 1, NGN: 1400 }, asOf: "today", credit: "x" }),
     getPastWeek: async () => [day],
+    getPastYear: async () => ({ from: "2025-12-28", days: Array.from({ length: 365 }, (_, i) => [i % 4, 10, 0]) }),
     writePostcard: async (city) => ({ text: `Hello from ${city.name}` }),
     withCopies: (count, job) => Promise.all(Array.from({ length: count }, (_, i) => job(async (path, body) => {
       sent.push(body);
@@ -40,6 +41,12 @@ test("a visit reports both cities, a verdict and two postcards", async (t) => {
   const of = (type) => all.filter((e) => e.type === type);
   assert.equal(of("verdict")[0].verdict, "not supported");
   assert.equal(of("city").find((e) => e.city === 1).months.atLeast, 4); // 5,000 USD at 1,050 a month
+  const [stay] = of("stay");
+  assert.equal(stay.days, 145); // 5,000 USD in Lagos at 1,050 a month, the longer of the two
+  assert.equal(stay.from, "2026-08-05");
+  assert.equal(stay.places[0].weather.length, 145);
+  assert.equal(Math.floor(stay.places[0].claimDays), 16); // 900 USD in Porto at 1,614 a month
+  assert.equal(of("city")[0].year, undefined, "the full year stays on the server");
   assert.deepEqual(of("arrived").map((e) => e.by), ["copy", "copy"]);
   assert.equal(of("postcard").length, 2);
   assert.equal(all.at(-1).type, "end");
