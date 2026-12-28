@@ -1,0 +1,22 @@
+name: Send us a claim to check
+description: A post, video or article that says you can live in a city on a certain amount.
+title: "Claim: "
+labels: [claim]
+body:
+  - type: textarea
+    id: quote
+    attributes:
+      label: The exact words of the claim
+      placeholder: You can live well in Porto on $900 a month.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to where you found it
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did Other Me answer? (if you tried it)

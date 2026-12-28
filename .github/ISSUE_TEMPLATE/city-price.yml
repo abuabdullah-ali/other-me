@@ -1,0 +1,51 @@
+name: Share a city price
+description: Tell us what something really costs in a city, with a source we can check.
+title: "Price: "
+labels: [data]
+body:
+  - type: input
+    id: city
+    attributes:
+      label: City and country
+      placeholder: Lagos, Nigeria
+    validations:
+      required: true
+  - type: dropdown
+    id: item
+    attributes:
+      label: What is the price for?
+      options:
+        - One-bedroom rent, centre
+        - One-bedroom rent, outside the centre
+        - Food for one person, a month
+        - Transport for one person, a month
+        - Electricity, water and internet, a month
+        - A whole basic month for one person
+        - Something else (explain below)
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price and currency
+      placeholder: 250,000 NGN a month
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the source
+      description: A page anyone can open. Without one we can't use the price.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of the price
+      placeholder: December 2026
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else we should know?
