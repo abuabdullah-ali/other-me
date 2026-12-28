@@ -77,7 +77,7 @@ export const readClaim = (claim) => ask(READ_CLAIM, claim, parseClaim);
 const WRITE_POSTCARD = `Write a postcard of 50 to 80 words from the version of the reader who moved to this city.
 Sign it "The other you". Be warm, a little funny, and use simple English.
 Use only the facts given. Never add another number, price, place name or event.
-If the price is an estimate, say so. Do not use markdown.`;
+That day has passed, so write about it in the past. If there is a priceNote, include it. Do not use markdown.`;
 
 export function postcardFacts(city, day) {
   const { low, high } = monthlyCost(city);
@@ -86,7 +86,7 @@ export function postcardFacts(city, day) {
     date: new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }),
     weather: day.weather, highC: Math.round(day.highC), rainMm: day.rainMm,
     monthlyCostUsd: low === high ? `${high}` : `${low} to ${high}`,
-    priceIsEstimate: grade(city) !== "city",
+    ...(grade(city) !== "city" && { priceNote: "only an estimate" }),
   };
 }
 
@@ -109,7 +109,7 @@ export function checkPostcard(postcard, facts) {
 
 const plainPostcard = (f) =>
   `Hello from ${f.city}! On ${f.date} we had ${f.weather}, with a high of ${f.highC}°C. ` +
-  `A basic month here costs about $${f.monthlyCostUsd}${f.priceIsEstimate ? ", but that is only an estimate" : ""}. ` +
+  `A basic month here costs about $${f.monthlyCostUsd}${f.priceNote ? `, but that is ${f.priceNote}` : ""}. ` +
   "Think of me before you pack.\n\nThe other you";
 
 /** Writes a postcard about a real day. Falls back to a plain one when no model answers well. */
