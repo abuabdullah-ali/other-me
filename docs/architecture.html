@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- The source of architecture.png. Open it at 1280 x 760 and take a screenshot. -->
+<meta charset="utf-8"><title>How Other Me is built</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:760px;background:#b5d3df;color:#1c1214;font:17px/1.4 Archivo,sans-serif;position:relative}
+section{position:absolute;padding:20px 22px;background:#fff}
+h2{font-size:25px;font-weight:850;font-stretch:115%;line-height:1.05;letter-spacing:-.02em;margin-bottom:9px}
+.main{background:#d3122e;color:#fff}
+li{margin:5px 0 0 -20px}.main li{margin-top:7px}
+svg{position:absolute;inset:0}
+path{fill:none;stroke:#1c1214;stroke-width:3}
+b.t{position:absolute;font-weight:700;font-size:15px;line-height:1.25}
+.never{background:#1c1214;color:#fff}
+</style>
+<svg width="1280" height="760"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:#1c1214;stroke:none"/></marker></defs>
+<path d="M290 190H398" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M760 150H868" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M760 370H868" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M580 470V568" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M1060 470V568" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M760 655H868" marker-end="url(#a)" marker-start="url(#a)"/>
+</svg>
+<section style="left:40px;top:60px;width:250px;height:260px"><h2>Your browser</h2><ul><li>Paste a claim, correct it</li><li>Plays the stay on real photos, in a WebGL2 shader</li><li>Receipts and postcards</li></ul></section>
+<section class="main" style="left:400px;top:60px;width:360px;height:410px"><h2>Main Sprite<br>other-me-main</h2><ul><li>Reads the claim with a free AI model</li><li>Copies itself, once per city</li><li>Decides the verdict with ordinary code</li><li>Works out how long your savings last</li><li>Deletes the copies when they have reported</li><li>Does the work itself, and says so, if copying fails</li></ul></section>
+<section style="left:870px;top:60px;width:370px;height:180px"><h2>Copy 1: claimed city</h2><ul><li>Prices, each with its source</li><li>The past year of recorded weather</li><li>A postcard about one real day</li></ul></section>
+<section style="left:870px;top:290px;width:370px;height:180px"><h2>Copy 2: second city</h2><ul><li>The same job, somewhere else</li><li>Told which city to check, and nothing about your savings</li></ul></section>
+<section style="left:400px;top:570px;width:360px;height:150px"><h2>Sprites connector</h2><p>Holds the OpenRouter key for the main Sprite and its copies. It is never in our code.</p></section>
+<section style="left:870px;top:570px;width:370px;height:150px"><h2>Outside services</h2><p>OpenRouter free models, Open-Meteo weather, ExchangeRate-API</p></section>
+<section class="never" style="left:40px;top:372px;width:250px;height:348px"><h2>What stays put</h2><p>Your savings stay in the main Sprite. The AI and the copies never see them.</p><p style="margin-top:12px">The AI never decides the verdict. It reads claims and writes postcards.</p></section>
+<b class="t" style="left:300px;top:204px;width:92px">one result per line</b><b class="t" style="left:775px;top:164px;width:86px">copy, ask, delete</b>

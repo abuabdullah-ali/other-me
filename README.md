@@ -1,85 +1,178 @@
+<div align="center">
+
+<img src="docs/logo.svg" width="132" alt="Other Me logo: one traveller stepping out of another">
+
 # Other Me
 
-Before you believe it, send another you to check.
+**Before you believe it, send another you to check.**
 
-Paste a claim such as "You can live well in Porto on $900 a month". Other Me checks it
-against real prices and shows how long your own savings would last.
+![Fly.io Hack-mas 2026](https://img.shields.io/badge/Fly.io-Hack--mas_2026-d3122e)
+![Runs on Sprites](https://img.shields.io/badge/runs_on-Sprites-1c1214)
+![Node 20 or newer](https://img.shields.io/badge/Node-20+-40616f)
+![No npm dependencies](https://img.shields.io/badge/npm_dependencies-0-40616f)
+[![MIT license](https://img.shields.io/badge/license-MIT-40616f)](LICENSE)
 
-**Status:** the agent works on a Fly.io Sprite: it copies itself, checks both cities and
-writes the postcards. The first version of the page is in `public/`.
+[The problem](#the-problem) · [How it works](#how-it-works) · [Architecture](#architecture) · [Verdicts](#how-the-verdict-is-decided) · [Run it](#run-it) · [Limits](#what-it-cannot-do) · [Team](#team)
 
-- `npm test` runs the tests.
-- `node scripts/check-claims.mjs` checks the real claims in `data/claims.json`.
+<img src="docs/stay.webp" width="800" alt="The same traveller in Porto and Toronto. Days turn to nights, rain falls, and the savings on both sides count down.">
 
-## How a visit works
+</div>
 
-1. The visitor pastes a claim. A free AI model turns it into a city, an amount and a period,
-   and the visitor corrects anything it got wrong.
-2. The main Sprite makes two copies of itself, one for each city.
-3. Each copy collects its city's prices and the past week's weather, and writes a postcard.
-4. The main Sprite gives the verdict with ordinary code, not AI, and deletes the copies.
+## The problem
 
-The visitor's savings stay in the main Sprite. The AI and the copies never see them.
+"You can live well in Porto on $900 a month." Posts like this travel fast, and people make real
+decisions with them: they quit a job, book a flight, spend their savings.
 
-## Working on the page
+Checking one properly takes an evening. You need current rents, a fair monthly total, the exchange
+rate, and an honest answer to the question that matters: **how long would my money last?**
 
-Run `npm start` and open http://localhost:8080. Without a Sprite, the prices, verdict and
-saved example still work, but postcards are ready-made and claims are filled in by hand.
+Other Me does that check. It is an agent that lives on a Fly.io Sprite. Give it a claim, your
+savings and a second city to compare. It copies itself, sends one of you to each city, and comes
+back with a verdict, the price behind every number, and two postcards.
 
-The page sends JSON with POST. Errors come back as `{ "error": "..." }`.
-Status 400 means the visitor should fix something, and 429 means a limit was reached.
+In our saved example, the $900 promised for a month in Porto is gone on day 17.
 
-`/api/read-claim` takes `{ text }` and returns what the agent understood.
+<img src="docs/home.jpg" alt="The homepage: the headline, a box to paste a claim into, and two cut-out travellers standing in photos of Porto and Toronto">
 
-`/api/visit` takes this, where the claimed amount is per month:
+## How it works
 
-```json
-{
-  "claim": { "city": { "name": "Porto", "country": "Portugal" }, "amount": 900, "currency": "USD", "people": 1 },
-  "otherCity": { "name": "Lagos", "country": "Nigeria" },
-  "savings": { "amount": 5000, "currency": "USD" }
-}
+| Step | What happens | Who does it |
+| --- | --- | --- |
+| 1. Paste | A claim becomes a city, an amount and a period. You correct anything it got wrong. | A free AI model |
+| 2. Split | The Sprite saves itself as it is now and makes two copies, one for each city. | The main Sprite |
+| 3. Check | Each copy collects its city's prices and the past year of recorded weather. | The copies |
+| 4. Decide | The claim is compared with real prices, and your savings are counted down. | Ordinary code, not AI |
+| 5. Live it | You watch the stay day by day, in real photos under the weather recorded there. | Your browser |
+| 6. Prove it | A receipt for each city, where every price names its source and date. | Ordinary code |
+| 7. Write home | Each copy sends a postcard about one real day last week, then is deleted. | The copies, with a free AI model |
+
+<img src="docs/proof.jpg" alt="Two till receipts listing the price of a basic month in Porto and in Toronto, each line with its source, above two postcards">
+
+## Architecture
+
+<img src="docs/architecture.png" alt="The browser talks to the main Sprite, which copies itself once per city, reaches OpenRouter through a Sprites connector, and decides the verdict itself">
+
+Copying is the heart of it. The main Sprite makes a checkpoint of itself when it starts, and
+[`src/copies.mjs`](src/copies.mjs) forks that checkpoint for each visit, waits until both copies
+answer, gives them their jobs and deletes them afterwards. Only Sprites whose name starts with
+`other-me-visit-` can ever be deleted. If copying fails, the main Sprite does the work itself and
+the page says so.
+
+**What we were careful about**
+
+- **Your savings stay put.** The AI and the copies never see them. A test checks this.
+- **The AI does not judge.** It reads the claim and writes postcards. It cannot change a verdict.
+- **The key stays in the connector.** OpenRouter is reached through a Sprites connector, so the key
+  is never in this code.
+- **A claim is data.** The model is told to treat the pasted text as data, and you confirm what it
+  understood before anything runs.
+
+The messages between the page and the server are described in [docs/API.md](docs/API.md).
+
+## How the verdict is decided
+
+| Verdict | Rule |
+| --- | --- |
+| **Supported** | The claimed amount covers the top of our price range. |
+| **Not supported** | It is more than 10% below the bottom of the range. |
+| **Not enough evidence** | It is too close to call, the claim is about more than one person, or we have no locally collected price for that city. |
+
+We know 1,950 cities, but only 76 have prices collected locally, and only those can get a clear
+yes or no. The other cities show the estimate we have and say that it is one. The rules are in
+[`src/verdict.mjs`](src/verdict.mjs).
+
+The stay counts your money down at the *low* end of the range, so it always shows the longest your
+savings could last.
+
+## Run it
+
+You need Node 20 or newer. There is nothing to install.
+
+```sh
+git clone https://github.com/abuabdullah-ali/other-me.git
+cd other-me
+npm start        # then open http://localhost:8080
+npm test
 ```
 
-It answers with one JSON object per line, as each part arrives. `city` is 0 for the claimed
-city and 1 for the second one.
+On your own computer the prices, the verdict, the stay and the saved example all work. Copying and
+the AI steps need a Sprite, so there you fill in the claim by hand and the postcards are ready-made.
 
-| `type` | What it holds |
+`node scripts/check-claims.mjs` checks ten real claims we found online, listed in `data/claims.json`.
+
+<details>
+<summary><b>On a Sprite</b></summary>
+
+1. Put this repository on a Sprite and run `node src/server.mjs` as a service on port 8080.
+2. Add an OpenRouter connection in the Sprites dashboard, and let Sprites with your name prefix use it.
+3. Allow the main Sprite to fork, start, reach over HTTP and destroy Sprites with that prefix.
+4. Restart the service after every change, because copies are made from the checkpoint taken at the start.
+
+To stay inside free plans, the server runs one visit at a time and at most ten a day.
+
+</details>
+
+<details>
+<summary><b>Making the city photos again</b></summary>
+
+The page relights each photo in a shader: day, night, rain, snow, fog and depth. For that it needs a
+map of the sky, the windows and the distance in each photo.
+
+```sh
+node scripts/get-photos.mjs        # large photos, into photos-original/
+pip install numpy onnxruntime opencv-contrib-python-headless
+python3 scripts/make-scenes.py     # writes public/photos and public/scenes
+```
+
+</details>
+
+## What is where
+
+```
+src/
+  server.mjs      the web server, its limits and its safety headers
+  visit.mjs       one visit, from a confirmed claim to a verdict and two postcards
+  copies.mjs      copies this Sprite, talks to the copies and deletes them
+  verdict.mjs     price ranges, verdicts, and how long savings last
+  live.mjs        exchange rates and recorded weather
+  ai.mjs          reads claims and writes postcards
+  cities.mjs      finds a city by name
+public/
+  app.js          the page: the claim, the visit and the answer
+  month.js        the stay, day by day
+  living.js       the shader that relights the photos
+data/             city prices with sources, real claims, photo credits
+scripts/          rebuild the data, the photos and the saved example
+test/             tests that need no network and no Sprite
+docs/             pictures and the API
+```
+
+## What it cannot do
+
+- Prices are for **one person** and a basic month. Your life may cost more or less.
+- No African city has locally collected prices in our source yet, so none can get a clear yes or no.
+- Prices have dates, and some are older than others. Every receipt shows them.
+- The photos are real, but the light and weather on them are effects. The page says so.
+- It is not financial or immigration advice.
+
+## Team
+
+Built for Fly.io Hack-mas 2026. These are the areas each of us looks after.
+
+| | Looks after |
 | --- | --- |
-| `start` | city names, the claim in US dollars, and the exchange rate credit, which must be shown |
-| `arrived` | a copy is ready. `by` is `main` if copying failed and the main Sprite did the work |
-| `city` | `quality`, `cost`, `months`, `proof` cards and `weather` |
-| `verdict` | `verdict` and `reason` |
-| `postcard` | `postcard.text`, or `postcard: null` if it could not be written |
-| `error` | something failed after the visit started |
-| `end` | nothing more is coming |
+| **Abdullahi** | Lead, accounts and Sprites |
+| **Abdulmuqsit** | The page |
+| **Abu Julaybeeb** | City prices |
+| **Bamietech** | Reading claims, verdicts and savings |
+| **Adam** | Real claims, testing and the submission |
+| **Abdulganiyyu** | Video and backup page |
 
-The AI steps and copies only work on a Sprite. The OpenRouter key stays in Fly.io's
-connector and is never in this code.
+## Credits and license
 
-## Prices
+The code is under the [MIT license](LICENSE). The data and photos keep their own licenses.
 
-Verdicts are only given for the 76 cities with prices collected locally. Every other
-city answers "not enough evidence" and shows the estimate it has.
-
-City data: Nostos (Navoy), nomad-cities-2026, CC BY 4.0. Each figure keeps its own source.
-Exchange rates: exchangerate-api.com. Weather: open-meteo.com.
-
-City photos come from Wikimedia Commons. Run `node scripts/get-photos.mjs` to download any that
-are missing from `public/photos`. Their authors and licenses are in `data/photos.json`.
-
-## The stay in both cities
-
-Before the answer, the page plays your stay in both cities, day by day, inside real photos of them.
-`public/living.js` relights each photo in a shader (day, night, rain, snow, fog, depth) and
-`public/month.js` tells the story. Browsers without WebGL2, and people who ask for less motion, go
-straight to the answer.
-
-The shader needs a map of the sky, windows and depth of each photo. To make them again:
-
-    node scripts/get-photos.mjs                                    # large photos, into photos-original/
-    pip install numpy onnxruntime opencv-contrib-python-headless
-    python3 scripts/make-scenes.py                                 # public/photos and public/scenes
-
-The money falls at the low end of our price range, so each stay is the longest it could last. The
-weather is Open-Meteo's record for those dates.
+- **City prices:** Nostos (Navoy), nomad-cities-2026, CC BY 4.0. Each figure keeps its own source.
+- **Exchange rates:** [ExchangeRate-API](https://www.exchangerate-api.com). **Weather:** [Open-Meteo](https://open-meteo.com).
+- **Photos:** Wikimedia Commons. Authors and licenses are in [`data/photos.json`](data/photos.json) and shown on the page.
+- **Depth maps:** made with [MiDaS](https://github.com/isl-org/MiDaS) v2.1, MIT license.
