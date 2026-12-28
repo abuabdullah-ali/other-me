@@ -36,8 +36,8 @@ const PAGES = {
     })),
   },
 };
-for (const name of ["style.css", "app.js", "scene.js", "traveller.js", "weather.js", "example.json", "next.css", "next.js", "world.js", "miniature.js", "cards.js", "journey.json"]) PAGES[`/${name}`] = file(name);
-PAGES["/next"] = file("next.html");
+for (const name of ["style.css", "app.js", "world.js", "miniature.js", "cards.js", "journey.json"]) PAGES[`/${name}`] = file(name);
+PAGES["/next"] = PAGES["/"]; // The address this page was first shared at.
 for (const [path, name] of Object.entries(VENDOR)) PAGES[path] = file(`../node_modules/${name}`);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 

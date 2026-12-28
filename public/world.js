@@ -1,5 +1,5 @@
 // The stage: one Earth for the opening and the flight, then two small planets
-// side by side for the stay. next.js decides what happens; this file draws it.
+// side by side for the stay. app.js decides what happens; this file draws it.
 import * as THREE from "/vendor/three.module.js";
 import { GLOBE, PLANET, cityPlanet, cloud, earth, newMood, onGlobe, randomFrom, traveller } from "/miniature.js";
 
