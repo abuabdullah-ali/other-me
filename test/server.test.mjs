@@ -85,6 +85,19 @@ test("allows one visit at a time and ten a day", async (t) => {
   assert.equal((await post("/api/visit", request)).status, 429);
 });
 
+test("serves city photos, and nothing else from that folder", async (t) => {
+  const server = createApp(fakes().deps).listen(0);
+  t.after(() => server.close());
+  const base = `http://localhost:${server.address().port}`;
+  const photo = await fetch(`${base}/photos/porto.jpg`);
+  assert.equal(photo.headers.get("content-type"), "image/jpeg");
+  assert.ok((await photo.arrayBuffer()).byteLength > 10_000);
+  assert.equal((await fetch(`${base}/photos/nowhere.jpg`)).status, 404);
+  const porto = (await (await fetch(`${base}/api/cities`)).json()).find(([name]) => name === "Porto");
+  assert.equal(porto[2], "porto");
+  assert.match(porto[3].license, /^CC BY/);
+});
+
 test("limits postcards asked for outside a visit", async (t) => {
   const post = await start(t, fakes().deps);
   const statuses = [];

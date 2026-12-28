@@ -1,4 +1,6 @@
 import { scene } from "/scene.js";
+import { traveller } from "/traveller.js";
+import { weatherOn } from "/weather.js";
 
 const $ = (id) => document.getElementById(id);
 const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -12,7 +14,64 @@ function el(tag, className, text) {
   return node;
 }
 
-$("picture").innerHTML = scene("clear sky", "one") + scene("rain", "two");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const photo = (id) => `/photos/${id}.jpg`;
+
+/** Fills an element with a city's photo. */
+function setPhoto(node, id) {
+  node.style.backgroundImage = `url("${photo(id)}")`;
+}
+
+// The opening picture: one of you becomes two, in a new pair of cities each time.
+const PAIRS = [["porto", "Porto", "toronto", "Toronto"], ["bangkok", "Bangkok", "vancouver", "Vancouver"], ["istanbul", "Istanbul", "tokyo", "Tokyo"], ["lagos", "Lagos", "cape-town", "Cape Town"]];
+
+function drawPair([id, name, otherId, otherName]) {
+  const one = el("div", "city one"), two = el("div", "city two");
+  setPhoto(one, id);
+  setPhoto(two, otherId);
+  const stage = $("stage");
+  stage.replaceChildren(one, two, el("div", "shade"));
+  stage.insertAdjacentHTML("beforeend", traveller(photo(otherId)) + traveller(photo(id)));
+  stage.append(el("span", "tag first", `You, in ${name}`), el("span", "tag", `You, in ${otherName}`));
+}
+drawPair(PAIRS[0]);
+
+const load = (id) => new Promise((done, failed) => {
+  const image = new Image();
+  image.onload = done;
+  image.onerror = failed;
+  image.src = photo(id);
+});
+{
+  let turn = 0, playing = !still.matches;
+  const button = $("pause");
+  button.hidden = still.matches;
+  button.addEventListener("click", () => {
+    playing = !playing;
+    button.textContent = playing ? "Pause" : "Play";
+  });
+  setInterval(async () => {
+    if (!playing || document.hidden || scrollY > innerHeight / 2) return;
+    const pair = PAIRS[++turn % PAIRS.length];
+    // Wait for both photos, so the picture never blinks.
+    if (await Promise.all([load(pair[0]), load(pair[2])]).catch(() => null)) drawPair(pair);
+  }, 7000);
+}
+
+// The cities and the two of you move by different amounts, which gives depth.
+if (!still.matches && matchMedia("(hover: hover)").matches) {
+  document.querySelector(".hero").addEventListener("pointermove", (e) => {
+    const x = e.clientX / innerWidth - 0.5;
+    [...$("stage").querySelectorAll("svg")].forEach((node, i) => { node.style.translate = `${(x * (i ? -30 : 30)).toFixed(1)}px 0`; });
+  });
+}
+
+for (const [label, claim] of [["Bangkok on $800", "You can live well in Bangkok on $800 a month"], ["Dubai on $2,000", "$2,000 a month is enough in Dubai"], ["Lisbon on €700", "You only need 700 euros a month in Lisbon"]]) {
+  const chip = el("button", "", label);
+  chip.type = "button";
+  chip.addEventListener("click", () => { $("claim").value = claim; $("claim").focus(); });
+  $("chips").append(chip);
+}
 
 const CURRENCIES = ["USD", "NGN", "EUR", "GBP", "CAD", "GHS", "KES", "ZAR", "EGP", "INR", "PKR", "AED", "SAR", "THB", "MYR", "IDR", "VND", "PHP", "SGD", "JPY", "CNY", "AUD", "BRL", "MXN", "COP", "TRY", "PLN"];
 for (const select of [$("currency"), $("savings-currency")]) select.append(...CURRENCIES.map((c) => new Option(c)));
@@ -23,10 +82,23 @@ function setCurrency(select, code) {
 }
 
 const cities = new Map();
-fetch("/api/cities").then((r) => r.json()).then((list) => {
-  for (const [name, country] of list) cities.set(`${name}, ${country}`, { name, country });
+const citiesReady = fetch("/api/cities").then((r) => r.json()).then((list) => {
+  for (const [name, country, id, credit] of list) cities.set(`${name}, ${country}`, { name, country, id, credit });
   $("cities").append(...[...cities.keys()].map((label) => new Option(label)));
+  $("hero-credit").append("Opening photos, cropped: ", ...PAIRS.flatMap((p) => [creditFor(cityNamed(p[1])), ", ", creditFor(cityNamed(p[3])), ", "]).slice(0, -1), ".");
 }).catch(() => {}); // The form still works without suggestions.
+
+/** The largest city with this name, or the one in the given country. */
+function cityNamed(name, country) {
+  if (country && cities.has(`${name}, ${country}`)) return cities.get(`${name}, ${country}`);
+  return [...cities.values()].find((c) => c.name === name) ?? { name };
+}
+
+function creditFor({ name, credit }) {
+  const link = el("a", "", credit ? `${name} by ${credit.by}, ${credit.license}` : name);
+  if (credit) link.href = credit.page;
+  return link;
+}
 
 function cityIn(input) {
   const typed = input.value.trim();
@@ -47,7 +119,7 @@ const sentence = (s) => `${s[0].toUpperCase()}${s.slice(1)}.`;
 function show(section, heading) {
   section.hidden = false;
   heading.focus({ preventScroll: true });
-  section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  section.scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
 }
 
 $("read").addEventListener("submit", async (event) => {
@@ -78,16 +150,23 @@ $("read").addEventListener("submit", async (event) => {
 
 let places = [];
 
-function drawPlaces(names) {
-  $("verdict").textContent = "Sending the other me…";
+function drawPlaces(names, countries = []) {
+  $("verdict").textContent = "You are on the way";
+  $("verdict").classList.remove("landed");
   $("reason").textContent = "The agent is making two copies of itself.";
   $("scale").hidden = true;
   $("credits").textContent = "";
-  places = names.map((name) => {
-    const card = el("article", "place");
+  const found = names.map((name, i) => cityNamed(name, countries[i]));
+  places = found.map((city, i) => {
+    const card = el("article", "place"), view = el("div", "view checking"), desk = el("div", "desk");
+    if (city.credit) setPhoto(view, city.id);
+    // Each of you is cut out of the other's city.
+    const other = found[1 - i];
+    view.insertAdjacentHTML("beforeend", traveller(other.credit && photo(other.id)));
     const status = el("p", "status", "On the way…");
-    card.append(el("h3", "", name), status);
-    return { name, card, status };
+    view.append(el("h3", "", city.name), status);
+    card.append(view, desk);
+    return { city, name: city.name, card, view, desk, status };
   });
   $("places").replaceChildren(...places.map((p) => p.card));
   show($("results"), $("verdict"));
@@ -96,12 +175,16 @@ function drawPlaces(names) {
 function drawMonths({ atLeast, atMost, estimate }) {
   const count = atLeast === atMost ? `${atLeast}` : `${atLeast} to ${atMost}`;
   const text = el("p", "months", `${estimate ? "About " : ""}${count} ${count === "1" ? "month" : "months"}`);
-  const note = el("p", "small", "is how long your savings would last here, with no income.");
+  const note = el("p", "", "is how long your savings would last here, with no income.");
   const pips = el("div", "pips");
   pips.setAttribute("aria-hidden", "true");
   // One box per month, up to two years.
   const boxes = atMost > 12 ? 24 : 12;
-  for (let i = 0; i < boxes; i++) pips.append(el("i", i < atLeast ? "full" : i < atMost ? "maybe" : ""));
+  for (let i = 0; i < boxes; i++) {
+    const box = el("i", i < atLeast ? "full" : i < atMost ? "maybe" : "");
+    box.style.setProperty("--i", i);
+    pips.append(box);
+  }
   return [text, note, pips];
 }
 
@@ -148,38 +231,66 @@ function drawScale(claimUsd, { low, high }) {
   function n(a, b) { return b / end > 0.5 ? a : b; }
 }
 
-let claimUsd, firstCost;
+let claimUsd, firstCost, countries;
 const draw = {
-  start(e) { claimUsd = e.claimUsd; drawPlaces(e.cities); $("credits").textContent = `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`; },
+  start(e) { claimUsd = e.claimUsd; drawPlaces(e.cities, countries); $("credits").textContent = `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`; },
   arrived(e) {
     places[e.city].status.textContent = e.by === "copy" ? "A copy of the agent has arrived and is checking prices." : "Copying did not work, so the main agent is checking this city.";
   },
   city(e) {
-    const { card, status } = places[e.city];
+    const { view, desk, status, name } = places[e.city];
     if (e.city === 0) firstCost = e.cost;
+    view.classList.remove("checking");
     status.textContent = `${e.country}. ${weekText(e.weather)}`;
-    card.append(...drawMonths(e.months));
-    card.append(el("p", "", `A basic month for one person costs ${e.quality === "city" ? "" : "about "}${range(e.cost)}.`));
-    if (e.quality !== "city") card.append(el("p", "small", "This is only an estimate, because we have no prices collected in this city."));
-    card.append(drawProof(e.proof));
-    places[e.city].waiting = el("p", "small", "Writing a postcard…");
-    card.append(places[e.city].waiting);
+    view.append(...drawMonths(e.months));
+    const receipt = el("div", "receipt"), sum = el("li", "sum");
+    receipt.append(el("h4", "", `One basic month in ${name}`), drawProof(e.proof));
+    sum.append(el("span", "", "One person needs"), el("b", "", `${e.quality === "city" ? "" : "about "}${range(e.cost)}`));
+    if (e.quality !== "city") sum.append(el("span", "small", "This is only an estimate, because we have no prices collected in this city."));
+    receipt.querySelector("ul").append(sum);
+    const paper = el("div", "paper");
+    paper.append(receipt);
+    places[e.city].waiting = el("p", "waiting", "Writing you a postcard…");
+    desk.append(paper, places[e.city].waiting);
   },
   verdict(e) {
     $("verdict").textContent = sentence(e.verdict).slice(0, -1);
     $("reason").textContent = `The claim is ${money(claimUsd)} a month in ${places[0].name}. ${sentence(e.reason)}`;
+    $("verdict").classList.add("landed");
     drawScale(claimUsd, firstCost);
   },
   postcard(e) {
-    const { card, name, waiting } = places[e.city];
+    const { city, desk, view, name, waiting } = places[e.city];
     waiting?.remove();
-    if (!e.postcard) return card.append(el("p", "small", "The postcard got lost on the way."));
+    if (!e.postcard) return desk.append(el("p", "waiting", "The postcard got lost on the way."));
     const { text, facts, writtenBy } = e.postcard;
-    const box = el("div", "postcard");
-    box.innerHTML = scene(facts.weather, name);
-    box.append(el("p", "", text), el("p", "small",
-      `Real weather in ${name} on ${facts.date}: ${facts.weather}, ${facts.highC}°C. ${writtenBy === "ai" ? "Written by AI from these facts." : "A ready-made card, because the AI was busy."} The picture is a drawing, not the real skyline.`));
-    card.append(box);
+    const card = el("div", "postcard"), front = el("div", "front"), back = el("div", "back"), side = el("div", "side");
+    const picture = el("div");
+    if (city.credit) setPhoto(picture, city.id);
+    else picture.innerHTML = scene(facts.weather, name);
+    picture.append(el("span", "", `Greetings from ${name}`));
+    weatherOn(view, facts.weather);
+    weatherOn(picture, facts.weather);
+    front.append(picture);
+    const stamp = el("div", "stamp"), ring = el("div", "mark-ring"), to = el("p", "to");
+    const stampPicture = el("i");
+    if (city.credit) setPhoto(stampPicture, city.id);
+    ring.append(el("span", "", name.slice(0, 11)), el("span", "", facts.date.replace(/^(\d+ \w{3})\w*/, "$1")), el("span", "", `${facts.highC}°C`));
+    stamp.append(stampPicture, ring);
+    to.append(el("span", "", "To: you"), el("span", "", "at home"));
+    side.append(stamp, to);
+    back.append(el("p", "", text), side);
+    card.append(front, back);
+    const note = el("p", "facts", `Real weather in ${name} on ${facts.date}: ${facts.weather}, ${facts.highC}°C. ${writtenBy === "ai" ? "Written by AI from these facts." : "A ready-made card, because the AI was busy."} `);
+    if (city.credit) note.append("Photo: ", creditFor(city), ", cropped, not taken that day.");
+    else note.append("The picture is a drawing, not the real skyline.");
+    desk.append(card, note);
+    // Hold the entrance until the card is on screen.
+    if (still.matches) return;
+    card.classList.add("held");
+    new IntersectionObserver(([seen], watch) => {
+      if (seen.isIntersecting) { card.classList.remove("held"); watch.disconnect(); }
+    }, { rootMargin: "0px 0px -15%" }).observe(card);
   },
   error(e) { throw new Error(e.error); },
   end() {},
@@ -192,6 +303,7 @@ $("visit").addEventListener("submit", async (event) => {
   $("visit-note").textContent = "";
   $("saved").hidden = true;
   let last;
+  countries = [cityIn($("city")).country, cityIn($("other")).country];
   try {
     const res = await post("/api/visit", {
       claim: { city: cityIn($("city")), amount: Number($("amount").value), currency: $("currency").value, people: Number($("people").value) },
@@ -210,7 +322,7 @@ $("visit").addEventListener("submit", async (event) => {
     if (last?.type !== "end") throw new Error("the visit stopped early, please try again");
   } catch (error) {
     const note = last ? $("reason") : $("visit-note");
-    if (last && $("verdict").textContent.startsWith("Sending")) $("verdict").textContent = "The visit stopped";
+    if (last && $("verdict").textContent.startsWith("You are")) $("verdict").textContent = "The visit stopped";
     note.textContent = `${sentence(error.message)}${error.status === 429 ? " You can see a saved example at the top of the page." : ""}`;
   }
   button.disabled = false;
@@ -219,10 +331,18 @@ $("visit").addEventListener("submit", async (event) => {
 $("example").addEventListener("click", async () => {
   try {
     const { savedOn, claim, savings, events } = await (await fetch("/example.json")).json();
+    await citiesReady;
     $("confirm").hidden = true;
-    for (const event of events) draw[event.type](event);
-    $("saved").textContent = `Saved example from ${savedOn}, not a live visit. The claim was "${claim}", with ${savings} in savings.`;
-    $("saved").hidden = false;
+    countries = [];
+    // Played at about the speed of a real visit's last steps.
+    for (const event of events) {
+      if (!still.matches) await new Promise((done) => setTimeout(done, { city: 700, verdict: 600, postcard: 400 }[event.type] ?? 0));
+      draw[event.type](event);
+      if (event.type === "start") {
+        $("saved").textContent = `Saved example from ${savedOn}, not a live visit. The claim was "${claim}", with ${savings} in savings.`;
+        $("saved").hidden = false;
+      }
+    }
   } catch {
     $("read-note").textContent = "The saved example did not load. Please try again.";
   }

@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { cities } from "./cities.mjs";
@@ -15,14 +16,19 @@ const file = (name) => ({
   type: `${TYPES[name.split(".").pop()]}; charset=utf-8`,
   body: readFileSync(new URL(`../public/${name}`, import.meta.url)),
 });
+const photos = JSON.parse(readFileSync(new URL("../data/photos.json", import.meta.url), "utf8"));
+for (const id of Object.keys(photos)) if (!existsSync(new URL(`../public/photos/${id}.jpg`, import.meta.url))) delete photos[id];
 const PAGES = {
   "/": file("index.html"),
   "/api/cities": {
     type: "application/json; charset=utf-8",
-    body: JSON.stringify([...cities].sort((a, b) => b.population - a.population).map((c) => [c.name, c.country])),
+    body: JSON.stringify([...cities].sort((a, b) => b.population - a.population).map((c) => {
+      const p = photos[c.id];
+      return p ? [c.name, c.country, c.id, { by: p.by, license: p.license, page: p.page }] : [c.name, c.country];
+    })),
   },
 };
-for (const name of ["style.css", "app.js", "scene.js", "example.json"]) PAGES[`/${name}`] = file(name);
+for (const name of ["style.css", "app.js", "scene.js", "traveller.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
 
 const SAFETY = {
   "content-security-policy": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
@@ -101,6 +107,12 @@ export function createApp(deps = services) {
       if (req.method === "GET" && Object.hasOwn(PAGES, path)) {
         res.writeHead(200, { "content-type": PAGES[path].type, "cache-control": "no-cache", ...SAFETY });
         return res.end(PAGES[path].body);
+      }
+      const photo = req.method === "GET" && path.match(/^\/photos\/([a-z-]+)\.jpg$/)?.[1];
+      if (photo && Object.hasOwn(photos, photo)) {
+        const body = await readFile(new URL(`../public/photos/${photo}.jpg`, import.meta.url));
+        res.writeHead(200, { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", ...SAFETY });
+        return res.end(body);
       }
       if (req.method === "POST" && req.url === "/api/visit") return await visit(req, res);
       if (req.method === "POST" && Object.hasOwn(answers, req.url))
