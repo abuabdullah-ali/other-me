@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Other Me</title>
+<meta name="description" content="Paste a claim about living costs. Two copies of an agent check it in two cities and send you a postcard from each.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c4122f'/%3E%3Cpath d='M6 9h20v14H6z' fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="band hero">
+  <div class="intro">
+    <p class="brand">Other Me</p>
+    <h1>Before you believe it, send another you to check.</h1>
+    <p>Paste what someone told you about the cost of living in a city. Two copies of our agent will check it with real prices, in that city and one more you choose.</p>
+    <form id="read">
+      <label for="claim">The claim</label>
+      <textarea id="claim" rows="3" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
+      <div class="row">
+        <button id="read-button">Read this claim</button>
+        <button type="button" class="quiet" id="example">See a saved example</button>
+      </div>
+      <p id="read-note" role="status"></p>
+    </form>
+  </div>
+  <div id="picture" role="img" aria-label="Two postcards showing the same traveller in two cities, one sunny and one rainy"></div>
+</header>
+
+<main>
+<section class="band" id="confirm" hidden>
+  <h2 tabindex="-1">Did we understand it?</h2>
+  <p id="understood"></p>
+  <form id="visit">
+    <fieldset>
+      <legend>The claim</legend>
+      <label for="city">City</label>
+      <input id="city" list="cities" autocomplete="off" required>
+      <label for="amount">Amount each month</label>
+      <div class="money"><input id="amount" type="number" min="1" step="any" inputmode="decimal" required><select id="currency" aria-label="Currency of the claim"></select></div>
+      <label for="people">How many people is it for?</label>
+      <input id="people" type="number" min="1" max="20" value="1" required>
+    </fieldset>
+    <fieldset>
+      <legend>You</legend>
+      <label for="other">A second city to compare</label>
+      <input id="other" list="cities" autocomplete="off" required>
+      <label for="savings">Your savings</label>
+      <div class="money"><input id="savings" type="number" min="0" step="any" inputmode="decimal" required><select id="savings-currency" aria-label="Currency of your savings"></select></div>
+      <p class="small">Your savings are used only to work out the months. We don't store them, and the AI and the copies never see them.</p>
+    </fieldset>
+    <div><button id="visit-button">Send the other me</button><p id="visit-note" role="status"></p></div>
+  </form>
+  <datalist id="cities"></datalist>
+</section>
+
+<section id="results" hidden>
+  <div class="band answer">
+    <p id="saved" hidden></p>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="reason" role="status"></p>
+    <div id="scale" hidden></div>
+  </div>
+  <div class="band places" id="places"></div>
+  <p class="band small" id="credits"></p>
+</section>
+</main>
+
+<footer class="band">
+  <p>Made for Fly.io Hack-mas. The agent runs on a Fly.io Sprite and copies itself for every visit.</p>
+  <p>City prices: <a href="https://nostos.navoy.io">Nostos</a>, CC BY 4.0. Weather: <a href="https://open-meteo.com">Open-Meteo</a>. Exchange rates: <a href="https://www.exchangerate-api.com">Exchange Rate API</a>.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

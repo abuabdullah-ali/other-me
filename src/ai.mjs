@@ -80,17 +80,22 @@ export function parseClaim(reply) {
 export const readClaim = (claim) => ask(READ_CLAIM, claim, parseClaim);
 
 const WRITE_POSTCARD = `Write a postcard of 50 to 80 words from the version of the reader who moved to this city.
-Sign it "The other you". Be warm, a little funny, and use simple English.
-Use only the facts given. Never add another number, price, place name or event.
+Write as "I" and sign it "The other you". Be warm, a little funny, and use simple English.
+Joke about the weather and the monthly cost, because those are the only things you know.
+Use only the facts given. Never add another number, price, place name, person or event.
 That day has passed, so write about it in the past. If there is a priceNote, include it. Do not use markdown.`;
+
+const usd = (n) => `$${n.toLocaleString("en-US")}`;
+const feltLike = (c) => (c < 5 ? "very cold" : c < 12 ? "cold" : c < 18 ? "cool" : c < 25 ? "pleasant" : c < 31 ? "warm" : "hot");
 
 export function postcardFacts(city, day) {
   const { low, high } = monthlyCost(city);
   return {
     city: city.name, country: city.country,
     date: new Date(`${day.date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }),
-    weather: day.weather, highC: Math.round(day.highC), rainMm: day.rainMm,
-    monthlyCostUsd: low === high ? `${high}` : `${low} to ${high}`,
+    weather: day.weather, highC: Math.round(day.highC), feltLike: feltLike(day.highC),
+    rain: day.rainMm > 0 ? `${day.rainMm} mm` : "none",
+    wholeMonthWithRentFoodAndTransport: low === high ? usd(high) : `${usd(low)} to ${usd(high)}`,
     ...(grade(city) !== "city" && { priceNote: "only an estimate" }),
   };
 }
@@ -114,7 +119,7 @@ export function checkPostcard(postcard, facts) {
 
 const plainPostcard = (f) =>
   `Hello from ${f.city}! On ${f.date} we had ${f.weather}, with a high of ${f.highC}°C. ` +
-  `A basic month here costs about $${f.monthlyCostUsd}${f.priceNote ? `, but that is ${f.priceNote}` : ""}. ` +
+  `A basic month here costs about ${f.wholeMonthWithRentFoodAndTransport}${f.priceNote ? `, but that is ${f.priceNote}` : ""}. ` +
   "Think of me before you pack.\n\nThe other you";
 
 /** Writes a postcard about a real day. Falls back to a plain one when no model answers well. */

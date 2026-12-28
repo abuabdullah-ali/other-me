@@ -1,10 +1,32 @@
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
+import { cities } from "./cities.mjs";
 import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
 // OpenRouter gives 50 free requests a day. A visit uses three, or more when a model is busy.
 const DAILY_VISITS = 10;
 const DAILY_CLAIMS = 15;
+
+const TYPES = { html: "text/html", css: "text/css", js: "text/javascript", json: "application/json" };
+const file = (name) => ({
+  type: `${TYPES[name.split(".").pop()]}; charset=utf-8`,
+  body: readFileSync(new URL(`../public/${name}`, import.meta.url)),
+});
+const PAGES = {
+  "/": file("index.html"),
+  "/api/cities": {
+    type: "application/json; charset=utf-8",
+    body: JSON.stringify([...cities].sort((a, b) => b.population - a.population).map((c) => [c.name, c.country])),
+  },
+};
+for (const name of ["style.css", "app.js", "scene.js", "example.json"]) PAGES[`/${name}`] = file(name);
+
+const SAFETY = {
+  "content-security-policy": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
+  "x-content-type-options": "nosniff",
+  "referrer-policy": "no-referrer",
+};
 
 async function readJson(req) {
   let text = "";
@@ -69,6 +91,11 @@ export function createApp(deps = services) {
     };
     try {
       if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
+      const path = req.url.split("?")[0];
+      if (req.method === "GET" && Object.hasOwn(PAGES, path)) {
+        res.writeHead(200, { "content-type": PAGES[path].type, "cache-control": "no-cache", ...SAFETY });
+        return res.end(PAGES[path].body);
+      }
       if (req.method === "POST" && req.url === "/api/visit") return await visit(req, res);
       if (req.method === "POST" && Object.hasOwn(answers, req.url))
         return send(200, await answers[req.url](await readJson(req)));

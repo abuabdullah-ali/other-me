@@ -90,6 +90,17 @@ test("says when a price source fails", async (t) => {
   assert.equal((await (await start(t, deps))("/api/visit", request)).status, 502);
 });
 
+test("serves the page and the list of cities", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const app = createApp(fakes().deps);
+  await new Promise((done) => app.listen(0, "127.0.0.1", done));
+  t.after(() => app.close());
+  const get = (path) => fetch(`http://127.0.0.1:${app.address().port}${path}`);
+  for (const path of ["/", "/?ref=x", "/style.css", "/app.js", "/scene.js", "/example.json"]) assert.equal((await get(path)).status, 200, path);
+  assert.ok((await (await get("/api/cities")).json()).some(([name]) => name === "Porto"));
+  assert.equal((await get("/../package.json")).status, 404);
+});
+
 test("only ever deletes visit copies", () => {
   const destinations = ["other-me-main", "other-me-visit-abc-1"].map((name) => ({ name }));
   assert.deepEqual(copiesIn({ service_grants: [{ service_name: "sprite.destroy", destinations }] }), ["other-me-visit-abc-1"]);

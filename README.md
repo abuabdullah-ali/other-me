@@ -6,7 +6,7 @@ Paste a claim such as "You can live well in Porto on $900 a month". Other Me che
 against real prices and shows how long your own savings would last.
 
 **Status:** the agent works on a Fly.io Sprite: it copies itself, checks both cities and
-writes the postcards. The page is not built yet.
+writes the postcards. The first version of the page is in `public/`.
 
 - `npm test` runs the tests.
 - `node scripts/check-claims.mjs` checks the real claims in `data/claims.json`.
@@ -21,9 +21,12 @@ writes the postcards. The page is not built yet.
 
 The visitor's savings stay in the main Sprite. The AI and the copies never see them.
 
-## For the page
+## Working on the page
 
-Start with `npm start`, then POST JSON to port 8080. Errors come back as `{ "error": "..." }`.
+Run `npm start` and open http://localhost:8080. Without a Sprite, the prices, verdict and
+saved example still work, but postcards are ready-made and claims are filled in by hand.
+
+The page sends JSON with POST. Errors come back as `{ "error": "..." }`.
 Status 400 means the visitor should fix something, and 429 means a limit was reached.
 
 `/api/read-claim` takes `{ text }` and returns what the agent understood.
