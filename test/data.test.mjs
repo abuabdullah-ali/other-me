@@ -18,6 +18,23 @@ test("every claim names a city we know, an amount and a link", () => {
   }
 });
 
+test("every price we collected has an amount, a source, a link and dates", () => {
+  const { sources, cities } = read("data/local-prices.json");
+  for (const [id, city] of Object.entries(cities)) {
+    assert.ok(city.perUsd > 0, `${id}: perUsd is not a number above 0`);
+    assert.match(city.currency, /^[A-Z]{3}$/, `${id}: currency needs three capital letters`);
+    assert.match(city.rateDate, /^\d{4}-\d{2}-\d{2}$/, `${id}: rateDate must look like 2026-12-29`);
+    for (const p of city.prices) {
+      const where = `${id}, ${p.label}`;
+      assert.ok(p.amount > 0 && p.perYear > 0, `${where}: amount and perYear must be above 0`);
+      assert.ok(sources[p.sourceId], `${where}: sourceId is not in the list of sources`);
+      assert.match(p.url ?? sources[p.sourceId].url, /^https:\/\//, `${where}: url is not a link`);
+      assert.match(p.asOf, /^\d{4}-\d{2}$/, `${where}: asOf must look like 2026-11`);
+      assert.match(p.checked, /^\d{4}-\d{2}-\d{2}$/, `${where}: checked must look like 2026-12-29`);
+    }
+  }
+});
+
 test("every photo on the site is credited", () => {
   const credits = read("data/photos.json");
   for (const name of readdirSync(file("public/photos/"))) {

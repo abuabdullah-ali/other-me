@@ -74,6 +74,7 @@ export function proofCards(city) {
     ["One-bedroom rent, centre", city.rentCentre],
     ["One-bedroom rent, outside the centre", city.rentOutside],
     ["Typical one-bedroom rent, official statistics", city.rentOfficial],
+    ...(city.local ?? []).map((f) => [f.label, f]),
   ]
     .filter(([, f]) => f)
     .map(([label, f]) => {
@@ -82,7 +83,7 @@ export function proofCards(city) {
       return {
         label, usd: f.usd, asOf: f.asOf,
         scope: f.level === "country" ? "national figure" : adjusted ? "estimate adjusted to this city" : "city figure",
-        source: s.name, publisher: s.publisher, url: s.url, licence: s.licence,
+        source: s.name, publisher: s.publisher, url: f.url ?? s.url, licence: s.licence,
       };
     });
 }

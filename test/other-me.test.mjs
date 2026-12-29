@@ -56,6 +56,16 @@ test("every city gives complete proof cards", () => {
   }
 });
 
+test("Lagos shows the prices we collected, without a verdict on part of a month", () => {
+  const { city } = findCity("Lagos", "NG");
+  const cards = proofCards(city).slice(1);
+  assert.deepEqual(cards.map((c) => c.usd), [507, 149, 42, 55]);
+  assert.ok(cards.every((c) => c.scope === "city figure"));
+  assert.match(cards[1].url, /surulere/);
+  assert.deepEqual(monthlyCost(city), { low: 1050, high: 1050 });
+  assert.equal(checkClaim(city, 100).verdict, "not enough evidence");
+});
+
 test("converts money and names weather", () => {
   const rates = { perUsd: { USD: 1, NGN: 1400 } };
   assert.equal(toUsd(700000, "ngn", rates), 500);

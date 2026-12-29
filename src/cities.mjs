@@ -1,7 +1,18 @@
 import { readFileSync } from "node:fs";
 
-const data = JSON.parse(readFileSync(new URL("../data/cities.json", import.meta.url), "utf8"));
-export const { cities, sources, dataset } = data;
+const read = (file) => JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), "utf8"));
+const data = read("cities.json");
+const local = read("local-prices.json");
+export const { cities, dataset } = data;
+export const sources = { ...data.sources, ...local.sources };
+
+// Prices our team collected by hand. They are kept in their own file, because
+// scripts/build-cities.mjs writes cities.json again from the outside source.
+for (const [id, { perUsd, prices }] of Object.entries(local.cities)) {
+  const city = cities.find((c) => c.id === id);
+  if (!city) throw new Error(`data/local-prices.json: no city with the id ${id}`);
+  city.local = prices.map((p) => ({ ...p, usd: Math.round((p.amount * p.perYear) / 12 / perUsd), level: "city" }));
+}
 
 /** Lower case, without accents. Names also lose anything in brackets. */
 export const plain = (s, isSentence = false) => {

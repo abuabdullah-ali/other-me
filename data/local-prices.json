@@ -1,0 +1,51 @@
+{
+  "sources": {
+    "npc-rent-index": {
+      "name": "Nigeria Property Centre Rent Index, November 2026 release",
+      "publisher": "Nigeria Property Centre",
+      "url": "https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/flats-apartments/lagos?bedrooms=1",
+      "licence": "CC BY 4.0"
+    },
+    "nbs-healthy-diet": {
+      "name": "Cost of Healthy Diet, April 2026, table by state (urban and rural)",
+      "publisher": "National Bureau of Statistics, Nigeria",
+      "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/146/related-materials"
+    },
+    "nbs-transport-fares": {
+      "name": "Transport Fare Watch, May 2026, table by state",
+      "publisher": "National Bureau of Statistics, Nigeria",
+      "url": "https://microdata.nigerianstat.gov.ng/index.php/catalog/161/related-materials"
+    }
+  },
+  "cities": {
+    "lagos": {
+      "currency": "NGN",
+      "perUsd": 1396.687,
+      "rateDate": "2026-12-29",
+      "prices": [
+        {
+          "label": "One-bedroom rent, Victoria Island (centre)",
+          "amount": 8500000, "perYear": 1, "unit": "a year, median asking rent",
+          "sourceId": "npc-rent-index", "asOf": "2026-11", "checked": "2026-12-29",
+          "url": "https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/flats-apartments/lagos/victoria-island?bedrooms=1"
+        },
+        {
+          "label": "One-bedroom rent, Surulere (outside the centre)",
+          "amount": 2500000, "perYear": 1, "unit": "a year, median asking rent",
+          "sourceId": "npc-rent-index", "asOf": "2026-11", "checked": "2026-12-29",
+          "url": "https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/flats-apartments/lagos/surulere?bedrooms=1"
+        },
+        {
+          "label": "Food for one adult, 30 days of the cheapest healthy diet",
+          "amount": 1938.09, "perYear": 360, "unit": "a day, Lagos urban",
+          "sourceId": "nbs-healthy-diet", "asOf": "2026-04", "checked": "2026-12-29"
+        },
+        {
+          "label": "Transport, 44 bus rides within the city",
+          "amount": 1741.43, "perYear": 528, "unit": "a ride, Lagos average",
+          "sourceId": "nbs-transport-fares", "asOf": "2026-05", "checked": "2026-12-29"
+        }
+      ]
+    }
+  }
+}

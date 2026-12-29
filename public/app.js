@@ -268,7 +268,7 @@ const draw = {
     const receipt = el("div", "receipt"), sum = el("li", "sum");
     receipt.append(el("h4", "", `One basic month in ${name}`), drawProof(e.proof));
     sum.append(el("span", "", "One person needs"), el("b", "", `${e.quality === "city" ? "" : "about "}${range(e.cost)}`));
-    if (e.quality !== "city") sum.append(el("span", "small", "This is only an estimate, because we have no prices collected in this city."));
+    if (e.quality !== "city") sum.append(el("span", "small", "This is only an estimate, because we have no full month of prices collected in this city."));
     receipt.querySelector("ul").append(sum);
     const paper = el("div", "paper");
     paper.append(receipt);
