@@ -83,7 +83,7 @@ The messages between the page and the server are described in [docs/API.md](docs
 | **Not supported** | It is more than 10% below the bottom of the range. |
 | **Not enough evidence** | It is too close to call, the claim is about more than one person, or we have no locally collected price for that city. |
 
-We know 1,950 cities, but only 76 have prices collected locally, and only those can get a clear
+We know 1,950 cities, but only 76 have a full month of prices collected locally, and only those can get a clear
 yes or no. The other cities show the estimate we have and say that it is one. The rules are in
 [`src/verdict.mjs`](src/verdict.mjs).
 
@@ -171,7 +171,8 @@ docs/             pictures and the API
 ## What it cannot do
 
 - Prices are for **one person** and a basic month. Your life may cost more or less.
-- No African city has locally collected prices in our source yet, so none can get a clear yes or no.
+- No African city has a full month of locally collected prices yet, so none can get a clear yes or no.
+  [Lagos has rent, food and transport](docs/lagos-prices.md), shown on its receipt. Power, water, internet and personal care are still missing.
 - Prices have dates, and some are older than others. Every receipt shows them.
 - The city photos are real, but the room is drawn and the light and weather are effects. The page says so.
 - It is not financial or immigration advice.
@@ -202,6 +203,7 @@ Built for **Fly.io Hack-mas 2026** by six people. Each person owns one area.
 The code is under the [MIT license](LICENSE). The data and photos keep their own licenses.
 
 - **City prices:** Nostos (Navoy), nomad-cities-2026, CC BY 4.0. Each figure keeps its own source.
+- **Lagos prices:** rent from the [Nigeria Property Centre Rent Index](https://nigeriapropertycentre.com/market-trends/average-prices/for-rent/flats-apartments/lagos?bedrooms=1), CC BY 4.0. Food and bus fares from the [National Bureau of Statistics](https://microdata.nigerianstat.gov.ng/index.php/catalog/146), Nigeria.
 - **Exchange rates:** [ExchangeRate-API](https://www.exchangerate-api.com). **Weather:** [Open-Meteo](https://open-meteo.com).
 - **Photos:** Wikimedia Commons. Authors and licenses are in [`data/photos.json`](data/photos.json) and shown on the page.
 - **Furniture:** the chair, the plant and the flowers are from [Khronos glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), CC BY 4.0 and CC0.
