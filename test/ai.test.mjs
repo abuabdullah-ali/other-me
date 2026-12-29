@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { findCity } from "../src/cities.mjs";
-import { checkPostcard, parseClaim, postcardFacts, writePostcard } from "../src/ai.mjs";
+import { checkPostcard, parseClaim, postcardFacts, readClaim, writePostcard } from "../src/ai.mjs";
 
 const day = { date: "2026-12-22", weather: "rain", highC: 13.2, rainMm: 8.4 };
 const porto = findCity("Porto").city;
@@ -35,4 +35,21 @@ test("writes a plain postcard when no model answers, and says when prices are es
   assert.equal(lagos.writtenBy, "template");
   assert.match(lagos.text, /only an estimate/);
   checkPostcard(lagos.text, lagos.facts);
+});
+
+test("reads a claim with ordinary code when no model answers", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const busy = async () => { throw new Error("busy"); };
+  const read = async (claim) => {
+    const c = await readClaim(claim, busy);
+    assert.equal(c.readBy, "code");
+    return [c.city?.name ?? null, c.monthlyAmount, c.currency, c.people];
+  };
+  assert.deepEqual(await read("You can live well in Porto on $900 a month"), ["Porto", 900, "USD", null]);
+  assert.deepEqual(await read("my cousin says lisbon is easy, live in lisbon on 700 euros a month"), ["Lisbon", 700, "EUR", null]);
+  assert.deepEqual(await read("A couple can live in Kuala Lumpur for RM 6,000 monthly"), ["Kuala Lumpur", 6000, "MYR", 2]);
+  assert.deepEqual(await read("It's nice! Dubai costs £24k a year"), ["Dubai", 2000, "GBP", null]);
+  assert.deepEqual(await read("I read that ₦500,000 a month is enough in Lagos, Nigeria"), ["Lagos", 500000, "NGN", null]);
+  assert.deepEqual(await read("Life in Atlantis is $5 a day"), [null, 152, "USD", null]);
+  await assert.rejects(read("hello there"), /busy/);
 });

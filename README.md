@@ -153,6 +153,7 @@ src/
   verdict.mjs     price ranges, verdicts, and how long savings last
   live.mjs        exchange rates and recorded weather
   ai.mjs          reads claims and writes postcards
+  plain-reader.mjs  reads a claim without AI when no free model answers
   cities.mjs      finds a city by name
 public/
   app.js          the page: the claim, the visit and the answer

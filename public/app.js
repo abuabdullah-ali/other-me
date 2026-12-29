@@ -157,6 +157,7 @@ $("read").addEventListener("submit", async (event) => {
     const notes = ["Correct anything that is wrong, then add your savings and a second city."];
     if (c.unknownCity) notes.unshift(`We have no prices for ${c.unknownCity}. Choose another city.`);
     if (c.otherCities.length) notes.push(`There is also ${c.otherCities.map((o) => `${o.name} in ${o.country}`).join(", ")}.`);
+    if (c.readBy === "code") notes.unshift("The free AI is busy, so ordinary code read your claim. Check it carefully.");
     $("understood").textContent = notes.join(" ");
     $("read-note").textContent = "";
   } catch (error) {

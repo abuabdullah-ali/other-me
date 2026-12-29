@@ -4,6 +4,7 @@ The page sends JSON with POST. Errors come back as `{ "error": "..." }`.
 Status 400 means the visitor should fix something, and 429 means a limit was reached.
 
 `/api/read-claim` takes `{ text }` and returns what the agent understood.
+`readBy` is `ai`, or `code` when no free model answered and ordinary code read the claim instead.
 
 `/api/visit` takes this, where the claimed amount is per month:
 

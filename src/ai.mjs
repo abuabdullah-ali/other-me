@@ -1,6 +1,7 @@
 // The two jobs the AI does: read a claim, and write a postcard. It never decides
 // the verdict, and it is never told the visitor's savings.
 import { findCity } from "./cities.mjs";
+import { readPlainly } from "./plain-reader.mjs";
 import { grade, monthlyCost } from "./verdict.mjs";
 
 // Free models are often busy, so each request moves down this list until one answers.
@@ -37,6 +38,11 @@ export async function ask(system, user, accept) {
           messages: [{ role: "system", content: system }, { role: "user", content: user }],
         }),
       });
+      if (res.status === 429 && /per-day/i.test(await res.clone().text())) {
+        // The day's free requests are shared by all models, so asking the next one is no use.
+        problems.push("today's free requests are used");
+        break;
+      }
       if (!res.ok) throw new Error(`status ${res.status}`);
       const text = (await res.json()).choices?.[0]?.message?.content;
       if (!text) throw new Error("empty reply");
@@ -77,7 +83,17 @@ export function parseClaim(reply) {
   };
 }
 
-export const readClaim = (claim) => ask(READ_CLAIM, claim, parseClaim);
+/** Reads a claim with AI, or with ordinary code when no model answers. */
+export async function readClaim(claim, askModel = ask) {
+  try {
+    return { ...(await askModel(READ_CLAIM, claim, parseClaim)), readBy: "ai" };
+  } catch (error) {
+    const found = readPlainly(claim);
+    if (!found) throw error;
+    console.error(error.message);
+    return { ...parseClaim(JSON.stringify(found)), readBy: "code" };
+  }
+}
 
 const WRITE_POSTCARD = `Write a postcard of 50 to 80 words from the version of the reader who moved to this city.
 Write as "I" and sign it "The other you". Be warm, a little funny, and use simple English.

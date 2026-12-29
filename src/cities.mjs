@@ -3,8 +3,11 @@ import { readFileSync } from "node:fs";
 const data = JSON.parse(readFileSync(new URL("../data/cities.json", import.meta.url), "utf8"));
 export const { cities, sources, dataset } = data;
 
-const plain = (s) =>
-  s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s*\(.*?\)/g, "").trim();
+/** Lower case, without accents. Names also lose anything in brackets. */
+export const plain = (s, isSentence = false) => {
+  const simple = s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+  return isSentence ? simple : simple.replace(/\s*\(.*?\)/g, "").trim();
+};
 
 /** Finds a city by name, best match first. A country name or ISO code narrows it. */
 export function findCity(name, country) {
