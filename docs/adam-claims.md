@@ -21,7 +21,7 @@ These are summaries of what people wrote, not official figures, and nobody has c
 | 9 | Da Nang and Vietnam | A resident calls a proposed budget for one person broadly plausible, but says cheap flats are getting harder to find and a low food budget means mostly cheap meals. | [r/SoloLivingVN](https://www.reddit.com/r/SoloLivingVN/comments/1pdxke0), 4 December 2025 |
 | 10 | Ho Chi Minh City, Vietnam | For a comfortable life without luxury, one commenter says about 50 to 60 million VND a month. Another lists 15 million rent, 10 million food and drink, 7 million transport and 5 to 10 million other. | [r/saigon](https://www.reddit.com/r/saigon/comments/1ltnbg7), comments, 7 July 2025 |
 | 11 | Dubai, United Arab Emirates | "Total: ~10,800–12,500 AED/month." A single man living alone lists rent, internet, utilities, car, food and leisure. | [r/dubai](https://www.reddit.com/r/dubai/comments/1nikrqd/cost_of_living_in_dubai/), 16 September 2025 |
-| 12 | Kuala Lumpur, Malaysia | Someone moving there alone asks about living costs, with RM5,300 to spend for the whole month. A comment is said to answer: "RM 5.3k enough to survive in KL and pretty decent tbh." **We have not confirmed this comment yet.** | [r/MalaysianPF](https://www.reddit.com/r/MalaysianPF/comments/1adut22/cost_of_living_in_kl/), post and comment, 29 January 2024 |
+| 12 | Kuala Lumpur, Malaysia | Someone moving there alone asks about living costs, with RM5,300 to spend for the whole month. A comment under the post answers: "5.3k is doable. But you gotta cook by yourself at least 4 out 7 days in a week." | [r/MalaysianPF](https://www.reddit.com/r/MalaysianPF/comments/1adut22/cost_of_living_in_kl/), post and comment, 29 January 2024 |
 
 ## What Adam noticed
 
