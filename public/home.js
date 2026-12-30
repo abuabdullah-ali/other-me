@@ -1,20 +1,23 @@
 // The room behind the opening words. It has one window and a bare wall. When a
 // visit starts, the same room is handed to the stay, which opens a second window.
 import { createRoom, daylight } from "/room.js";
+import { createSimpleRoom } from "/simple.js";
 
 const DAY = 30; // seconds in a day on the opening screen
 export const calm = { cloud: 0.3, rain: 0, snow: 0, fog: 0 };
 const newSide = (stage) => ({ city: null, nextCity: null, slide: 0, air: { ...calm }, life: 1, flash: 0, lamp: 0, stage, next: 0, mix: 0 });
 
 /**
- * Shows the room in `stage`. Returns null if this browser cannot draw it. With
- * `gentle`, nothing moves until the visitor presses Play.
+ * Shows the room in `stage`. With `gentle`, nothing moves until the visitor presses
+ * Play. With `simple`, or where the full room cannot be drawn, it is made of pictures.
  */
-export function createHome(stage, gentle = false) {
-  const canvas = document.createElement("canvas");
+export function createHome(stage, { gentle = false, simple = false } = {}) {
+  let canvas = document.createElement("canvas"), room = simple ? null : createRoom(canvas);
+  if (!room) {
+    canvas = document.createElement("canvas");
+    room = createSimpleRoom(canvas);
+  }
   canvas.setAttribute("aria-hidden", "true");
-  const room = createRoom(canvas);
-  if (!room) return null;
   canvas.style.opacity = 0;
   stage.append(canvas);
 
@@ -77,14 +80,23 @@ export function createHome(stage, gentle = false) {
     if (!home.sides[1].city) return;
     const only = !tick && innerWidth <= 820;
     if (!room.draw(home.sides, home.clock, home.time, { lean: home.lean, only })) {
-      cancelAnimationFrame(next);
-      canvas.remove();
-      home.gone = true;
-      return home.lost?.();
+      return leave();
     }
     if (canvas.style.opacity === "1") drawn = picture;
   });
 
-  Promise.all([room.load(0), room.load(-1)]).then(() => { canvas.style.opacity = 1; }, () => home.lost?.());
+  function leave(wrong) {
+    if (home.gone) return;
+    cancelAnimationFrame(next);
+    canvas.remove();
+    home.gone = true;
+    home.wrong = wrong;
+    home.lost?.(wrong);
+  }
+
+  Promise.all([room.load(0), room.load(-1)]).then(() => room.check()).then((good) => {
+    if (good) canvas.style.opacity = 1;
+    else leave(true);
+  }, () => leave(true));
   return home;
 }

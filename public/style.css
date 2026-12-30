@@ -36,7 +36,6 @@ button:disabled{opacity:.6;cursor:wait}
 .chips button{background:none;color:#fff;padding:0;min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .stage{position:absolute;inset:0}.stage canvas{transition:opacity 1.2s}
 .stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a110dd9,#1a110d9e 30%,#0000 52%)}
-.stage.plain{background:url(/room/still.webp) 60% 50%/cover}
 .pause{position:absolute;right:max(2vw,12px);bottom:14px;background:#140b0dcc;min-height:44px;padding:6px 16px;font-size:14px}
 
 /* Checking the claim */
@@ -130,7 +129,6 @@ footer{background:var(--ink);color:#fff;font-size:15px}
 @media(max-width:820px){
   .hero{display:block;padding:0;min-height:0}
   .stage{position:relative;height:min(46vh,420px);height:min(46svh,420px)}
-  .stage.plain{background-size:auto 130%;background-position:100% 50%}
   .stage:after{background:linear-gradient(#140b0d66,#0000 30%,#0000 78%,#2b211c)}
   .pause{top:calc(min(46vh,420px) - 58px);top:calc(min(46svh,420px) - 58px);bottom:auto}
   .brand{position:absolute;top:16px;left:16px}

@@ -7,7 +7,8 @@ import { createLiving, createProgram, image } from "/living.js";
 const LAYERS = ["sky", "far", "sun0", "sun1", "sun2", "sun3", "lamp", "glass", "sunfar", "lampfar"];
 export const STAGES = 6;
 // The half room, and where its window is in it, as measured in the drawings.
-const HALF = 960 / 1080, WINDOW = [0.21, 0.264, 0.795, 0.734];
+const HALF = 960 / 1080;
+export const WINDOW = [0.21, 0.264, 0.795, 0.734];
 
 const SHADER = `#version 300 es
 precision highp float;
@@ -99,6 +100,12 @@ void main() {
 
 const NAMES = ["uNow", "uNext", "uCity", "uPlace", "uWindow", "uMirror", "uMix", "uOpening", "uTime", "uRain", "uLean", "uCanvas", "uLife", "uLifeFar", "uLamp", "uLampFar", "uSunAt", "uGlow", "uSky", "uFar", "uSun", "uSunFar"];
 
+// How bright 4 by 5 parts of the room are, from the bottom up, on a computer that draws it well.
+const PROOFS = [
+  { clock: 0.4, rain: 0, lamp: 0, cells: [105, 86, 74, 145, 135, 127, 174, 162, 152, 82, 55, 41, 105, 87, 77, 151, 117, 112, 135, 141, 137, 111, 97, 83, 119, 103, 95, 192, 207, 216, 188, 204, 214, 144, 133, 121, 102, 92, 90, 135, 152, 171, 146, 159, 173, 122, 114, 106, 105, 89, 78, 124, 110, 99, 129, 116, 103, 119, 105, 92] },
+  { clock: 0.95, rain: 1, lamp: 1, cells: [32, 18, 23, 55, 37, 48, 92, 64, 68, 51, 25, 13, 37, 20, 22, 66, 31, 49, 49, 43, 70, 109, 76, 51, 48, 26, 27, 63, 64, 107, 64, 66, 110, 163, 126, 92, 49, 25, 21, 69, 54, 72, 93, 73, 81, 146, 99, 57, 58, 28, 17, 97, 55, 32, 134, 83, 44, 142, 88, 43] },
+];
+
 const clamp = (n) => Math.min(1, Math.max(0, n));
 export const ease = (n) => clamp(n) ** 2 * (3 - 2 * clamp(n));
 const blend = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -117,6 +124,28 @@ function lightOf({ air, life, flash = 0 }, { up, night, dusk }) {
   const shine = ease((up - 0.02) / 0.3) * (1 - ease((air.cloud - 0.35) / 0.5)) * life;
   const sun = blend([1.0, 0.50, 0.20], [1.0, 0.84, 0.64], ease((up - 0.1) / 0.7)).map((v) => v * shine);
   return { sky: sky.map((v) => v * (0.35 + 0.65 * life)), sun };
+}
+
+/** Where each half of the room lies on a canvas of w by h points. */
+export function layout(w, h, only, point = 1) {
+  // On a tall screen the halves are stacked. `only` shows just the second half.
+  if (only || w < h) {
+    const high = only ? h : h / 2, scale = Math.max(w, high * HALF);
+    const [rw, rh] = [scale, scale / HALF];
+    // In the stay, leave bare wall above each window for the words that hang there.
+    const up = only ? (high - rh) * 0.6 : Math.min(0, Math.max((high - rh) * 0.6, 100 * point - WINDOW[1] * rh));
+    return [0, 1].map((i) => ({ clip: only ? (i ? [0, 0, w, h] : null) : [0, i * high, w, high], place: [(w - rw) * (i ? 0.52 : 0.48), (only ? 0 : i * high) + up, rw, rh] }));
+  }
+  const rh = Math.max(h, w / 2 / HALF), rw = rh * HALF, top = (h - rh) * 0.15, middle = Math.round(w / 2);
+  return [{ clip: [0, 0, middle, h], place: [w / 2 - rw, top, rw, rh] }, { clip: [middle, 0, w - middle, h], place: [w / 2, top, rw, rh] }];
+}
+
+/** Where the windows are now, in CSS points, so that words can sit on the wall around them. */
+export function windowsOf(canvas, only) {
+  return layout(canvas.clientWidth, canvas.clientHeight, only).map(({ place: [x, y, w, h] }, i) => {
+    const [a, b] = i ? [1 - WINDOW[2], 1 - WINDOW[0]] : [WINDOW[0], WINDOW[2]];
+    return { left: x + a * w, right: x + b * w, top: y + WINDOW[1] * h, bottom: y + WINDOW[3] * h };
+  });
 }
 
 /** Prepares a room on a canvas. Returns null where the browser cannot draw it. */
@@ -182,18 +211,88 @@ export function createRoom(canvas) {
   // Start sharp, and draw fewer points if this device cannot keep up.
   let sharp = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.5), slow = 0, last = 0;
 
-  /** Where each half of the room lies on a canvas of w by h points. */
-  function layout(w, h, only, point = 1) {
-    // On a tall screen the halves are stacked. `only` shows just the second half.
-    if (only || w < h) {
-      const high = only ? h : h / 2, scale = Math.max(w, high * HALF);
-      const [rw, rh] = [scale, scale / HALF];
-      // In the stay, leave bare wall above each window for the words that hang there.
-      const up = only ? (high - rh) * 0.6 : Math.min(0, Math.max((high - rh) * 0.6, 100 * point - WINDOW[1] * rh));
-      return [0, 1].map((i) => ({ clip: only ? (i ? [0, 0, w, h] : null) : [0, i * high, w, high], place: [(w - rw) * (i ? 0.52 : 0.48), (only ? 0 : i * high) + up, rw, rh] }));
-    }
-    const rh = Math.max(h, w / 2 / HALF), rw = rh * HALF, top = (h - rh) * 0.15, middle = Math.round(w / 2);
-    return [{ clip: [0, 0, middle, h], place: [w / 2 - rw, top, rw, rh] }, { clip: [middle, 0, w - middle, h], place: [w / 2, top, rw, rh] }];
+  /** Draws both halves on a canvas of w by h points. */
+  function render(sides, clock, time, w, h, { lean = 0, only = false, point = 1 } = {}) {
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const day = daylight(clock), halves = layout(w, h, only, point), light = sides.map((s) => lightOf(s, day));
+    const [x0, y0, x1, y1] = WINDOW;
+    gl.disable(gl.SCISSOR_TEST);
+    sides.forEach((s, i) => {
+      if (!halves[i].clip || !s.city || (s.stage === -1 && !(s.mix > 0))) return;
+      const pane = panes[i], [, , rw, rh] = halves[i].place;
+      sizePane(pane, Math.min(1100, Math.round((x1 - x0) * rw)), Math.min(1100, Math.round((y1 - y0) * rh)));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, pane.frame);
+      gl.viewport(0, 0, pane.w, pane.h);
+      const how = { time, lean, side: i, fine: !phone && sharp >= 0.8 }, look = { ...s, night: day.night, dusk: day.dusk };
+      living.paint(look, pane.w, pane.h, how);
+      // A new city slides in like the view from a train.
+      if (s.nextCity && s.slide > 0) {
+        gl.enable(gl.SCISSOR_TEST);
+        gl.scissor(Math.round(pane.w * (1 - ease(s.slide))), 0, pane.w, pane.h);
+        living.paint({ ...look, city: s.nextCity }, pane.w, pane.h, how);
+        gl.disable(gl.SCISSOR_TEST);
+      }
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, pane.texture);
+      gl.generateMipmap(gl.TEXTURE_2D);
+    });
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, w, h);
+    gl.useProgram(program);
+    gl.enable(gl.SCISSOR_TEST);
+    sides.forEach((s, i) => {
+      const { clip, place } = halves[i], here = stack(s.stage);
+      if (!clip || !here.ready) return;
+      const next = s.mix > 0 && stack(s.next).ready ? stack(s.next) : here, other = sides[1 - i], blank = (one) => one.stage === -1;
+      // A bare wall lets no light in, until its window opens.
+      const open = (one) => (blank(one) ? ease((one.mix - 0.3) / 0.7) : 1);
+      gl.scissor(clip[0], h - clip[1] - clip[3], clip[2], clip[3]);
+      [[gl.TEXTURE_2D_ARRAY, here.texture], [gl.TEXTURE_2D_ARRAY, next.texture], [gl.TEXTURE_2D, panes[i].texture]].forEach(([kind, t], k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(kind, t); });
+      gl.uniform1i(at.uNow, 0);
+      gl.uniform1i(at.uNext, 1);
+      gl.uniform1i(at.uCity, 2);
+      gl.uniform4f(at.uPlace, ...place);
+      gl.uniform4f(at.uWindow, i ? 1 - x1 : x0, y0, i ? 1 - x0 : x1, y1);
+      gl.uniform1f(at.uMirror, i);
+      gl.uniform1f(at.uMix, next === here ? 0 : s.mix);
+      gl.uniform1f(at.uOpening, blank(s) ? 1 : 0);
+      gl.uniform1f(at.uTime, time);
+      gl.uniform1f(at.uRain, s.air.rain);
+      gl.uniform1f(at.uLean, lean);
+      gl.uniform1f(at.uCanvas, h);
+      gl.uniform1f(at.uLife, s.life);
+      gl.uniform1f(at.uLifeFar, w < h ? s.life : other.life);
+      gl.uniform1f(at.uLamp, s.lamp);
+      gl.uniform1f(at.uLampFar, other.lamp * open(other));
+      gl.uniform1f(at.uSunAt, day.sunAt);
+      gl.uniform1f(at.uGlow, 1.15 - day.night * 0.15);
+      gl.uniform3f(at.uSky, ...light[i].sky);
+      gl.uniform3f(at.uFar, ...light[1 - i].sky.map((v) => v * open(other)));
+      gl.uniform3f(at.uSun, ...light[i].sun);
+      gl.uniform3f(at.uSunFar, ...light[1 - i].sun.map((v) => v * open(other) * (0.87 + 0.16 * day.sunAt)));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+  }
+
+  /**
+   * Draws a small room by day and in a rainy night and compares it with what it
+   * must look like, because some phones accept these programs but paint them wrong.
+   */
+  async function check(seen) {
+    const city = await living.city({}), [w, h] = [160, 180], points = new Uint8Array(w * h * 4);
+    return PROOFS.every(({ clock, rain, lamp, cells }) => {
+      const side = { city, nextCity: null, slide: 0, air: { cloud: rain, rain, snow: 0, fog: 0 }, life: 1, flash: 0, lamp, stage: 0, next: 0, mix: 0 };
+      render([{ ...side, stage: -1 }, side], clock, 0, w, h, { only: true });
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, points);
+      const found = Array(60).fill(0);
+      for (let i = 0; i < w * h; i++) {
+        const cell = Math.floor((i % w) / 40) + 4 * Math.floor(i / w / 36);
+        for (let c = 0; c < 3; c++) found[cell * 3 + c] += points[i * 4 + c] / 1440;
+      }
+      seen?.(found.map(Math.round));
+      return cells.every((v, i) => Math.abs(v - found[i]) < 40) && cells.reduce((sum, v, i) => sum + Math.abs(v - found[i]), 0) / 60 < 14;
+    });
   }
 
   return {
@@ -205,13 +304,8 @@ export function createRoom(canvas) {
     keep(stages) {
       for (const [stage, one] of stacks) if (!stages.includes(stage) && one.ready) { gl.deleteTexture(one.texture); stacks.delete(stage); }
     },
-    /** Where the windows are now, in CSS points, so that words can sit on the wall around them. */
-    windows(only) {
-      return layout(canvas.clientWidth, canvas.clientHeight, only).map(({ place: [x, y, w, h] }, i) => {
-        const [a, b] = i ? [1 - WINDOW[2], 1 - WINDOW[0]] : [WINDOW[0], WINDOW[2]];
-        return { left: x + a * w, right: x + b * w, top: y + WINDOW[1] * h, bottom: y + WINDOW[3] * h };
-      });
-    },
+    windows: (only) => windowsOf(canvas, only),
+    check,
     /**
      * Draws one picture. Each side is { city, air, life, flash, lamp, stage, next, mix },
      * and { nextCity, slide } while its view changes.
@@ -227,67 +321,7 @@ export function createRoom(canvas) {
       if (took < 400) slow = slow * 0.95 + (took > 27 ? 1 : 0) * 0.05;
       if (slow > 0.6 && sharp > 0.6) { sharp = Math.max(0.6, sharp * 0.8); slow = 0.2; }
       const w = Math.round(wide * sharp), h = Math.round(high * sharp);
-      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-
-      const day = daylight(clock), halves = layout(w, h, only, w / wide), light = sides.map((s) => lightOf(s, day));
-      const [x0, y0, x1, y1] = WINDOW;
-      gl.disable(gl.SCISSOR_TEST);
-      sides.forEach((s, i) => {
-        if (!halves[i].clip || !s.city || (s.stage === -1 && !(s.mix > 0))) return;
-        const pane = panes[i], [, , rw, rh] = halves[i].place;
-        sizePane(pane, Math.min(1100, Math.round((x1 - x0) * rw)), Math.min(1100, Math.round((y1 - y0) * rh)));
-        gl.bindFramebuffer(gl.FRAMEBUFFER, pane.frame);
-        gl.viewport(0, 0, pane.w, pane.h);
-        const how = { time, lean, side: i, fine: !phone && sharp >= 0.8 }, look = { ...s, night: day.night, dusk: day.dusk };
-        living.paint(look, pane.w, pane.h, how);
-        // A new city slides in like the view from a train.
-        if (s.nextCity && s.slide > 0) {
-          gl.enable(gl.SCISSOR_TEST);
-          gl.scissor(Math.round(pane.w * (1 - ease(s.slide))), 0, pane.w, pane.h);
-          living.paint({ ...look, city: s.nextCity }, pane.w, pane.h, how);
-          gl.disable(gl.SCISSOR_TEST);
-        }
-        gl.activeTexture(gl.TEXTURE0);
-        gl.bindTexture(gl.TEXTURE_2D, pane.texture);
-        gl.generateMipmap(gl.TEXTURE_2D);
-      });
-
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.viewport(0, 0, w, h);
-      gl.useProgram(program);
-      gl.enable(gl.SCISSOR_TEST);
-      sides.forEach((s, i) => {
-        const { clip, place } = halves[i], here = stack(s.stage);
-        if (!clip || !here.ready) return;
-        const next = s.mix > 0 && stack(s.next).ready ? stack(s.next) : here, other = sides[1 - i], blank = (one) => one.stage === -1;
-        // A bare wall lets no light in, until its window opens.
-        const open = (one) => (blank(one) ? ease((one.mix - 0.3) / 0.7) : 1);
-        gl.scissor(clip[0], h - clip[1] - clip[3], clip[2], clip[3]);
-        [[gl.TEXTURE_2D_ARRAY, here.texture], [gl.TEXTURE_2D_ARRAY, next.texture], [gl.TEXTURE_2D, panes[i].texture]].forEach(([kind, t], k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(kind, t); });
-        gl.uniform1i(at.uNow, 0);
-        gl.uniform1i(at.uNext, 1);
-        gl.uniform1i(at.uCity, 2);
-        gl.uniform4f(at.uPlace, ...place);
-        gl.uniform4f(at.uWindow, i ? 1 - x1 : x0, y0, i ? 1 - x0 : x1, y1);
-        gl.uniform1f(at.uMirror, i);
-        gl.uniform1f(at.uMix, next === here ? 0 : s.mix);
-        gl.uniform1f(at.uOpening, blank(s) ? 1 : 0);
-        gl.uniform1f(at.uTime, time);
-        gl.uniform1f(at.uRain, s.air.rain);
-        gl.uniform1f(at.uLean, lean);
-        gl.uniform1f(at.uCanvas, h);
-        gl.uniform1f(at.uLife, s.life);
-        gl.uniform1f(at.uLifeFar, w < h ? s.life : other.life);
-        gl.uniform1f(at.uLamp, s.lamp);
-        gl.uniform1f(at.uLampFar, other.lamp * open(other));
-        gl.uniform1f(at.uSunAt, day.sunAt);
-        gl.uniform1f(at.uGlow, 1.15 - day.night * 0.15);
-        gl.uniform3f(at.uSky, ...light[i].sky);
-        gl.uniform3f(at.uFar, ...light[1 - i].sky.map((v) => v * open(other)));
-        gl.uniform3f(at.uSun, ...light[i].sun);
-        gl.uniform3f(at.uSunFar, ...light[1 - i].sun.map((v) => v * open(other) * (0.87 + 0.16 * day.sunAt)));
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      });
+      render(sides, clock, time, w, h, { lean, only, point: w / wide });
       return true;
     },
   };

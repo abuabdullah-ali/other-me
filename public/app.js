@@ -29,24 +29,20 @@ function setPhoto(node, id) {
 const VIEWS = [["toronto", "Toronto"], ["bangkok", "Bangkok"], ["istanbul", "Istanbul"], ["porto", "Porto"], ["tokyo", "Tokyo"]];
 let home = null;
 
-/** The room as a plain picture, for browsers that cannot draw it. */
-function plainRoom() {
-  home = null;
-  $("stage").replaceChildren();
-  $("stage").classList.add("plain");
-  $("pause").hidden = true;
-}
-
 function openRoom() {
-  let turn = 0, tries = 0;
+  // "?room=simple" shows the version for phones that cannot draw the full room.
+  let turn = 0, tries = 0, simple = new URLSearchParams(location.search).get("room") === "simple";
   const show = ([, name]) => home?.show(cityNamed(name)).catch(() => {});
   function start() {
     const gentle = home ? home.gentle : still.matches, playing = home?.playing ?? !gentle;
-    home = createHome($("stage"), gentle);
-    if (!home) return plainRoom();
+    home = createHome($("stage"), { gentle, simple });
     home.playing = playing;
     // Phones sometimes take the drawing away from a page in the background.
-    home.lost = () => { if (++tries < 4) start(); else plainRoom(); };
+    home.lost = (wrong) => {
+      if (wrong && simple) return;
+      simple ||= wrong || ++tries > 3;
+      start();
+    };
     $("pause").textContent = playing ? "Pause" : "Play";
     show(VIEWS[turn % VIEWS.length]);
   }
@@ -140,7 +136,7 @@ function openMonth(found) {
     root.classList.add("leaving");
     await new Promise((done) => setTimeout(done, 700));
     if (month) return;
-    if (home?.gone) home.lost();
+    if (home?.gone) home.lost(home.wrong);
     else home?.takeBack();
     root.hidden = true;
     root.replaceChildren();

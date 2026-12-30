@@ -148,7 +148,7 @@ export const image = (url) => new Promise((done, failed) => {
 });
 
 /** For a city without a photo: an empty horizon, so the weather still has somewhere to be. */
-function horizon() {
+export function horizon() {
   const [photo, scene] = [0, 1].map(() => Object.assign(document.createElement("canvas"), { width: 900, height: 600 }));
   const [a, b] = [photo.getContext("2d"), scene.getContext("2d")];
   a.fillStyle = "#8fb2c4"; a.fillRect(0, 0, 900, 600);

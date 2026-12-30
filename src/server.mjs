@@ -32,7 +32,7 @@ const PAGES = {
     })),
   },
 };
-for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "home.js", "scene.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
+for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "simple.js", "home.js", "scene.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
 const SAFETY = {
