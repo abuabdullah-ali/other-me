@@ -183,12 +183,14 @@ export function createRoom(canvas) {
   let sharp = Math.min(devicePixelRatio || 1, phone ? 1.5 : 1.5), slow = 0, last = 0;
 
   /** Where each half of the room lies on a canvas of w by h points. */
-  function layout(w, h, only) {
+  function layout(w, h, only, point = 1) {
     // On a tall screen the halves are stacked. `only` shows just the second half.
     if (only || w < h) {
       const high = only ? h : h / 2, scale = Math.max(w, high * HALF);
       const [rw, rh] = [scale, scale / HALF];
-      return [0, 1].map((i) => ({ clip: only ? (i ? [0, 0, w, h] : null) : [0, i * high, w, high], place: [(w - rw) * (i ? 0.52 : 0.48), (only ? 0 : i * high) + (high - rh) * 0.6, rw, rh] }));
+      // In the stay, leave bare wall above each window for the words that hang there.
+      const up = only ? (high - rh) * 0.6 : Math.min(0, Math.max((high - rh) * 0.6, 100 * point - WINDOW[1] * rh));
+      return [0, 1].map((i) => ({ clip: only ? (i ? [0, 0, w, h] : null) : [0, i * high, w, high], place: [(w - rw) * (i ? 0.52 : 0.48), (only ? 0 : i * high) + up, rw, rh] }));
     }
     const rh = Math.max(h, w / 2 / HALF), rw = rh * HALF, top = (h - rh) * 0.15, middle = Math.round(w / 2);
     return [{ clip: [0, 0, middle, h], place: [w / 2 - rw, top, rw, rh] }, { clip: [middle, 0, w - middle, h], place: [w / 2, top, rw, rh] }];
@@ -227,7 +229,7 @@ export function createRoom(canvas) {
       const w = Math.round(wide * sharp), h = Math.round(high * sharp);
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
 
-      const day = daylight(clock), halves = layout(w, h, only), light = sides.map((s) => lightOf(s, day));
+      const day = daylight(clock), halves = layout(w, h, only, w / wide), light = sides.map((s) => lightOf(s, day));
       const [x0, y0, x1, y1] = WINDOW;
       gl.disable(gl.SCISSOR_TEST);
       sides.forEach((s, i) => {

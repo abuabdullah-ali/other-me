@@ -45,10 +45,11 @@ export function moments({ stay, places, claimUsd }) {
 
 /**
  * Prepares the stay inside `root`, in the room that `home` lends it. `found` is
- * both cities, as { id, name, credit }.
+ * both cities, as { id, name, credit }. A gentle stay goes from one moment to the
+ * next like a set of pictures, for people who want less motion.
  */
 export function createMonth(root, found, home) {
-  const { room, sides } = home;
+  const { room, sides, gentle, lost } = home;
   const huds = found.map((city, i) => {
     const cash = el("b"), sky = el("p", "sky"), promise = el("p", "promise");
     const hud = el("div", `hud ${i ? "second" : "first"}`, el("div", "", el("h2", "", city.name), sky, promise), cash);
@@ -67,10 +68,12 @@ export function createMonth(root, found, home) {
 
   // Words hang on the wall, around the windows.
   function hang() {
+    // On a phone the words may be a little wider than the window.
+    const more = innerWidth < innerHeight ? 12 : 0;
     room.windows(false).forEach((w, i) => {
-      const { style } = huds[i].hud;
-      style.left = `${Math.max(16, w.left)}px`;
-      style.width = `${Math.min(innerWidth - 16, w.right) - Math.max(16, w.left)}px`;
+      const { style } = huds[i].hud, left = Math.max(16, w.left - more);
+      style.left = `${left}px`;
+      style.width = `${Math.min(innerWidth - 16, w.right + more) - left}px`;
       style.bottom = `${root.clientHeight - w.top + 22}px`;
     });
     const [a, b] = room.windows(false), tall = innerWidth < innerHeight;
@@ -80,7 +83,7 @@ export function createMonth(root, found, home) {
   const ready = Promise.all([...found.map((c) => room.city(c)), room.load(0), room.load(-1)]).then((all) => {
     cities = all;
     sides[0].city = cities[0];
-    if (!sides[1].city) sides[1].city = cities[1];
+    if (gentle || !sides[1].city) sides[1].city = cities[1];
     else if (sides[1].city !== cities[1]) Object.assign(sides[1], { nextCity: cities[1], slide: 0.001 });
   });
 
@@ -88,9 +91,10 @@ export function createMonth(root, found, home) {
     time += dt;
     for (let i = waits.length - 1; i >= 0; i--) if (waits[i][0] <= time) waits.splice(i, 1)[0][1]();
     // The sun follows the days, but never fast enough to flicker.
-    home.clock += Math.min(stay ? now.pace : 0.02, 0.26) * dt;
+    if (gentle) home.clock = 0.42;
+    else home.clock += Math.min(stay ? now.pace : 0.02, 0.26) * dt;
     if (cities && opening < 1) {
-      opening = Math.min(1, opening + dt / 2.8);
+      opening = Math.min(1, opening + dt / (gentle ? 0.05 : 2.8));
       sides[0].next = 0;
       sides[0].mix = Math.max(0.001, opening * opening * (3 - 2 * opening));
       if (opening === 1) Object.assign(sides[0], { stage: 0, mix: 0 });
@@ -101,7 +105,7 @@ export function createMonth(root, found, home) {
       s.life += ((now.out[i] ? 0.12 : 1) - s.life) * Math.min(1, dt * 1.4);
       // Soft lightning, never more than once every few seconds.
       s.flash = Math.max(0, s.flash - dt * 1.8);
-      if (today?.[0] >= 95 && s.air.rain > 0.7 && time > bolts[i]) { s.flash = 0.8; bolts[i] = time + 3 + i + (time % 2); }
+      if (!gentle && today?.[0] >= 95 && s.air.rain > 0.7 && time > bolts[i]) { s.flash = 0.8; bolts[i] = time + 3 + i + (time % 2); }
       // One thing after another leaves the room as the money does.
       if (opening < 1 || !stay) return;
       const last = STAGES - 1, goal = now.out[i] ? last : Math.min(last, Math.floor((1 - now.left[i]) * STAGES));
@@ -142,7 +146,7 @@ export function createMonth(root, found, home) {
     if (ended) return;
     ended = true;
     sizes.disconnect();
-    home.lost = null;
+    home.lost = lost;
     finish();
   }
   skip.addEventListener("click", end);
@@ -171,7 +175,11 @@ export function createMonth(root, found, home) {
       tell("");
       for (const stop of moments(trip)) {
         const from = now.day, length = Math.max(0, stop.day - from), seconds = length < 0.5 ? 0.3 : Math.min(10, Math.max(3.5, 2.6 + Math.sqrt(length) * 1.35));
-        for (let t = 0; t < seconds;) {
+        if (gentle) {
+          now.day = stop.day;
+          numbers();
+          await pause(1.6);
+        } else for (let t = 0; t < seconds;) {
           const before = now.day, at = time;
           await pause(0.001);
           const dt = time - at, k = Math.min(1, (t += dt) / seconds);

@@ -29,7 +29,7 @@ function setPhoto(node, id) {
 const VIEWS = [["toronto", "Toronto"], ["bangkok", "Bangkok"], ["istanbul", "Istanbul"], ["porto", "Porto"], ["tokyo", "Tokyo"]];
 let home = null;
 
-/** The room as a plain picture, for browsers that cannot draw it and people who want less motion. */
+/** The room as a plain picture, for browsers that cannot draw it. */
 function plainRoom() {
   home = null;
   $("stage").replaceChildren();
@@ -38,14 +38,24 @@ function plainRoom() {
 }
 
 function openRoom() {
-  home = still.matches ? null : createHome($("stage"));
-  if (!home) return plainRoom();
-  home.lost = plainRoom;
-  let turn = 0;
+  let turn = 0, tries = 0;
   const show = ([, name]) => home?.show(cityNamed(name)).catch(() => {});
-  show(VIEWS[0]);
+  function start() {
+    const gentle = home ? home.gentle : still.matches, playing = home?.playing ?? !gentle;
+    home = createHome($("stage"), gentle);
+    if (!home) return plainRoom();
+    home.playing = playing;
+    // Phones sometimes take the drawing away from a page in the background.
+    home.lost = () => { if (++tries < 4) start(); else plainRoom(); };
+    $("pause").textContent = playing ? "Pause" : "Play";
+    show(VIEWS[turn % VIEWS.length]);
+  }
+  start();
   $("pause").addEventListener("click", () => {
+    if (!home) return;
     home.playing = !home.playing;
+    // Someone who asked for less motion gets all of it only after pressing Play.
+    if (still.matches) home.gentle = !home.playing;
     $("pause").textContent = home.playing ? "Pause" : "Play";
   });
   setInterval(() => {
@@ -130,7 +140,8 @@ function openMonth(found) {
     root.classList.add("leaving");
     await new Promise((done) => setTimeout(done, 700));
     if (month) return;
-    home?.takeBack();
+    if (home?.gone) home.lost();
+    else home?.takeBack();
     root.hidden = true;
     root.replaceChildren();
   });
@@ -365,7 +376,7 @@ $("example").addEventListener("click", async () => {
     countries = [];
     // Played at about the speed of a real visit's last steps.
     for (const event of events) {
-      if (!still.matches) await new Promise((done) => setTimeout(done, { arrived: 500, city: 600 }[event.type] ?? 0));
+      if (home) await new Promise((done) => setTimeout(done, { arrived: 500, city: 600 }[event.type] ?? 0));
       draw[event.type](event);
       if (event.type === "start") {
         $("saved").textContent = `Saved example from ${savedOn}, not a live visit. The claim was "${claim}", with ${savings} in savings.`;

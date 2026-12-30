@@ -6,8 +6,11 @@ const DAY = 30; // seconds in a day on the opening screen
 export const calm = { cloud: 0.3, rain: 0, snow: 0, fog: 0 };
 const newSide = (stage) => ({ city: null, nextCity: null, slide: 0, air: { ...calm }, life: 1, flash: 0, lamp: 0, stage, next: 0, mix: 0 });
 
-/** Shows the room in `stage`. Returns null if this browser cannot draw it. */
-export function createHome(stage) {
+/**
+ * Shows the room in `stage`. Returns null if this browser cannot draw it. With
+ * `gentle`, nothing moves until the visitor presses Play.
+ */
+export function createHome(stage, gentle = false) {
   const canvas = document.createElement("canvas");
   canvas.setAttribute("aria-hidden", "true");
   const room = createRoom(canvas);
@@ -16,12 +19,12 @@ export function createHome(stage) {
   stage.append(canvas);
 
   const home = {
-    canvas, room, sides: [newSide(-1), newSide(0)], clock: 0.4, time: 0, lean: 0, playing: true,
+    canvas, room, sides: [newSide(-1), newSide(0)], clock: 0.4, time: 0, lean: 0, gentle, playing: !gentle,
     /** Shows another city in the window. Waits until it can be drawn. */
     async show(place) {
       const city = await room.city(place), side = home.sides[1];
       if (tick) return;
-      if (!side.city) side.city = city;
+      if (!side.city || home.gentle) side.city = city;
       else if (side.city !== city) Object.assign(side, { nextCity: city, slide: 0.001 });
     },
     /** Lets someone else decide what happens between two pictures. */
@@ -32,6 +35,7 @@ export function createHome(stage) {
     },
     takeBack() {
       tick = null;
+      drawn = "";
       stage.prepend(canvas);
       const city = home.sides[1].nextCity ?? home.sides[1].city;
       home.sides = [newSide(-1), { ...newSide(0), city }];
@@ -40,7 +44,7 @@ export function createHome(stage) {
       room.keep([-1, 0]);
     },
   };
-  let tick = null, last = performance.now(), leanTo = 0;
+  let tick = null, drawn = "", last = performance.now(), leanTo = 0;
   addEventListener("pointermove", (e) => { leanTo = e.pointerType === "mouse" ? (e.clientX / innerWidth - 0.5) * 1.6 : 0; });
 
   /** Moves the slides, the lamps and the changes of furniture along. */
@@ -58,19 +62,27 @@ export function createHome(stage) {
     home.lean += (leanTo - home.lean) * Math.min(1, dt * 3);
   }
 
-  requestAnimationFrame(function loop(now) {
-    requestAnimationFrame(loop);
+  let next = requestAnimationFrame(function loop(now) {
+    next = requestAnimationFrame(loop);
     const dt = Math.min(0.1, Math.max(0, (now - last) / 1000));
     last = now;
     const resting = !tick && (!home.playing || scrollY > innerHeight || document.hidden);
-    if (resting && home.time > 0 && canvas.style.opacity === "1") return;
-    home.time += dt;
+    // A resting room is drawn once, and again only when its shape or its city changes.
+    const picture = `${canvas.clientWidth} ${canvas.clientHeight} ${home.sides[1].city?.id}`;
+    if (resting && drawn === picture) return;
+    if (!home.gentle) home.time += dt;
     if (tick) tick(dt);
     else if (home.playing) home.clock += dt / DAY;
     settle(dt);
     if (!home.sides[1].city) return;
     const only = !tick && innerWidth <= 820;
-    if (!room.draw(home.sides, home.clock, home.time, { lean: home.lean, only })) { canvas.remove(); home.lost?.(); }
+    if (!room.draw(home.sides, home.clock, home.time, { lean: home.lean, only })) {
+      cancelAnimationFrame(next);
+      canvas.remove();
+      home.gone = true;
+      return home.lost?.();
+    }
+    if (canvas.style.opacity === "1") drawn = picture;
   });
 
   Promise.all([room.load(0), room.load(-1)]).then(() => { canvas.style.opacity = 1; }, () => home.lost?.());
