@@ -106,7 +106,7 @@ the AI steps need a Sprite, so there you fill in the claim by hand and the postc
 
 `node scripts/check-claims.mjs` checks ten real claims we found online, listed in `data/claims.json`.
 
-[Ten more claims from Reddit](docs/adam-claims.md), collected by Adam, show what people say and what Other Me answers.
+[Twelve more claims from Reddit](docs/adam-claims.md), collected by Adam, show what people say and what Other Me answers.
 
 <details>
 <summary><b>On a Sprite</b></summary>
