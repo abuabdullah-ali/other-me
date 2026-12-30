@@ -11,7 +11,7 @@ These are summaries of what people wrote, not official figures, and nobody has c
 | # | Place | What was said | Where and when |
 | --- | --- | --- | --- |
 | 1 | Manila, Philippines | A commenter lives alone on a salary of ₱25,500 a month: ₱7,500 rent, about ₱1,500 to ₱1,800 electricity, ₱1,600 internet, and other household costs. | [r/SoloLivingPH](https://www.reddit.com/r/SoloLivingPH/comments/1ofg7aq), comment, 25 October 2025 |
-| 2 | Manila, Philippines | Living alone on about ₱25,000 a month is possible with careful budgeting. One reply pays ₱10,500 rent and sets aside about ₱6,000 for daily expenses. | [r/SoloLivingPH](https://www.reddit.com/r/SoloLivingPH/comments/1oh2zqb), post and replies, 27 October 2025 |
+| 2 | Manila, Philippines | Living alone on ₱24,000 to ₱25,000 a month is possible with careful budgeting. One reply pays ₱10,500 rent and sets aside about ₱6,000 for daily expenses. | [r/SoloLivingPH](https://www.reddit.com/r/SoloLivingPH/comments/1oh2zqb), post and replies, 27 October 2025 |
 | 3 | Bengaluru, India | A 22-year-old spends about ₹20,000 a month: ₹8,000 food, ₹9,000 rent in a shared house, ₹2,000 travel and ₹2,000 other. They call it manageable and fairly comfortable. | [r/personalfinanceindia](https://www.reddit.com/r/personalfinanceindia/comments/1k2w5wi/6_months_of_living_alone_in_india_heres_what_my/), 19 April 2025 |
 | 4 | Bangkok, Thailand | One resident spends ฿107,944 a month (about US$3,238 by their own conversion), from six months of records. | [r/ExpatFIRE](https://www.reddit.com/r/ExpatFIRE/comments/1xdjgju/my_monthly_budget_in_bangkok/), 23 October 2026 |
 | 5 | Bangkok, Thailand | Location and daily choices change the cost: expensive areas raise rent and food, air conditioning raises electricity, and local food lowers spending. | [r/BangkokBudget](https://www.reddit.com/r/BangkokBudget/comments/1pfozn2), 6 December 2025 |
@@ -35,7 +35,7 @@ Checked on 29 December 2026 with that day's exchange rates, for the claims that 
 | # | Claim | Our range for one person | Answer |
 | --- | --- | --- | --- |
 | 1 | Manila, ₱25,500 | about $1,302 (estimate) | Not enough evidence |
-| 2 | Manila, ₱25,000 | about $1,302 (estimate) | Not enough evidence |
+| 2 | Manila, ₱24,000 to ₱25,000 | about $1,302 (estimate) | Not enough evidence |
 | 3 | Bengaluru, ₹20,000 | about $821 (estimate) | Not enough evidence |
 | 4 | Bangkok, ฿107,944 | $974 to $1,296 | Supported |
 | 8 | Bangkok, £1,000 | $974 to $1,296 | Not enough evidence, too close to call |
