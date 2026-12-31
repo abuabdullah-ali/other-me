@@ -17,6 +17,8 @@
 
 **[Try it live](https://other-me-main-cai42.sprites.app)**
 
+If the live site is resting, the [backup page](https://abuabdullah-ali.github.io/other-me/) plays a visit that the agent really made.
+
 <img src="docs/stay.webp" width="800" alt="One room with two windows, Porto on the left and Toronto on the right. Days turn to nights, rain falls on the glass, the savings count down and the furniture disappears.">
 
 </div>
