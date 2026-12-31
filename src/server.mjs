@@ -67,6 +67,9 @@ function dailyLimit(max, message) {
   };
 }
 
+/** The list of cities with their photo credits, as the page asks for it. */
+export const citiesPage = () => PAGES["/api/cities"].body;
+
 export function createApp(deps = services) {
   const countVisit = dailyLimit(DAILY_VISITS, "all of today's free visits are used");
   const countClaim = dailyLimit(DAILY_CLAIMS, "all of today's free claim readings are used");
