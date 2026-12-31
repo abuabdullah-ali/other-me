@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Other Me</title>
+<meta name="description" content="Paste a claim about living costs. Two copies of an agent check it in two cities and send you a postcard from each.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c4301a'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23fff'/%3E%3Cpath d='M5 26q0-10 6-10t6 10z' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='22' cy='10' r='3.4'/%3E%3Cpath d='M19 26h7.500q0-9-5-9'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<header class="hero">
+  <div class="stage" id="stage" role="img" aria-label="A quiet room with a chair, a lamp and a packed suitcase. The window looks out on a city."></div>
+  <p class="brand">Other Me</p>
+  <div class="intro">
+    <h1>Before you believe it, send another you to check.</h1>
+    <p>Someone says you can live well there on very little. Our agent copies itself, sends one of you there and one to another city, and tells you if it's true.</p>
+    <form id="read">
+      <label for="claim" hidden>What did they tell you?</label>
+      <textarea hidden id="claim" rows="2" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
+      <div class="chips" id="chips" hidden><span>Try:</span></div>
+      <div class="row">
+        <button id="read-button" hidden disabled>Read this claim</button>
+        <button type="button" id="example">See a saved example</button>
+      </div>
+      <p>This is our backup page. It plays a visit that the agent really made and that we saved. To check your own claim, <a href="https://other-me-main-cai42.sprites.app">open the live agent</a>.</p>
+      <p id="read-note" role="status"></p>
+    </form>
+  </div>
+  <button type="button" class="pause" id="pause">Pause</button>
+</header>
+
+<main>
+<section class="band" id="confirm" hidden>
+  <h2 tabindex="-1">Did we understand it?</h2>
+  <p id="understood"></p>
+  <form id="visit">
+    <fieldset class="ticket">
+      <legend>The claim</legend>
+      <label for="city">City</label>
+      <input id="city" list="cities" autocomplete="off" required>
+      <label for="amount">Amount each month</label>
+      <div class="money"><input id="amount" type="number" min="1" step="any" inputmode="decimal" required><select id="currency" aria-label="Currency of the claim"></select></div>
+      <label for="people">How many people is it for?</label>
+      <input id="people" type="number" min="1" max="20" value="1" required>
+    </fieldset>
+    <fieldset class="ticket">
+      <legend>You</legend>
+      <label for="other">A second city to compare</label>
+      <input id="other" list="cities" autocomplete="off" required>
+      <label for="savings">Your savings</label>
+      <div class="money"><input id="savings" type="number" min="0" step="any" inputmode="decimal" required><select id="savings-currency" aria-label="Currency of your savings"></select></div>
+      <p class="small">Your savings are used only to work out the months. We don't store them, and the AI and the copies never see them.</p>
+    </fieldset>
+    <div><button id="visit-button">Send the other me</button><p id="visit-note" role="status"></p></div>
+  </form>
+  <datalist id="cities"></datalist>
+</section>
+
+<section id="results" hidden>
+  <div class="band answer">
+    <p id="saved" hidden></p>
+    <h2 id="verdict" tabindex="-1"></h2>
+    <p id="reason" role="status"></p>
+    <div id="scale" hidden></div>
+  </div>
+  <div class="places" id="places"></div>
+  <p class="band small" id="credits"></p>
+</section>
+</main>
+
+<section id="month" aria-label="Your stay in both cities" hidden></section>
+
+<footer class="band">
+  <p>Made for Fly.io Hack-mas. The agent runs on a Fly.io Sprite and copies itself for every visit.</p>
+  <p>The room uses a chair, a plant and flowers from <a href="https://github.com/KhronosGroup/glTF-Sample-Assets">Khronos glTF Sample Assets</a>, CC BY 4.0 and CC0.</p>
+  <p>City prices: <a href="https://nostos.navoy.io">Nostos</a>, CC BY 4.0. Weather: <a href="https://open-meteo.com">Open-Meteo</a>. Exchange rates: <a href="https://www.exchangerate-api.com">Exchange Rate API</a>.</p>
+  <p id="hero-credit"></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
