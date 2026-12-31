@@ -17,14 +17,13 @@
     <h1>Before you believe it, send another you to check.</h1>
     <p>Someone says you can live well there on very little. Our agent copies itself, sends one of you there and one to another city, and tells you if it's true.</p>
     <form id="read">
-      <label for="claim" hidden>What did they tell you?</label>
-      <textarea hidden id="claim" rows="2" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
-      <div class="chips" id="chips" hidden><span>Try:</span></div>
+      <label for="claim">What did they tell you?</label>
+      <textarea id="claim" rows="2" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
+      <div class="chips" id="chips"><span>Try:</span></div>
       <div class="row">
-        <button id="read-button" hidden disabled>Read this claim</button>
-        <button type="button" id="example">See a saved example</button>
+        <button id="read-button">Read this claim</button>
+        <button type="button" class="quiet" id="example">See a saved example</button>
       </div>
-      <p>This is our backup page. It plays a visit that the agent really made and that we saved. To check your own claim, <a href="https://other-me-main-cai42.sprites.app">open the live agent</a>.</p>
       <p id="read-note" role="status"></p>
     </form>
   </div>
