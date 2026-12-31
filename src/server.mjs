@@ -1,9 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
+import { homedir } from "node:os";
 import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { cities } from "./cities.mjs";
+import { LimitError, createUse } from "./use.mjs";
 import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
 // OpenRouter gives 50 free requests a day. A visit uses three, or more when a model is busy.
@@ -35,6 +37,9 @@ const PAGES = {
 for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "simple.js", "home.js", "scene.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
+// The page also lives on GitHub, where looking at it costs nothing. It may ask this agent.
+const HOME = "https://abuabdullah-ali.github.io";
+
 const SAFETY = {
   "content-security-policy": "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'",
   "x-content-type-options": "nosniff",
@@ -55,25 +60,14 @@ async function readJson(req) {
   }
 }
 
-class LimitError extends Error {}
-
-function dailyLimit(max, message) {
-  let day, used;
-  return () => {
-    const today = new Date().toISOString().slice(0, 10);
-    if (day !== today) [day, used] = [today, 0];
-    if (used >= max) throw new LimitError(message);
-    used++;
-  };
-}
-
 /** The list of cities with their photo credits, as the page asks for it. */
 export const citiesPage = () => PAGES["/api/cities"].body;
 
-export function createApp(deps = services) {
-  const countVisit = dailyLimit(DAILY_VISITS, "all of today's free visits are used");
-  const countClaim = dailyLimit(DAILY_CLAIMS, "all of today's free claim readings are used");
-  const countPostcard = dailyLimit(DAILY_POSTCARDS, "postcards are only written during a visit");
+export function createApp(deps = services, use = createUse()) {
+  const countVisit = () => use.count("visits", DAILY_VISITS, "all of today's free visits are used");
+  const countClaim = () => use.count("claims", DAILY_CLAIMS, "all of today's free claim readings are used");
+  // Copies start with this Sprite's files, so this count stays in memory.
+  const own = createUse(), countPostcard = () => own.count("postcards", DAILY_POSTCARDS, "postcards are only written during a visit");
   let busy = false;
 
   const answers = {
@@ -109,14 +103,21 @@ export function createApp(deps = services) {
       res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
       res.end(JSON.stringify(body));
     };
+    if (req.headers.origin === HOME) res.setHeader("access-control-allow-origin", HOME);
+    res.setHeader("vary", "origin");
     try {
       if (req.method === "GET" && req.url === "/health") return send(200, { ok: true });
       const path = req.url.split("?")[0];
+      // When the month's money is used, send people to the page that costs nothing.
+      if (req.method === "GET" && path === "/" && use.spent()) {
+        res.writeHead(302, { location: `${HOME}/other-me/` });
+        return res.end();
+      }
       if (req.method === "GET" && Object.hasOwn(PAGES, path)) {
         const zip = /\bgzip\b/.test(req.headers["accept-encoding"] ?? "");
         res.writeHead(200, {
           "content-type": PAGES[path].type, "cache-control": "no-cache",
-          vary: "accept-encoding", ...(zip && { "content-encoding": "gzip" }), ...SAFETY,
+          vary: "accept-encoding, origin", ...(zip && { "content-encoding": "gzip" }), ...SAFETY,
         });
         return res.end(zip ? PAGES[path].small : PAGES[path].body);
       }
@@ -147,7 +148,9 @@ export function createApp(deps = services) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
-  createApp().listen(process.env.PORT ?? 8080, () => console.log("Other Me is running"));
+  const use = createUse(process.env.OTHER_ME_USE ?? `${homedir()}/.other-me-use.json`);
+  use.watch();
+  createApp(services, use).listen(process.env.PORT ?? 8080, () => console.log("Other Me is running"));
   // Copies need a saved state to start from. Copies themselves skip this.
   services.prepare().catch((error) => console.error(error.message));
 }

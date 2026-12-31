@@ -136,3 +136,12 @@ test("only ever deletes visit copies", () => {
   assert.deepEqual(copiesIn({ service_grants: [{ service_name: "sprite.destroy", destinations }] }), ["other-me-visit-abc-1"]);
   assert.deepEqual(copiesIn({ service_grants: [] }), []);
 });
+
+test("answers the copy of the page on GitHub, and no other site", async (t) => {
+  const server = createApp(fakes().deps).listen(0);
+  t.after(() => server.close());
+  await new Promise((done) => server.once("listening", done));
+  const allowed = async (origin) => (await fetch(`http://localhost:${server.address().port}/health`, { headers: { origin } })).headers.get("access-control-allow-origin");
+  assert.equal(await allowed("https://abuabdullah-ali.github.io"), "https://abuabdullah-ali.github.io");
+  assert.equal(await allowed("https://example.com"), null);
+});

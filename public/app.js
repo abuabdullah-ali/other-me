@@ -18,6 +18,8 @@ function el(tag, className, text) {
 const cities = new Map();
 let month = null, trip = null;
 const still = matchMedia("(prefers-reduced-motion: reduce)");
+// Where the agent answers. The copy of this page on GitHub names the Sprite here.
+const AGENT = "";
 const photo = (id) => `/photos/${id}.jpg`;
 
 /** Fills an element with a city's photo. */
@@ -101,7 +103,7 @@ function cityIn(input) {
 }
 
 async function post(path, body) {
-  const res = await fetch(path, { method: "POST", body: JSON.stringify(body) })
+  const res = await fetch(AGENT + path, { method: "POST", body: JSON.stringify(body) })
     .catch(() => { throw new Error("we could not reach the agent, please try again"); });
   if (res.ok) return res;
   const { error } = await res.json().catch(() => ({}));
@@ -359,7 +361,7 @@ $("visit").addEventListener("submit", async (event) => {
     if (!trip?.stay) month?.end();
     const note = last ? $("reason") : $("visit-note");
     if (last && $("verdict").textContent.startsWith("You are")) $("verdict").textContent = "The visit stopped";
-    note.textContent = `${sentence(error.message)}${error.status === 429 ? " You can see a saved example at the top of the page." : ""}`;
+    note.textContent = `${sentence(error.message)}${error.status === 429 || AGENT ? " You can see a saved example at the top of the page." : ""}`;
   }
   button.disabled = false;
 });
