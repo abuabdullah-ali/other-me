@@ -11,7 +11,10 @@ const BUDGET = 3;
 const CPU = 0.0385, MEMORY = 0.021875, DISK = 0.000683;
 const DISK_GIB = 5, VISIT = 0.01, TICK = 15;
 
-/** Reads how much processor time and memory this computer has used. */
+/**
+ * Reads how much processor time and memory this computer has used. Memory that Fly.io
+ * has taken back also counts here, so the estimate is on the high side on purpose.
+ */
 function measure() {
   const busy = cpus().reduce((sum, { times }) => sum + times.user + times.nice + times.sys + times.irq, 0) / 3_600_000;
   const read = (name) => Number(readFileSync("/proc/meminfo", "utf8").match(new RegExp(`^${name}:\\s+(\\d+)`, "m"))?.[1] ?? 0) / 2 ** 20;
