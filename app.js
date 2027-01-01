@@ -1,10 +1,10 @@
 import { createHome } from "./home.js";
+import { amountIn, currencyShown, money, showIn } from "./money.js";
 import { createMonth } from "./month.js";
 import { scene } from "./scene.js";
 import { weatherOn } from "./weather.js";
 
 const $ = (id) => document.getElementById(id);
-const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
 const range = ({ low, high }) => (low === high ? money(high) : `${money(low)} to ${money(high)}`);
 
 /** Makes an element. Text always goes in as text, never as markup. */
@@ -77,11 +77,50 @@ function setCurrency(select, code) {
 }
 
 const citiesReady = fetch("cities.json").then((r) => r.json()).then((list) => {
-  for (const [name, country, id, credit] of list) cities.set(`${name}, ${country}`, { name, country, id, credit });
+  for (const [name, country, id, credit, full] of list) cities.set(`${name}, ${country}`, { name, country, id, credit, full });
   $("cities").append(...[...cities.keys()].map((label) => new Option(label)));
   $("hero-credit").append("Opening photos, cropped: ", ...VIEWS.flatMap(([, name]) => [creditFor(cityNamed(name)), ", "]).slice(0, -1), ".");
 }).catch(() => {}); // The form still works without suggestions.
 citiesReady.then(openRoom);
+
+// Names people use for countries that our list writes in another way.
+const ALSO = { usa: "United States", us: "United States", america: "United States", uk: "United Kingdom", england: "United Kingdom", britain: "United Kingdom", uae: "United Arab Emirates", emirates: "United Arab Emirates" };
+
+/** A country named in the text, when no city was. */
+function countryIn(text) {
+  const words = ` ${text.toLowerCase().replace(/[^\p{L}]+/gu, " ")} `;
+  const names = [...new Set([...cities.values()].map((c) => c.country))];
+  return names.find((name) => words.includes(` ${name.toLowerCase()} `)) ?? Object.entries(ALSO).find(([word]) => words.includes(` ${word} `))?.[1];
+}
+
+/** Offers cities to press under a field: the ones with full local prices first, then the largest. */
+function offer(field, text, list) {
+  const box = $(`${field}-help`);
+  box.replaceChildren(el("span", "", text), ...list.map((c) => {
+    const button = el("button", "", c.name);
+    button.type = "button";
+    button.addEventListener("click", () => { $(field).value = `${c.name}, ${c.country}`; box.replaceChildren(); });
+    return button;
+  }));
+}
+
+/** If a field holds a country, offers its cities. Returns whether it did. */
+function offerCities(field, text = $(field).value) {
+  const typed = text.trim();
+  if (field === "city" || typed) $(`${field}-help`).replaceChildren();
+  const known = [...cities.values()].some((c) => [c.name, `${c.name}, ${c.country}`].some((n) => n.toLowerCase() === typed.toLowerCase()));
+  const country = !known && countryIn(typed);
+  if (!country) return false;
+  const found = [...cities.values()].filter((c) => c.country === country).sort((a, b) => b.full - a.full).slice(0, 5);
+  offer(field, `We compare cities, not whole countries. Choose one in ${country}:`, found);
+  return true;
+}
+for (const field of ["city", "other"]) $(field).addEventListener("change", () => offerCities(field));
+
+let ownCurrency = false;
+$("savings-currency").addEventListener("change", () => { ownCurrency = true; });
+// Someone who counts in naira most likely saves in naira too.
+$("currency").addEventListener("change", () => { if (!ownCurrency) setCurrency($("savings-currency"), $("currency").value); });
 
 /** The largest city with this name, or the one in the given country. */
 function cityNamed(name, country) {
@@ -174,7 +213,8 @@ $("read").addEventListener("submit", async (event) => {
     $("amount").value = c.monthlyAmount ?? "";
     $("people").value = c.people ?? 1;
     if (c.currency) setCurrency($("currency"), c.currency);
-    const notes = ["Correct anything that is wrong, then add your savings and a second city."];
+    const country = !c.city && offerCities("city", $("claim").value);
+    const notes = [country ? "Choose a city, then add your savings and a second city." : "Correct anything that is wrong, then add your savings and a second city."];
     if (c.unknownCity) notes.unshift(`We have no prices for ${c.unknownCity}. Choose another city.`);
     if (c.otherCities.length) notes.push(`There is also ${c.otherCities.map((o) => `${o.name} in ${o.country}`).join(", ")}.`);
     if (c.readBy === "code") notes.unshift("The free AI is busy, so ordinary code read your claim. Check it carefully.");
@@ -188,6 +228,7 @@ $("read").addEventListener("submit", async (event) => {
     $("read-note").textContent = "";
     $("understood").textContent = `${sentence(error.message)} You can fill in the claim yourself. You wrote: "${$("claim").value.trim()}"`;
   }
+  if (!$("other").value) offer("other", "For example:", ["Kuala Lumpur", "Porto", "Toronto"].map((n) => cityNamed(n)).filter((c) => c.country && !$("city").value.startsWith(c.name)));
   button.disabled = false;
   show($("confirm"), $("confirm").querySelector("h2"));
 });
@@ -275,9 +316,11 @@ function drawScale(claimUsd, { low, high }, estimate) {
   function n(a, b) { return b / end > 0.5 ? a : b; }
 }
 
-let claimUsd, firstCost, countries;
+let claimUsd, claimed, firstCost, countries;
 const draw = {
-  start(e) { claimUsd = e.claimUsd; drawPlaces(e.cities, countries); trip.claimUsd = claimUsd; $("credits").textContent = `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`; },
+  start(e) { showIn(e.show); claimed = e.claim; claimUsd = e.claimUsd; drawPlaces(e.cities, countries); trip.claimUsd = claimUsd; $("credits").textContent = currencyShown().code === "USD"
+    ? `Amounts are in US dollars, using exchange rates from ${e.rates.asOf.slice(5, 16)}.`
+    : `Amounts are changed from US dollars and rounded, at ${amountIn(currencyShown().perUsd, currencyShown().code)} to the dollar on ${e.rates.asOf.slice(5, 16)}.`; },
   arrived(e) {
     if (!trip.stay) month?.say(e.by === "copy" ? `One of you has reached ${places[e.city].name}.` : "Copying did not work, so the main agent is checking both cities.");
     places[e.city].status.textContent = e.by === "copy" ? "A copy of the agent has arrived and is checking prices." : "Copying did not work, so the main agent is checking this city.";
@@ -309,7 +352,7 @@ const draw = {
   },
   verdict(e) {
     $("verdict").textContent = sentence(e.verdict).slice(0, -1);
-    $("reason").textContent = `The claim is ${money(claimUsd)} a month in ${places[0].name}. ${sentence(e.reason)}`;
+    $("reason").textContent = `The claim is ${claimed && claimed.currency !== currencyShown().code ? `${amountIn(claimed.amount, claimed.currency)} a month in ${places[0].name}, which is ${money(claimUsd)}` : `${money(claimUsd)} a month in ${places[0].name}`}. ${sentence(e.reason)}`;
     $("verdict").classList.add("landed");
     drawScale(claimUsd, firstCost, trip.places[0].quality !== "city");
   },
@@ -334,7 +377,8 @@ const draw = {
     stamp.append(stampPicture, ring);
     to.append(el("span", "", "To: you"), el("span", "", "at home"));
     side.append(stamp, to);
-    back.append(el("p", "", text), side);
+    // Copies never learn the currency of the savings, so the card is changed here.
+    back.append(el("p", "", text.replaceAll(facts.wholeMonthWithRentFoodAndTransport, () => range(trip.places[e.city].cost))), side);
     card.append(front, back);
     const note = el("p", "facts", `Real weather in ${name} on ${facts.date}: ${facts.weather}, ${facts.highC}°C. ${writtenBy === "ai" ? "Written by AI from these facts." : "A standard card, written by ordinary code from these facts."} `);
     if (city.credit) note.append("Photo: ", creditFor(city), ", cropped, not taken that day.");
@@ -351,12 +395,21 @@ const draw = {
   end() {},
 };
 
+for (const again of document.querySelectorAll(".again")) again.addEventListener("click", () => {
+  scrollTo({ top: 0, behavior: still.matches ? "auto" : "smooth" });
+  $("claim").value = "";
+  $("claim").focus({ preventScroll: true });
+});
+
 $("visit").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const country = ["city", "other"].find((field) => offerCities(field));
+  if (country) return $(country).focus();
   const button = $("visit-button");
   button.disabled = true;
   $("visit-note").textContent = "";
   $("saved").hidden = true;
+  $("step-3").hidden = false;
   let last;
   countries = [cityIn($("city")).country, cityIn($("other")).country];
   try {
@@ -398,6 +451,7 @@ $("example").addEventListener("click", async () => {
       if (event.type === "start") {
         $("saved").textContent = `Saved example from ${savedOn}, not a live visit. The claim was "${claim}", with ${savings} in savings.`;
         $("saved").hidden = false;
+        $("step-3").hidden = true;
       }
     }
   } catch (error) {
