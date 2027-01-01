@@ -16,7 +16,7 @@ const { citiesPage } = await import("../src/server.mjs");
 writeFileSync(`${out}/cities.json`, citiesPage());
 
 // GitHub Pages serves the site from a folder, so every address must be relative.
-for (const name of ["app", "home", "month", "living", "room", "simple", "scene", "weather"]) {
+for (const name of ["app", "home", "month", "living", "room", "simple", "scene", "weather", "money"]) {
   const path = `${out}/${name}.js`;
   let code = readFileSync(path, "utf8").replace(/(from ")\//g, "$1./").replace(/`\/(photos|scenes|room)\//g, "`$1/");
   if (name === "app") code = code.replace('"/api/cities"', '"cities.json"').replace('"/example.json"', '"example.json"').replace('const AGENT = "";', `const AGENT = "${AGENT}";`);

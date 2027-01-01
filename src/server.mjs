@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import { gzipSync } from "node:zlib";
 import { cities } from "./cities.mjs";
 import { LimitError, createUse } from "./use.mjs";
+import { grade } from "./verdict.mjs";
 import { InputError, inspectCity, readRequest, runVisit, sendPostcard, services } from "./visit.mjs";
 
 // OpenRouter gives 50 free requests a day. A visit uses three, or more when a model is busy.
@@ -30,11 +31,12 @@ const PAGES = {
     type: "application/json; charset=utf-8",
     body: JSON.stringify([...cities].sort((a, b) => b.population - a.population).map((c) => {
       const p = photos[c.id];
-      return p ? [c.name, c.country, c.id, { by: p.by, license: p.license, page: p.page, focus: p.focus, shape: p.shape, evening: p.evening }] : [c.name, c.country];
+      const full = grade(c) === "city" ? 1 : 0;
+      return p ? [c.name, c.country, c.id, { by: p.by, license: p.license, page: p.page, focus: p.focus, shape: p.shape, evening: p.evening }, full] : [c.name, c.country, null, null, full];
     })),
   },
 };
-for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "simple.js", "home.js", "scene.js", "weather.js", "example.json"]) PAGES[`/${name}`] = file(name);
+for (const name of ["style.css", "app.js", "month.js", "living.js", "room.js", "simple.js", "home.js", "scene.js", "weather.js", "money.js", "example.json"]) PAGES[`/${name}`] = file(name);
 for (const page of Object.values(PAGES)) page.small = gzipSync(page.body);
 
 // The page also lives on GitHub, where looking at it costs nothing. It may ask this agent.

@@ -2,10 +2,10 @@
 // day, on the weather that was really recorded there. As the money goes, so do your
 // things, until only the suitcase is left.
 import { calm } from "/home.js";
+import { money, shortMoney } from "/money.js";
 import { STAGES } from "/room.js";
 
 const MONTH = 365 / 12;
-const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
 const clamp = (n) => Math.min(1, Math.max(0, n));
 const date = (from, day) => new Date(Date.parse(from) + day * 86_400_000).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
 
@@ -57,7 +57,7 @@ export function createMonth(root, found, home) {
   });
   const day = el("div", "day", el("b"), el("span")), say = el("p", "say"), middle = el("div", "middle", day, say);
   say.setAttribute("role", "status");
-  const skip = el("button", "skip", "Skip to the answer"), credit = el("p", "credit", "The views are real photos. The room, light and weather are drawn.");
+  const skip = el("button", "skip", "Skip to the answer"), credit = el("p", "credit", found.every((c) => c.credit) ? "The views are real photos. The room, light and weather are drawn." : "We have no photo of every city here. The room, light and weather are drawn.");
   skip.type = "button";
   root.replaceChildren(...huds.map((h) => h.hud), middle, credit, skip);
   root.dataset.step = "wait";
@@ -127,12 +127,13 @@ export function createMonth(root, found, home) {
     huds.forEach((h, i) => {
       const place = stay.places[i], today = place.weather?.[whole], left = now.out[i] ? 0 : Math.max(0, stay.savingsUsd - now.day * place.perDay);
       now.left[i] = stay.savingsUsd ? left / stay.savingsUsd : 1;
-      h.cash.textContent = money(left);
+      h.cash.textContent = shortMoney(left);
+      h.cash.classList.toggle("long", h.cash.textContent.length > 7);
       h.sky.textContent = today ? `${Math.round(today[1])}°C, ${skyName(today[0])}` : "No weather record";
       h.hud.classList.toggle("out", now.out[i]);
     });
     const { claimDays } = stay.places[0];
-    if (claimDays != null) huds[0].promise.textContent = now.day > Math.min(MONTH, claimDays) + 1.5 ? "" : `${money(claimUsd * clamp(1 - now.day / claimDays))} of the promised ${money(claimUsd)} left`;
+    if (claimDays != null) huds[0].promise.textContent = now.day > Math.min(MONTH, claimDays) + 1.5 ? "" : `${shortMoney(claimUsd * clamp(1 - now.day / claimDays))} of the promised ${shortMoney(claimUsd)} left`;
   }
 
   function tell(text, small) {

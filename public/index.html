@@ -6,17 +6,19 @@
 <title>Other Me</title>
 <meta name="description" content="Paste a claim about living costs. Two copies of an agent check it in two cities and send you a postcard from each.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Caveat:wght@600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" type="image/webp" href="/room/first.webp" fetchpriority="high">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c4301a'/%3E%3Ccircle cx='11' cy='10' r='4' fill='%23fff'/%3E%3Cpath d='M5 26q0-10 6-10t6 10z' fill='%23fff'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Ccircle cx='22' cy='10' r='3.4'/%3E%3Cpath d='M19 26h7.500q0-9-5-9'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
 <header class="hero">
-  <div class="stage" id="stage" role="img" aria-label="A quiet room with a chair, a lamp and a packed suitcase. The window looks out on a city."></div>
+  <div class="stage" id="stage" role="img" aria-label="A quiet room with a chair, a lamp and a packed suitcase. The window looks out on a city."><i></i><i></i></div>
   <p class="brand">Other Me</p>
   <div class="intro">
     <h1>Before you believe it, send another you to check.</h1>
     <p>Someone says you can live well in a city on very little. Our agent copies itself, sends one of you to that city and one to another, and tells you if it's true.</p>
     <form id="read">
+      <p class="step">Step 1 of 3</p>
       <label for="claim">What did they tell you?</label>
       <textarea id="claim" rows="2" maxlength="500" required placeholder="You can live well in Porto on $900 a month"></textarea>
       <div class="chips" id="chips"><span>Try:</span></div>
@@ -32,13 +34,15 @@
 
 <main>
 <section class="band" id="confirm" hidden>
+  <p class="step">Step 2 of 3</p>
   <h2 tabindex="-1">Did we understand it?</h2>
   <p id="understood"></p>
   <form id="visit">
     <fieldset class="ticket">
       <legend>The claim</legend>
       <label for="city">City</label>
-      <input id="city" list="cities" autocomplete="off" required>
+      <input id="city" list="cities" autocomplete="off" required placeholder="Type a city">
+      <div class="chips help" id="city-help" role="status"></div>
       <label for="amount">Amount each month</label>
       <div class="money"><input id="amount" type="number" min="1" step="any" inputmode="decimal" required><select id="currency" aria-label="Currency of the claim"></select></div>
       <label for="people">How many people is it for?</label>
@@ -47,10 +51,11 @@
     <fieldset class="ticket">
       <legend>You</legend>
       <label for="other">A second city to compare</label>
-      <input id="other" list="cities" autocomplete="off" required>
+      <input id="other" list="cities" autocomplete="off" required placeholder="Type a city">
+      <div class="chips help" id="other-help" role="status"></div>
       <label for="savings">Your savings</label>
       <div class="money"><input id="savings" type="number" min="0" step="any" inputmode="decimal" required><select id="savings-currency" aria-label="Currency of your savings"></select></div>
-      <p class="small">Your savings are used only to work out the months. We don't store them, and the AI and the copies never see them.</p>
+      <p class="small">You will see the results in this currency. Your savings are used only to work out the months. We don't store them, and the AI and the copies never see them.</p>
     </fieldset>
     <div><button id="visit-button">Send the other me</button><p id="visit-note" role="status"></p></div>
   </form>
@@ -59,12 +64,15 @@
 
 <section id="results" hidden>
   <div class="band answer">
+    <p class="step" id="step-3">Step 3 of 3</p>
     <p id="saved" hidden></p>
     <h2 id="verdict" tabindex="-1"></h2>
     <p id="reason" role="status"></p>
     <div id="scale" hidden></div>
+    <button type="button" class="again">Check your own claim</button>
   </div>
   <div class="places" id="places"></div>
+  <div class="band next"><h2>What did they tell you?</h2><button type="button" class="again">Check your own claim</button></div>
   <p class="band small" id="credits"></p>
 </section>
 </main>

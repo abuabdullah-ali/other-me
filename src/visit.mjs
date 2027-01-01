@@ -41,6 +41,7 @@ export async function readRequest(body, { getRates }) {
   };
   return {
     cities, people: body.claim.people, rates: { asOf: rates.asOf, credit: rates.credit },
+    claim: { amount, currency: (body.claim.currency ?? "USD").toUpperCase() }, show: { code: (body.savings.currency ?? "USD").toUpperCase(), perUsd: 1 / usd(1, body.savings.currency) },
     claimUsd: usd(amount, body.claim.currency), savingsUsd: usd(savings, body.savings.currency),
   };
 }
@@ -82,8 +83,8 @@ function stay(cities, years, savingsUsd, claimUsd) {
  * Runs a visit and calls `report` as each part arrives. Savings stay in the main
  * Sprite: copies are only told which city to check.
  */
-export async function runVisit({ cities, people, claimUsd, savingsUsd, rates }, report, deps) {
-  report({ type: "start", cities: cities.map((c) => c.name), claimUsd, rates });
+export async function runVisit({ cities, people, claim, show, claimUsd, savingsUsd, rates }, report, deps) {
+  report({ type: "start", cities: cities.map((c) => c.name), claim, show, claimUsd, rates });
   const { verdict, reason } = people > 1
     ? { verdict: "not enough evidence", reason: "our prices are for one person, and this claim is about more" }
     : checkClaim(cities[0], claimUsd);
