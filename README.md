@@ -112,6 +112,8 @@ the AI steps need a Sprite, so there you fill in the claim by hand and the postc
 
 [A review of the website](docs/website-review.md) by Abdulmuqsit lists what was confusing and what we changed.
 
+[The demo film](docs/demo-film.md) is by Abdulganiyyu.
+
 <details>
 <summary><b>On a Sprite</b></summary>
 
