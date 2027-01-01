@@ -1,6 +1,6 @@
 # Twelve living-cost claims from Reddit
 
-**Author:** Adam (`El-Khaleefa01`)  
+**Author:** Adam (`El-Khaleefa`)  
 **Date:** 2026-12-28, claims 11 and 12 added 2026-12-29  
 **Purpose:** Real posts and comments about what it costs to live somewhere, to test Other Me against what people actually say.
 

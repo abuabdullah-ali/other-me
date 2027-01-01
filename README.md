@@ -198,7 +198,7 @@ Built for **Fly.io Hack-mas 2026** by six people. Each person owns one area.
 <tr>
 <td align="center" width="260"><a href="https://github.com/ajulaybeeb"><img src="https://github.com/ajulaybeeb.png?size=200" width="100" alt=""><br><b>Abu Julaybeeb</b></a><br><code>ajulaybeeb</code><br>Data · City Prices &amp; Sources</td>
 <td align="center" width="260"><a href="https://github.com/Labits-go"><img src="https://github.com/Labits-go.png?size=200" width="100" alt=""><br><b>Labits</b></a><br><code>Labits-go</code><br>Backend · Claims, Verdicts &amp; Savings</td>
-<td align="center" width="260"><a href="https://github.com/El-Khaleefa01"><img src="https://github.com/El-Khaleefa01.png?size=200" width="100" alt=""><br><b>Adam</b></a><br><code>El-Khaleefa01</code><br>Quality · Testing, Real Claims &amp; Launch</td>
+<td align="center" width="260"><a href="https://github.com/El-Khaleefa"><img src="https://github.com/El-Khaleefa.png?size=200" width="100" alt=""><br><b>Adam</b></a><br><code>El-Khaleefa</code><br>Quality · Testing, Real Claims &amp; Launch</td>
 </tr>
 </table>
 
