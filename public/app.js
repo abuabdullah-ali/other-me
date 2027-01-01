@@ -109,6 +109,17 @@ async function post(path, body) {
   const { error } = await res.json().catch(() => ({}));
   throw Object.assign(new Error(error ?? "something went wrong, please try again"), { status: res.status });
 }
+/** Says what went wrong in a box that stands out, with a way to try again. */
+function problem(note, text, again) {
+  const box = el("span", "problem", text);
+  if (again) {
+    const button = el("button", "", "Try again");
+    button.type = "button";
+    button.addEventListener("click", again);
+    box.append(button);
+  }
+  note.replaceChildren(box);
+}
 const sentence = (s) => `${s[0].toUpperCase()}${s.slice(1)}.`;
 
 // The stay plays over the page while the visit is written underneath it.
@@ -170,9 +181,12 @@ $("read").addEventListener("submit", async (event) => {
     $("understood").textContent = notes.join(" ");
     $("read-note").textContent = "";
   } catch (error) {
+    button.disabled = false;
+    // Without an answer a visit cannot work either, so stay here and keep what was typed.
+    if (!error.status) return problem($("read-note"), `${sentence(error.message)} Your words are still here. You can also see a saved example.`, () => $("read").requestSubmit());
     // The visitor can still fill in the claim by hand.
     $("read-note").textContent = "";
-    $("understood").textContent = `${sentence(error.message)} You can fill in the claim yourself.`;
+    $("understood").textContent = `${sentence(error.message)} You can fill in the claim yourself. You wrote: "${$("claim").value.trim()}"`;
   }
   button.disabled = false;
   show($("confirm"), $("confirm").querySelector("h2"));
@@ -203,7 +217,8 @@ function drawPlaces(names, countries = []) {
 
 function drawMonths({ atLeast, atMost, estimate }) {
   const count = atLeast === atMost ? `${atLeast}` : `${atLeast} to ${atMost}`;
-  const text = el("p", "months", `${estimate ? "About " : ""}${count} ${count === "1" ? "month" : "months"}`);
+  const words = atMost < 1 ? "less than 1 month" : atLeast < 1 ? `up to ${atMost} ${atMost === 1 ? "month" : "months"}` : `${estimate ? "about " : ""}${count} ${count === "1" ? "month" : "months"}`;
+  const text = el("p", "months", `${words[0].toUpperCase()}${words.slice(1)}`);
   const note = el("p", "", "is how long your savings would last here, with no income.");
   const pips = el("div", "pips");
   pips.setAttribute("aria-hidden", "true");
@@ -240,13 +255,13 @@ function weekText(week) {
   if (!week) return "We could not get last week's weather.";
   const highs = week.map((d) => Math.round(d.highC));
   const wet = week.filter((d) => d.rainMm >= 1).length;
-  return `Last week: highs of ${Math.min(...highs)} to ${Math.max(...highs)}°C, and rain on ${wet === 1 ? "1 day" : `${wet} days`}.`;
+  return `Last week: highs of ${Math.min(...highs)} to ${Math.max(...highs)}°C, and ${wet === 0 ? "no rain" : `rain on ${wet === 1 ? "1 day" : `${wet} days`}`}.`;
 }
 
-function drawScale(claimUsd, { low, high }) {
+function drawScale(claimUsd, { low, high }, estimate) {
   const end = Math.max(claimUsd, high) * 1.15;
   const at = (n) => `${(n / end) * 100}%`;
-  const parts = [["track"], ["range"], ["mark"], ["claim", `The claim: ${money(claimUsd)}`], ["found", `We found: ${range({ low, high })}`]]
+  const parts = [["track"], ["range"], ["mark"], ["claim", `The claim: ${money(claimUsd)}`], ["found", `${estimate ? "Our estimate" : "Our price range"}: ${range({ low, high })}`]]
     .map(([name, text]) => el("div", name, text));
   const [, band, mark, claim, found] = parts;
   Object.assign(band.style, { left: at(low), width: at(Math.max(high - low, end * 0.01)) });
@@ -278,6 +293,8 @@ const draw = {
     receipt.append(el("h4", "", `One basic month in ${name}`), drawProof(e.proof));
     sum.append(el("span", "", "One person needs"), el("b", "", `${e.quality === "city" ? "" : "about "}${range(e.cost)}`));
     if (e.quality !== "city") sum.append(el("span", "small", "This is only an estimate, because we have no full month of prices collected in this city."));
+    else if (e.cost.low < e.cost.high) sum.append(el("span", "small", "The lower amount is for renting outside the centre."));
+    if (e.proof.some((p) => p.label.includes("official"))) sum.append(el("span", "small", "The official rent is there to compare. We don't use it in the total."));
     receipt.querySelector("ul").append(sum);
     const paper = el("div", "paper");
     paper.append(receipt);
@@ -294,7 +311,7 @@ const draw = {
     $("verdict").textContent = sentence(e.verdict).slice(0, -1);
     $("reason").textContent = `The claim is ${money(claimUsd)} a month in ${places[0].name}. ${sentence(e.reason)}`;
     $("verdict").classList.add("landed");
-    drawScale(claimUsd, firstCost);
+    drawScale(claimUsd, firstCost, trip.places[0].quality !== "city");
   },
   postcard(e) {
     const { city, desk, view, name, waiting } = places[e.city];
@@ -312,13 +329,14 @@ const draw = {
     const stamp = el("div", "stamp"), ring = el("div", "mark-ring"), to = el("p", "to");
     const stampPicture = el("i");
     if (city.credit) setPhoto(stampPicture, city.id);
+    else stampPicture.innerHTML = scene(facts.weather, name);
     ring.append(el("span", "", name.slice(0, 11)), el("span", "", facts.date.replace(/^(\d+ \w{3})\w*/, "$1")), el("span", "", `${facts.highC}°C`));
     stamp.append(stampPicture, ring);
     to.append(el("span", "", "To: you"), el("span", "", "at home"));
     side.append(stamp, to);
     back.append(el("p", "", text), side);
     card.append(front, back);
-    const note = el("p", "facts", `Real weather in ${name} on ${facts.date}: ${facts.weather}, ${facts.highC}°C. ${writtenBy === "ai" ? "Written by AI from these facts." : "A ready-made card, because the AI was busy."} `);
+    const note = el("p", "facts", `Real weather in ${name} on ${facts.date}: ${facts.weather}, ${facts.highC}°C. ${writtenBy === "ai" ? "Written by AI from these facts." : "A standard card, written by ordinary code from these facts."} `);
     if (city.credit) note.append("Photo: ", creditFor(city), ", cropped, not taken that day.");
     else note.append("The picture is a drawing, not the real skyline.");
     desk.append(card, note);
@@ -361,7 +379,8 @@ $("visit").addEventListener("submit", async (event) => {
     if (!trip?.stay) month?.end();
     const note = last ? $("reason") : $("visit-note");
     if (last && $("verdict").textContent.startsWith("You are")) $("verdict").textContent = "The visit stopped";
-    note.textContent = `${sentence(error.message)}${error.status === 429 || AGENT ? " You can see a saved example at the top of the page." : ""}`;
+    const limit = error.status === 429 && !/minute/.test(error.message);
+    problem(note, `${sentence(error.message)}${limit || !error.status ? " You can see a saved example at the top of the page." : ""}`, limit || error.status === 400 ? null : () => $("visit").requestSubmit());
   }
   button.disabled = false;
 });

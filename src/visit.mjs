@@ -53,11 +53,11 @@ export async function inspectCity(body, { getPastWeek, getPastYear }) {
   return { name: city.name, country: city.country, quality: grade(city), cost: monthlyCost(city), proof: proofCards(city), weather, year };
 }
 
-/** The other part done by a copy: a postcard about one real day last week. */
+/** The other part done by a copy: a postcard about the latest day on record, so both cities share it. */
 export async function sendPostcard(body, { getPastWeek, writePostcard }) {
   const city = cityFrom(body?.city, "city");
   const week = await getPastWeek(city);
-  return writePostcard(city, week[Math.floor(Math.random() * week.length)]);
+  return writePostcard(city, week.at(-1));
 }
 
 /** The stay to replay: how long the money lasts, and the weather recorded on those days. */

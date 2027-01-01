@@ -95,11 +95,11 @@ export async function readClaim(claim, askModel = ask) {
   }
 }
 
-const WRITE_POSTCARD = `Write a postcard of 50 to 80 words from the version of the reader who moved to this city.
-Write as "I" and sign it "The other you". Be warm, a little funny, and use simple English.
-Joke about the weather and the monthly cost, because those are the only things you know.
-Use only the facts given. Never add another number, price, place name, person or event.
-That day has passed, so write about it in the past. If there is a priceNote, include it. Do not use markdown.`;
+const WRITE_POSTCARD = `You moved to this city and are writing a postcard to yourself at home.
+The facts are already on it. Write only the friendly middle part: one or two short sentences, at most 30 words.
+Write as "I", in simple English, with a small joke about that day's weather or about living on a budget.
+Write about the day in the past. Never use a number, price, place name, person or event.
+Do not greet, do not sign, and do not use markdown.`;
 
 const usd = (n) => `$${n.toLocaleString("en-US")}`;
 const feltLike = (c) => (c < 5 ? "very cold" : c < 12 ? "cold" : c < 18 ? "cool" : c < 25 ? "pleasant" : c < 31 ? "warm" : "hot");
@@ -133,19 +133,36 @@ export function checkPostcard(postcard, facts) {
   return postcard.trim();
 }
 
-const plainPostcard = (f) =>
-  `Hello from ${f.city}! On ${f.date} we had ${f.weather}, with a high of ${f.highC}°C. ` +
-  `A basic month here costs about ${f.wholeMonthWithRentFoodAndTransport}${f.priceNote ? `, but that is ${f.priceNote}` : ""}. ` +
-  "Think of me before you pack.\n\nThe other you";
+const SKIES = {
+  "clear sky": "the sky was clear", fog: "it was foggy", drizzle: "it drizzled", rain: "it rained", snow: "it snowed",
+  "rain showers": "there were rain showers", "snow showers": "there were snow showers", thunderstorms: "there were thunderstorms",
+};
+
+/** The finished postcard. Ordinary code states the facts, and the AI only adds the middle. */
+function postcardWith(middle, f) {
+  const sky = f.weather === "unknown" ? "" : `${SKIES[f.weather] ?? `it was ${f.weather}`}, with `;
+  const month = f.wholeMonthWithRentFoodAndTransport;
+  return `Hello from ${f.city}! On ${f.date} ${sky || "we had "}a high of ${f.highC}°C. ${middle}\n\n`
+    + `A basic month here costs ${f.priceNote ? `about ${month}, but that is ${f.priceNote}` : month}.\n\nThe other you`;
+}
+
+/** Returns the AI's part, or throws if it states a number or writes a whole postcard. */
+export function checkMiddle(reply) {
+  const middle = checkPostcard(reply, {}).replace(/^["“]|["”]$/g, "").replace(/\s+/g, " ").trim();
+  if (!middle || middle.length > 260) throw new Error("the middle of the postcard has the wrong length");
+  if (/^(hello|hi|dear)\b|the other you/i.test(middle)) throw new Error("the AI wrote a whole postcard");
+  return /[.!?]$/.test(middle) ? middle : `${middle}.`;
+}
 
 /** Writes a postcard about a real day. Falls back to a plain one when no model answers well. */
 export async function writePostcard(city, day, askModel = ask) {
   const facts = postcardFacts(city, day);
   try {
-    const postcard = await askModel(WRITE_POSTCARD, JSON.stringify(facts), (reply) => checkPostcard(reply, facts));
-    return { text: postcard, facts, writtenBy: "ai" };
+    const { weather, feltLike, rain } = facts;
+    const middle = await askModel(WRITE_POSTCARD, JSON.stringify({ weather, feltLike, rain: rain === "none" ? "none" : "some" }), checkMiddle);
+    return { text: postcardWith(middle, facts), facts, writtenBy: "ai" };
   } catch (error) {
     console.error(error.message);
-    return { text: plainPostcard(facts), facts, writtenBy: "template" };
+    return { text: postcardWith("Think of me before you pack.", facts), facts, writtenBy: "template" };
   }
 }
