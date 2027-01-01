@@ -110,6 +110,8 @@ the AI steps need a Sprite, so there you fill in the claim by hand and the postc
 
 [Twelve more claims from Reddit](docs/adam-claims.md), collected by Adam, show what people say and what Other Me answers.
 
+[A review of the website](docs/website-review.md) by Abdulmuqsit lists what was confusing and what we changed.
+
 <details>
 <summary><b>On a Sprite</b></summary>
 
