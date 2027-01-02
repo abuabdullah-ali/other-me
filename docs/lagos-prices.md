@@ -59,11 +59,24 @@ Lagos has no single centre, and rent depends mostly on the area. These are yearl
 - **Food is a minimum.** NBS calls it a "lower bound". It leaves out cooking fuel and the trip to the market.
 - **The dates differ.** Food is from April and transport from May, so today's prices may be higher.
 
+## A second look on 2 January 2027
+
+- **Food and transport are still the newest reports.** NBS lists no Transport Fare Watch after [May 2026](https://microdata.nigerianstat.gov.ng/index.php/catalog/161/related-materials), and we found no healthy diet report after April 2026.
+- **Transport now has better support.** A [Cowrywise report](https://technext24.com/2026/01/30/cowrywise-500k-minimum-living-lagos/) from January 2026 puts a danfo user at about ₦76,000 a month. Ours is ₦76,623.
+- **Food is a low figure.** The same report gives ₦90,000 to ₦150,000 a month, with cooking gas and condiments included.
+
 ## What is still missing
 
-[A basic month](labits-basic-month.md) has seven parts, and this page covers three. Electricity and backup power, water and gas, internet, and personal care still need prices.
+[A basic month](labits-basic-month.md) has seven parts. The first three are priced above. For the other four we have only first figures, collected on 2 January 2027:
 
-Until then Lagos keeps its national estimate of $1,050 a month and the answer "not enough evidence". Our prices appear on its receipt. Adding up three parts out of seven would make Lagos look cheaper than it is.
+| Part | First figure | Source | Why it does not count yet |
+| --- | --- | --- | --- |
+| Electricity and backup power | ₦30,000 to ₦70,000 a month, meter and generator fuel together | [Nigeria Housing Market](https://www.nigeriahousingmarket.com/guides/cost-of-living-in-lagos) | A guide's estimate. It does not say how much power or fuel it assumes. |
+| Water, gas and waste | Cooking gas ₦1,600 to ₦2,000 a kilogram | [Legit.ng](https://www.legit.ng/business-economy/energy/1746675-fresh-cooking-gas-price-hike-hits-lagos-ogun-abuja-households/), 14 December 2026 | We found no price for water or waste on its own. |
+| Internet | ₦25,000 to ₦30,000 a month for 50 Mbps home fibre from MTN | [Condia](https://thecondia.com/mtn-5g-router-vs-fibrex-nigeria/), 6 September 2026 | A news article, not MTN's own price list, and it leaves out a phone plan. |
+| Personal care and health | ₦10,000 to ₦40,000 a month, or ₦53,000 to ₦90,000 with clothes and shoes | [Within Nigeria](https://www.withinnigeria.com/2026/09/10/cost-of-living-in-lagos-and-abuja-2026-how-rent-food-transport-and-bills-compare/?amp=1) and [Cowrywise](https://technext24.com/2026/01/30/cowrywise-500k-minimum-living-lagos/) | The two sources are far apart and count different things. |
+
+So Lagos keeps its national estimate of $1,050 a month and the answer "not enough evidence". Our three checked prices appear on its receipt. Adding them to rough figures would make the total look more certain than it is.
 
 ## Changing a price
 

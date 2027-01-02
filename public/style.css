@@ -81,6 +81,7 @@ legend{font-size:26px;font-weight:850;font-stretch:118%;float:left;width:100%}le
   .hud{gap:10px}.hud b{font-size:min(36px,7.6vw)}.hud b.long{font-size:min(26px,5.6vw)}.hud p{font-size:13px;white-space:nowrap}
   #month .credit{font-size:12px;bottom:20px;max-width:calc(100% - 230px);line-height:1.3}
 }
+@media(max-width:350px) and (max-aspect-ratio:1/1){.middle{padding-bottom:118px}}
 @media(max-height:480px){.hud h2{font-size:17px}.hud p{font-size:12px;white-space:nowrap}.hud b{font-size:30px}.hud .promise{display:none}}
 
 /* The answer */

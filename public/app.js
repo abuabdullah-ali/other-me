@@ -215,7 +215,7 @@ $("read").addEventListener("submit", async (event) => {
     if (c.currency) setCurrency($("currency"), c.currency);
     const country = !c.city && offerCities("city", $("claim").value);
     const notes = [country ? "Choose a city, then add your savings and a second city." : "Correct anything that is wrong, then add your savings and a second city."];
-    if (c.unknownCity) notes.unshift(`We have no prices for ${c.unknownCity}. Choose another city.`);
+    if (c.unknownCity && !country) notes.unshift(`We have no prices for ${c.unknownCity}. Choose another city.`);
     if (c.otherCities.length) notes.push(`There is also ${c.otherCities.map((o) => `${o.name} in ${o.country}`).join(", ")}.`);
     if (c.readBy === "code") notes.unshift("The free AI is busy, so ordinary code read your claim. Check it carefully.");
     $("understood").textContent = notes.join(" ");
