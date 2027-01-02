@@ -5,7 +5,7 @@
 
 <img src="film.jpg" width="800" alt="A drawing from the film: the same traveller, in a hat and a red scarf, stands in Porto on the left and in Toronto on the right">
 
-Abdulganiyyu made the first version: the story, the drawings and the ending. The scenes that show the website, the two claims, the voice and the music were added later. The voice is a free AI voice, [Kokoro](https://github.com/thewh1teagle/kokoro-onnx).
+Abdulganiyyu made the first version: the story, the drawings and the ending. The scenes that show the website, the two claims, the voice and the music were added later. The voice is a free AI voice, [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). The music is "[Path Through the Mountains](https://www.scottbuckley.com.au/library/path-through-the-mountains/)" by Scott Buckley, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); it was shortened and made quieter under the voice.
 
 | Time | What you see |
 | --- | --- |
