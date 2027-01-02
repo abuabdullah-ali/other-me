@@ -3,9 +3,13 @@
 **Film by:** Abdulganiyyu Mustapha (`itzsoftwaredevops-sys`)  
 **Length:** 75 seconds, with a voice and music
 
-<img src="film.jpg" width="800" alt="A drawing from the film: the same traveller, in a hat and a red scarf, stands in Porto on the left and in Toronto on the right">
+<img src="film.jpg" width="800" alt="A picture from the film: the same traveller, in a hat and a red scarf, stands in Porto on the left and in Toronto on the right">
 
-Abdulganiyyu made the first version: the story, the drawings and the ending. The scenes that show the website, the two claims, the voice and the music were added later. The voice is a free AI voice, [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). The music is "[Path Through the Mountains](https://www.scottbuckley.com.au/library/path-through-the-mountains/)" by Scott Buckley, used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); it was shortened and made quieter under the voice.
+Abdulganiyyu made the first version: the story, the traveller, the drawings and the ending. Later the film got the website scenes, the two claims, a voice and new music, and the drawings were redrawn in full quality.
+
+- **Voice:** [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), a free AI voice.
+- **Music:** "[Journey](https://freemusicarchive.org/music/atch/single/journey/)" by Atch, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened and made quieter under the voice.
+- **Photos, cropped:** [Porto](https://commons.wikimedia.org/wiki/File:O_Porto_(visto_da_Ponte_Dom_Luis_I).jpg) by Rititaneves, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). [Toronto](https://commons.wikimedia.org/wiki/File:Toronto_skyline_as_viewed_from_Ireland_Park.jpg) by Maksim Sokolov (maxergon.com), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
 
 | Time | What you see |
 | --- | --- |
